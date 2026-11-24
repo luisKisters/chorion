@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trackr Mockup</title>
+<!--
+  designr mockup v1 · round 1
+  READ (tasteskill): iOS utility app for ADHD users, Apple-native calm dark language,
+  leaning toward system type, inset grouped lists and one status accent (mint under / red over target).
+  Dials: DESIGN_VARIANCE 3 · MOTION_INTENSITY 3 · VISUAL_DENSITY 3
+-->
+<style>
+:root {
+  --page: #232326;
+  --screen: #000;
+  --card: #1c1c1e;
+  --card2: #2c2c2e;
+  --sep: rgba(84, 84, 88, .55);
+  --t1: #fff;
+  --t2: rgba(235, 235, 245, .62);
+  --t3: rgba(235, 235, 245, .32);
+  --good: #5fe3b9;
+  --bad: #ff6b4d;
+  --grey: #8e8e93;
+  --r-card: 20px;
+  --r-btn: 16px;
+}
+.acc-green { --good: #32d74b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--t1); }
+body {
+  font: 17px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-align: inherit; }
+input { font: inherit; color: inherit; background: none; border: 0; outline: 0; }
+svg { display: block; }
+
+/* ---------- picker bar (designr, outside the app) ---------- */
+.bar { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; padding: 18px 40px; border-bottom: 1px solid #333338; background: #1a1a1d; font-size: 13px; color: #a6a6ae; }
+.bar h1 { margin: 0; font-size: 15px; font-weight: 650; color: #f2f2f4; }
+.bar h1 span { font-weight: 400; color: #8a8a92; margin-left: 6px; }
+.bar .read { max-width: 420px; line-height: 1.4; }
+.dec { display: flex; align-items: center; gap: 8px; }
+.seg { display: inline-flex; background: #2a2a2f; border-radius: 8px; padding: 2px; }
+.seg button { padding: 4px 10px; border-radius: 6px; color: #b4b4bb; font-size: 12.5px; }
+.seg button.on { background: #ececf0; color: #111; }
+.seg button .rec { opacity: .55; margin-left: 4px; font-size: 11px; }
+.copy { margin-left: auto; padding: 6px 12px; border-radius: 8px; background: #2a2a2f; color: #e6e6ea; font-size: 12.5px; }
+
+/* ---------- frames ---------- */
+.frames { display: flex; flex-wrap: wrap; gap: 40px; justify-content: center; padding: 40px; }
+.frame-wrap { display: flex; flex-direction: column; gap: 14px; }
+.frame-label { font-size: 15px; font-weight: 600; color: #d8d8dc; padding-left: 8px; }
+.frame-label span { color: #6c6c74; margin-right: 8px; }
+.phone { width: 390px; height: 844px; border-radius: 56px; background: var(--screen); position: relative; overflow: hidden;
+  box-shadow: 0 0 0 10px #0c0c0d, 0 0 0 11px #3a3a3e, 0 30px 60px rgba(0, 0, 0, .45); transition: box-shadow .3s; }
+.phone.flash { box-shadow: 0 0 0 10px #0c0c0d, 0 0 0 12px var(--good), 0 30px 60px rgba(0, 0, 0, .45); }
+.island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%); width: 126px; height: 37px; border-radius: 20px; background: #000; z-index: 20; transition: width .35s cubic-bezier(.3, .8, .3, 1); }
+.homebar { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, .9); z-index: 20; }
+.status { position: absolute; top: 0; left: 0; right: 0; height: 54px; display: flex; justify-content: space-between; align-items: center; padding: 6px 30px 0 46px; font-size: 16px; font-weight: 600; z-index: 15; }
+.status .ic { display: flex; gap: 6px; align-items: center; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.scroll { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 54px 20px 40px; scrollbar-width: none; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* ---------- shared app parts ---------- */
+.large { font-size: 34px; font-weight: 700; letter-spacing: -.02em; margin: 14px 0 0; }
+.sub { color: var(--t2); margin-top: 2px; }
+.foot { font-size: 13px; color: var(--t2); }
+.card { background: var(--card); border-radius: var(--r-card); padding: 16px; }
+.btn { display: flex; align-items: center; justify-content: center; gap: 8px; height: 56px; border-radius: var(--r-btn); font-weight: 600; width: 100%; transition: transform .1s; }
+.btn:active { transform: scale(.98); }
+.btn.primary { background: var(--t1); color: #000; }
+.btn.second { background: var(--card2); color: var(--t1); }
+.btn.third { height: 44px; color: var(--t2); font-weight: 500; }
+.nav { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-top: 4px; color: var(--t2); }
+.nav button { display: flex; align-items: center; gap: 2px; margin-left: -8px; }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--card2); color: var(--t2); font-size: 12px; font-weight: 500; }
+.good { color: var(--good); }
+.bad { color: var(--bad); }
+.muted { color: var(--t3); }
+.sec-h { display: flex; justify-content: space-between; align-items: baseline; margin: 26px 4px 8px; font-size: 13px; color: var(--t2); }
+.sec-h button { color: var(--t1); font-size: 15px; }
+.group { background: var(--card); border-radius: var(--r-card); overflow: hidden; }
+.row { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; position: relative; width: 100%; }
+.group .row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; height: 1px; background: var(--sep); }
+.row .grow { flex: 1; min-width: 0; }
+.row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.row .end { text-align: right; color: var(--t2); font-size: 15px; flex: none; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); display: inline-block; flex: none; }
+.dot.live { animation: pulse 1.6s ease-out infinite; }
+.dot.over { background: var(--bad); }
+.dot.paused { background: var(--grey); animation: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--good) 60%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+.dot.over.live { animation-name: pulseR; }
+@keyframes pulseR { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--bad) 60%, transparent); } 100% { box-shadow: 0 0 0 8px transparent; } }
+.minus { width: 22px; height: 22px; border-radius: 50%; background: var(--bad); display: grid; place-items: center; flex: none; }
+.minus::after { content: ""; width: 10px; height: 2px; background: #fff; border-radius: 1px; }
+.empty { text-align: center; color: var(--t2); padding: 40px 10px; }
+
+/* home */
+.last-total { font-size: 44px; font-weight: 700; letter-spacing: -.02em; margin: 6px 0 4px; }
+.banner { display: flex; align-items: center; gap: 10px; width: 100%; margin-top: 20px; }
+.banner .end { margin-left: auto; color: var(--t2); display: flex; align-items: center; gap: 4px; }
+
+/* run list */
+.prog-h { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 6px; }
+.prog-h .big { font-size: 30px; font-weight: 700; letter-spacing: -.02em; }
+.prog-h .big span { color: var(--t3); font-weight: 600; }
+.segs { display: flex; gap: 4px; margin-top: 14px; }
+.segs i { flex: 1; height: 4px; border-radius: 2px; background: var(--card2); }
+.segs i.done { background: var(--good); }
+.segs i.skip { background: var(--grey); }
+.segs i.run { background: var(--t1); }
+.check { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--t3); display: grid; place-items: center; flex: none; }
+.check.on { background: var(--good); border-color: var(--good); color: #000; }
+.check.skip { border-style: dashed; }
+.row.is-done .name, .row.is-skip .name { color: var(--t3); }
+.row.is-active { background: var(--card2); }
+.meta { display: flex; gap: 8px; align-items: center; margin-top: 3px; font-size: 13px; color: var(--t2); }
+.delta { font-size: 13px; font-weight: 600; margin-top: 2px; }
+.live-t { display: flex; align-items: center; gap: 8px; color: var(--t1); font-weight: 600; }
+.live-t.is-over { color: var(--bad); }
+.bottom { padding: 16px 20px 34px; display: flex; gap: 10px; background: linear-gradient(transparent, #000 30%); margin-top: -40px; padding-top: 40px; position: relative; z-index: 5; }
+.addf { margin-top: 12px; }
+.addf input { width: 100%; padding: 12px 0; font-size: 17px; border-bottom: 1px solid var(--sep); }
+.addf input::placeholder { color: var(--t3); }
+.chips { display: flex; gap: 6px; margin: 12px 0; }
+.chips button { padding: 6px 12px; border-radius: 999px; background: var(--card2); color: var(--t2); font-size: 14px; }
+.chips button.on { background: var(--t1); color: #000; }
+.addf .acts { display: flex; gap: 10px; }
+.addf .btn { height: 44px; font-size: 15px; }
+/* option: rows as single cards */
+.rows-cards .group { background: none; overflow: visible; display: flex; flex-direction: column; gap: 8px; }
+.rows-cards .group .row { background: var(--card); border-radius: 16px; }
+.rows-cards .group .row.is-active { background: var(--card2); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--good) 50%, transparent); }
+.rows-cards .group .row + .row::before { display: none; }
+
+/* active task */
+.act-name { font-size: 34px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; margin: 10px 0 0; }
+.ringbox { position: relative; width: 264px; height: 264px; margin: 26px auto 0; }
+.ringbox svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring-track { stroke: var(--card2); }
+.ring-prog { stroke: var(--good); transition: stroke-dashoffset 1s linear, stroke .3s; }
+.ring-prog.is-over { stroke: var(--bad); }
+.ring-prog.is-watch { stroke: var(--t1); }
+.ringtxt { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.bigt { font-size: 64px; font-weight: 600; letter-spacing: -.03em; line-height: 1; transition: color .3s; }
+.bigt.is-over { color: var(--bad); }
+.bigt.huge { font-size: 96px; }
+.bigsub { font-size: 15px; color: var(--t2); margin-top: 8px; max-width: 200px; }
+.bigsub.is-over { color: var(--bad); }
+.paused .bigt, .paused .ring-prog { opacity: .45; }
+.numbox { margin: 46px 0 0; text-align: center; }
+.numbar { height: 6px; border-radius: 3px; background: var(--card2); margin: 22px 10px 0; overflow: hidden; }
+.numbar i { display: block; height: 100%; width: 0; background: var(--good); transition: width 1s linear; }
+.numbar i.is-over { background: var(--bad); }
+.ref { display: flex; justify-content: center; margin-top: 18px; }
+.ref span { padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--t2); font-size: 15px; }
+.ref b { color: var(--t1); font-weight: 600; }
+.ctl { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+.la-hint { display: flex; justify-content: center; align-items: center; gap: 8px; font-size: 13px; color: var(--t3); margin-top: 8px; }
+
+/* lock screen */
+.lock { position: absolute; inset: 0; background:
+  radial-gradient(120% 70% at 20% 0%, #1d4a4a 0%, transparent 60%),
+  radial-gradient(100% 60% at 100% 100%, #2b3b2e 0%, transparent 60%),
+  linear-gradient(170deg, #0d1f22 0%, #070b0c 55%, #121712 100%); }
+.lock-top { text-align: center; padding-top: 70px; }
+.lock-top .lk { display: flex; justify-content: center; color: rgba(255, 255, 255, .8); }
+.lock-date { font-size: 20px; font-weight: 600; color: rgba(255, 255, 255, .85); margin-top: 8px; }
+.lock-clock { font-size: 96px; font-weight: 700; letter-spacing: -.02em; line-height: 1; margin-top: 2px; color: rgba(255, 255, 255, .95); }
+.la { position: absolute; left: 12px; right: 12px; bottom: 120px; border-radius: 24px; padding: 14px 16px 12px; background: rgba(28, 28, 30, .72); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); }
+.la-top { display: flex; align-items: center; gap: 10px; }
+.la-icon { width: 30px; height: 30px; border-radius: 9px; background: var(--good); color: #000; display: grid; place-items: center; flex: none; }
+.la-top .grow { flex: 1; min-width: 0; }
+.la-name { font-size: 16px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.la-cat { font-size: 13px; color: var(--t2); }
+.la-time { font-size: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--good); }
+.la-time.is-over { color: var(--bad); }
+.la-time.is-watch { color: var(--t1); }
+.la-bar { height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .16); margin-top: 12px; overflow: hidden; }
+.la-bar i { display: block; height: 100%; width: 0; background: var(--good); transition: width 1s linear; }
+.la-bar i.is-over { background: var(--bad); }
+.la-span { display: flex; justify-content: space-between; font-size: 12px; color: var(--t2); margin-top: 6px; }
+.la-btns { display: flex; gap: 8px; margin-top: 12px; }
+.la-btns button { flex: 1; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .14); font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.la-btns button.ok { background: var(--good); color: #000; }
+.la-live { position: absolute; left: 0; right: 0; bottom: 92px; display: flex; justify-content: center; align-items: center; gap: 6px; font-size: 12px; color: rgba(255, 255, 255, .6); }
+.lock-btn { position: absolute; bottom: 44px; width: 50px; height: 50px; border-radius: 50%; background: rgba(40, 40, 44, .6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); display: grid; place-items: center; }
+.island.wide { width: 220px; display: flex; align-items: center; justify-content: space-between; padding: 0 14px 0 10px; }
+.island .mini { width: 22px; height: 22px; transform: rotate(-90deg); }
+.island .it { font-size: 15px; font-weight: 600; color: var(--good); }
+.island .it.is-over { color: var(--bad); }
+.island .it.is-watch { color: var(--t1); }
+
+/* summary */
+.sum-total { font-size: 64px; font-weight: 700; letter-spacing: -.03em; line-height: 1; margin-top: 6px; }
+.sum-head { font-size: 22px; font-weight: 600; margin-top: 10px; }
+.hl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; margin-top: 24px; }
+.hl .card { padding: 14px; }
+.hl .lab { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--t2); }
+.hl .nm { font-weight: 600; margin-top: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hl .dv { font-size: 15px; font-weight: 600; margin-top: 2px; }
+.srow { display: block; padding: 12px 16px; }
+.srow .top { display: flex; justify-content: space-between; gap: 10px; }
+.srow .top .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.srow .top b { font-size: 15px; font-weight: 600; flex: none; }
+.sbar { position: relative; height: 6px; border-radius: 3px; background: var(--card2); margin: 10px 0 6px; }
+.sbar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.sbar u { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 1px; background: var(--t1); }
+</style>
+</head>
+<body>
+<header class="bar" id="bar"></header>
+<main class="frames" id="frames"></main>
+
+<script>
+/* ---------- designr picker ---------- */
+const READ = 'iOS utility app for ADHD users, Apple-native calm dark language, system type, inset lists, one status accent. Dials 3 / 3 / 3.';
+const DECISIONS = [
+  { id: 'timer', name: 'Timer im laufenden Handgriff', opts: [['ring', 'Ring'], ['number', 'Große Zahl']] },
+  { id: 'accent', name: 'Farbe unter Ziel', opts: [['mint', 'Mint'], ['green', 'iOS-Grün']] },
+  { id: 'rows', name: 'Zeilen der Run-Liste', opts: [['inset', 'Gruppierte Liste'], ['cards', 'Einzelne Karten']] },
+];
+const PICK = { timer: 'ring', accent: 'mint', rows: 'inset' };
+
+function renderBar() {
+  document.getElementById('bar').innerHTML =
+    `<h1>Trackr v1 · Runde 1<span>${DECISIONS.length} offene Entscheidungen</span></h1>
+     <div class="read">${READ}</div>` +
+    DECISIONS.map(d => `<div class="dec">${d.name}<div class="seg">${d.opts.map(([v, l], i) =>
+      `<button data-a="pick" data-d="${d.id}" data-v="${v}" class="${PICK[d.id] === v ? 'on' : ''}">${l}${i === 0 ? '<span class="rec">empf.</span>' : ''}</button>`).join('')}</div></div>`).join('') +
+    `<button class="copy" data-a="copy">Picks kopieren</button>`;
+  document.body.classList.toggle('acc-green', PICK.accent === 'green');
+  document.body.classList.toggle('rows-cards', PICK.rows === 'cards');
+}
+function picksText() {
+  const lines = ['# Trackr v1 round 1 picks', '## Open'];
+  DECISIONS.forEach(d => {
+    const o = d.opts.find(x => x[0] === PICK[d.id]);
+    lines.push(`- ${d.name}: ${o[1]}${o === d.opts[0] ? '' : ' (not the recommendation)'}`);
+  });
+  lines.push('## Notes', '- ');
+  return lines.join('\n');
+}
+
+/* ---------- icons (SF-Symbol style) ---------- */
+const I = {
+  chevL: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  chevR: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>',
+  play: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>',
+  pause: '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></svg>',
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  checkS: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>',
+  skip: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M5 5.5v13a1 1 0 0 0 1.6.8l9-6.5a1 1 0 0 0 0-1.6l-9-6.5A1 1 0 0 0 5 5.5z"/><rect x="17" y="5" width="2.6" height="14" rx="1.2"/></svg>',
+  plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  down: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>',
+  up: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',
+  bolt: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 2 4 14h7l-1.5 8L19 10h-7z"/></svg>',
+  clock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lock: '<svg width="16" height="18" viewBox="0 0 20 24" fill="currentColor"><path d="M4 10V7a6 6 0 0 1 12 0v3h1a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2zm2.5 0h7V7a3.5 3.5 0 0 0-7 0z"/></svg>',
+  torch: '<svg width="20" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M7 2h10v4l-2 4v11a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V10L7 6z"/><path d="M12 13v3" stroke-linecap="round"/></svg>',
+  camera: '<svg width="22" height="20" viewBox="0 0 24 22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="12.5" r="3.5"/></svg>',
+  status: '<svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg><svg width="16" height="12" viewBox="0 0 16 12" fill="#fff"><path d="M8 2.5c2.3 0 4.4.9 6 2.4l1.3-1.4A10.6 10.6 0 0 0 8 .6 10.6 10.6 0 0 0 .7 3.5L2 4.9a8.7 8.7 0 0 1 6-2.4zm0 3.7c1.3 0 2.5.5 3.4 1.3l1.3-1.4A6.8 6.8 0 0 0 8 4.3a6.8 6.8 0 0 0-4.7 1.8l1.3 1.4c.9-.8 2.1-1.3 3.4-1.3zM8 12l2.2-2.3a3.1 3.1 0 0 0-4.4 0z"/></svg><svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="rgba(255,255,255,.4)"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2z" fill="rgba(255,255,255,.4)"/></svg>',
+};
+
+/* ---------- demo data (invented) ---------- */
+const CATS = ['Aufräumen', 'Putzen', 'Kürzen'];
+let uid = 20;
+const S = {
+  tasks: [
+    { id: 't5', name: 'Spülmaschine ausräumen', cat: 'Aufräumen', last: 320 },
+    { id: 't6', name: 'Schränke', cat: 'Aufräumen', last: 408 },
+    { id: 't7', name: 'Einkäufe verstauen', cat: 'Aufräumen', last: null },
+    { id: 't1', name: 'Tisch abwischen', cat: 'Putzen', last: 125 },
+    { id: 't2', name: 'Herd', cat: 'Putzen', last: 581 },
+    { id: 't3', name: 'Spüle', cat: 'Putzen', last: 270 },
+    { id: 't4', name: 'Arbeitsfläche', cat: 'Putzen', last: 192 },
+    { id: 't8', name: 'Kräuter kürzen', cat: 'Kürzen', last: 180 },
+  ],
+  lastRun: { label: 'Do, 20. Nov', total: 2472, delta: -134 },
+  summary: {
+    label: 'Do, 20. Nov', total: 2472, delta: -134,
+    items: [
+      ['Spülmaschine ausräumen', 'Aufräumen', 341, 320], ['Schränke', 'Aufräumen', 402, 408],
+      ['Einkäufe verstauen', 'Aufräumen', null, 295], ['Tisch abwischen', 'Putzen', 150, 125],
+      ['Herd', 'Putzen', 640, 581], ['Spüle', 'Putzen', 262, 270],
+      ['Arbeitsfläche', 'Putzen', 215, 192], ['Kräuter kürzen', 'Kürzen', 200, 180],
+    ].map(([name, cat, target, actual]) => ({ name, cat, target, actual })),
+  },
+  run: null,
+  editHome: false,
+  add: null, // { where: 'run'|'home', name, cat }
+};
+// a run in progress: 3 done, "Herd" running 13 s before its target
+(function seedRun() {
+  const state = { t5: ['done', 288], t6: ['done', 478], t1: ['done', 117], t2: ['run', 568] };
+  S.run = { total: 1510, active: 't2', lastDone: 't1', items: S.tasks.map(t => ({
+    tid: t.id, target: t.last, status: state[t.id] ? state[t.id][0] : 'todo', elapsed: state[t.id] ? state[t.id][1] : 0, startedAt: 0 })) };
+  S.run.items.find(i => i.tid === 't2').startedAt = Date.now() - 568e3;
+})();
+
+/* ---------- helpers ---------- */
+const task = id => S.tasks.find(t => t.id === id);
+const pad = n => String(n).padStart(2, '0');
+const fmt = s => `${Math.floor(s / 60)}:${pad(s % 60)}`;
+const fmt2 = s => `${pad(Math.floor(s / 60))}:${pad(s % 60)}`;
+const MINUS = '−';
+const sdelta = d => (d < 0 ? MINUS : '+') + fmt(Math.abs(d));
+const dcls = d => (d <= 0 ? 'good' : 'bad');
+const hhmm = ms => { const d = new Date(ms); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const activeItem = () => S.run && S.run.active ? S.run.items.find(i => i.tid === S.run.active) : null;
+const grouped = list => CATS.map(c => [c, list.filter(x => (x.cat || task(x.tid).cat) === c)]).filter(g => g[1].length);
+
+function timerState(a) {
+  const t = a.target, e = a.elapsed;
+  if (!t) return { mode: 'watch', big: fmt2(e), row: fmt(e), frac: (e % 60) / 60, sub: 'Erster Lauf, Stoppuhr' };
+  if (e <= t) return { mode: 'down', big: fmt2(t - e), row: fmt(t - e), frac: (t - e) / t, bar: e / t, sub: 'noch bis zur Zielzeit' };
+  return { mode: 'over', big: MINUS + fmt2(e - t), row: MINUS + fmt(e - t), frac: Math.min(1, (e - t) / t), bar: 1, sub: `${fmt(e - t)} über dem letzten Run` };
+}
+
+/* ---------- frames ---------- */
+const statusBar = () => `<div class="status"><span data-l="clock">${hhmm(Date.now())}</span><span class="ic">${I.status}</span></div>`;
+
+function addForm(where) {
+  if (!S.add || S.add.where !== where) return '';
+  return `<div class="card addf">
+    <input id="addName" placeholder="Name des Handgriffs" value="${esc(S.add.name)}" data-in="name">
+    <div class="chips">${CATS.map(c => `<button data-a="add-cat" data-v="${c}" class="${S.add.cat === c ? 'on' : ''}">${c}</button>`).join('')}</div>
+    <div class="acts"><button class="btn second" data-a="add-cancel">Abbrechen</button><button class="btn primary" data-a="add-save">Hinzufügen</button></div>
+  </div>`;
+}
+
+function fHome() {
+  const lr = S.lastRun, a = activeItem();
+  const banner = S.run ? `<button class="card banner" data-a="go" data-v="2"><span class="dot live ${a && a.status === 'pause' ? 'paused' : ''}"></span>Run läuft<span class="end"><span data-l="total">${fmt(S.run.total)}</span>${I.chevR}</span></button>` : '';
+  const groups = grouped(S.tasks).map(([c, ts]) => `
+    <div class="sec-h"><span>${c}</span></div>
+    <div class="group">${ts.map(t => `<div class="row">
+      ${S.editHome ? `<button class="minus" data-a="del" data-id="${t.id}" aria-label="Entfernen"></button>` : ''}
+      <span class="grow name">${esc(t.name)}</span>
+      <span class="end">${t.last ? fmt(t.last) : '<span class="muted">neu</span>'}</span></div>`).join('')}</div>`).join('');
+  return `${statusBar()}<div class="scroll">
+    <h1 class="large">Trackr</h1><div class="sub">Küche</div>
+    ${banner}
+    <div class="card" style="margin-top:${S.run ? 10 : 20}px">
+      <div class="foot">Letzter Run · ${lr.label}</div>
+      <div class="last-total">${fmt(lr.total)}</div>
+      <div class="${dcls(lr.delta)}" style="display:flex;align-items:center;gap:4px;font-size:15px;font-weight:600">${lr.delta <= 0 ? I.down : I.up}${fmt(Math.abs(lr.delta))} ${lr.delta <= 0 ? 'schneller' : 'langsamer'} als davor</div>
+    </div>
+    <div style="margin-top:16px"><button class="btn primary" data-a="new-run">${I.play}Run starten</button></div>
+    <div class="sec-h" style="margin-bottom:-14px"><span>${S.tasks.length} Handgriffe</span><button data-a="edit-home">${S.editHome ? 'Fertig' : 'Liste bearbeiten'}</button></div>
+    ${groups}
+    ${S.editHome ? (S.add && S.add.where === 'home' ? addForm('home') : `<div style="margin-top:12px"><button class="btn second" data-a="add-open" data-v="home">${I.plus}Handgriff</button></div>`) : ''}
+  </div>`;
+}
+
+function fRun() {
+  const r = S.run;
+  if (!r) return `${statusBar()}<div class="scroll"><div class="nav"><button data-a="go" data-v="1">${I.chevL}Home</button></div>
+    <div class="empty" style="padding-top:220px">Kein Run aktiv.<div style="margin-top:20px"><button class="btn primary" data-a="new-run">${I.play}Run starten</button></div></div></div>`;
+  const done = r.items.filter(i => i.status === 'done').length;
+  const segs = r.items.map(i => `<i class="${i.status === 'done' ? 'done' : i.status === 'skip' ? 'skip' : i.tid === r.active ? 'run' : ''}"></i>`).join('');
+  const row = i => {
+    const t = task(i.tid), act = i.tid === r.active;
+    let end = `<span class="muted">${I.chevR}</span>`, chk = '';
+    if (i.status === 'done') {
+      chk = 'on';
+      end = `${fmt(i.elapsed)}${i.target ? `<div class="delta ${dcls(i.elapsed - i.target)}">${sdelta(i.elapsed - i.target)}</div>` : '<div class="delta muted">erster Lauf</div>'}`;
+    } else if (i.status === 'skip') { chk = 'skip'; end = '<span class="muted">Übersprungen</span>'; }
+    else if (act) {
+      const ts = timerState(i), pz = i.status === 'pause';
+      end = `<span class="live-t ${ts.mode === 'over' ? 'is-over' : ''}" data-over="row"><span class="dot ${pz ? 'paused' : 'live'} ${ts.mode === 'over' ? 'over' : ''}" data-over="rowdot"></span><span data-l="row">${pz ? 'Pausiert' : ts.row}</span></span>`;
+    } else if (i.status === 'pause') end = `<span>Pausiert ${fmt(i.elapsed)}</span>`;
+    return `<div class="row ${act ? 'is-active' : ''} is-${i.status}" data-a="open" data-id="${i.tid}" role="button">
+      <button class="check ${chk}" data-a="check" data-id="${i.tid}" aria-label="Abhaken">${chk === 'on' ? I.checkS : ''}</button>
+      <div class="grow"><div class="name">${esc(t.name)}</div>
+        <div class="meta"><span class="pill">${t.cat}</span>${i.target ? `Ziel ${fmt(i.target)}` : 'Erster Lauf'}</div></div>
+      <div class="end">${end}</div></div>`;
+  };
+  const groups = grouped(r.items).map(([c, is]) => `<div class="sec-h"><span>${c}</span></div><div class="group">${is.map(row).join('')}</div>`).join('');
+  return `${statusBar()}<div class="scroll" style="padding-bottom:20px">
+    <div class="nav"><button data-a="go" data-v="1">${I.chevL}Home</button><span class="foot">Gesamt</span></div>
+    <div class="prog-h"><div class="big">${done} <span>/ ${r.items.length}</span> erledigt</div><div class="big" data-l="total">${fmt(r.total)}</div></div>
+    <div class="segs">${segs}</div>
+    ${groups}
+    ${addForm('run')}
+  </div>
+  <div class="bottom"><button class="btn second" data-a="add-open" data-v="run">${I.plus}Handgriff</button><button class="btn primary" data-a="end-run">Run beenden</button></div>`;
+}
+
+function fActive() {
+  const r = S.run, a = activeItem();
+  if (!a) {
+    let body;
+    if (!r) body = `<div class="empty" style="padding-top:200px">Kein Run aktiv.<div style="margin-top:20px"><button class="btn primary" data-a="new-run">${I.play}Run starten</button></div></div>`;
+    else {
+      const nxt = r.items.find(i => i.status === 'todo' || i.status === 'pause');
+      const ld = r.lastDone && r.items.find(i => i.tid === r.lastDone && i.status === 'done');
+      const prev = ld ? `<div class="card" style="margin-top:28px"><div class="foot">Gerade erledigt</div><div style="display:flex;justify-content:space-between;margin-top:6px;font-weight:600"><span>${esc(task(ld.tid).name)}</span><span>${fmt(ld.elapsed)}${ld.target ? ` <span class="${dcls(ld.elapsed - ld.target)}">${sdelta(ld.elapsed - ld.target)}</span>` : ''}</span></div></div>` : '';
+      body = nxt ? `${prev}<div style="margin-top:120px"><div class="foot">Als Nächstes</div>
+        <div class="act-name">${esc(task(nxt.tid).name)}</div>
+        <div class="meta" style="margin-top:8px"><span class="pill">${task(nxt.tid).cat}</span>${nxt.target ? `Ziel ${fmt(nxt.target)}` : 'Erster Lauf'}</div>
+        <div class="ctl"><button class="btn primary" data-a="open" data-id="${nxt.tid}">${I.play}Starten</button></div></div>`
+        : `${prev}<div class="empty" style="padding-top:140px">Alle Handgriffe erledigt.<div style="margin-top:20px"><button class="btn primary" data-a="end-run">Run beenden</button></div></div>`;
+    }
+    return `${statusBar()}<div class="scroll"><div class="nav"><button data-a="go" data-v="2">${I.chevL}Liste</button></div>${body}</div>`;
+  }
+  const t = task(a.tid), ts = timerState(a), pz = a.status === 'pause';
+  const C = 2 * Math.PI * 124;
+  const timer = PICK.timer === 'ring'
+    ? `<div class="ringbox"><svg viewBox="0 0 264 264"><circle class="ring-track" cx="132" cy="132" r="124" fill="none" stroke-width="12"/>
+        <circle class="ring-prog" data-ring="${C}" cx="132" cy="132" r="124" fill="none" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C * (1 - ts.frac)}"/></svg>
+        <div class="ringtxt"><div class="bigt" data-l="big" data-over="big">${ts.big}</div><div class="bigsub" data-l="sub" data-over="sub">${pz ? 'Pausiert' : ts.sub}</div></div></div>`
+    : `<div class="numbox"><div class="bigt huge" data-l="big" data-over="big">${ts.big}</div><div class="bigsub" style="max-width:none" data-l="sub" data-over="sub">${pz ? 'Pausiert' : ts.sub}</div>
+        <div class="numbar"><i data-bar data-over="bar"></i></div></div>`;
+  return `${statusBar()}<div class="scroll ${pz ? 'paused' : ''}">
+    <div class="nav"><button data-a="go" data-v="2">${I.chevL}Liste</button><span class="foot">${S.run.items.filter(i => i.status === 'done').length} / ${S.run.items.length}</span></div>
+    <span class="pill" style="margin-top:6px">${t.cat}</span>
+    <h2 class="act-name">${esc(t.name)}</h2>
+    ${timer}
+    <div class="ref"><span>${a.target ? `Letzter Run <b>${fmt(a.target)}</b>` : 'Noch kein letzter Run'}</span></div>
+    <div class="ctl">
+      <button class="btn primary" data-a="toggle">${pz ? I.play + 'Weiter' : I.pause + 'Pause'}</button>
+      <button class="btn second" data-a="finish">${I.check}Fertig</button>
+      <button class="btn third" data-a="skip">${I.skip}Überspringen</button>
+    </div>
+    <div class="la-hint"><span class="dot ${pz ? 'paused' : 'live'}"></span>Live Activity aktiv</div>
+  </div>`;
+}
+
+function fLock() {
+  const a = activeItem();
+  const days = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  const d = new Date();
+  let island = '<div class="island"></div>', card = '';
+  if (a) {
+    const t = task(a.tid), ts = timerState(a), pz = a.status === 'pause', c = 2 * Math.PI * 8;
+    const start = a.startedAt || Date.now() - a.elapsed * 1000;
+    const cls = ts.mode === 'over' ? 'is-over' : ts.mode === 'watch' ? 'is-watch' : '';
+    island = `<div class="island wide"><svg class="mini" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="#333" stroke-width="3"/>
+      <circle class="ring-prog ${cls}" data-ring="${c}" cx="11" cy="11" r="8" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - ts.frac)}"/></svg>
+      <span class="it ${cls}" data-l="big" data-over="it">${ts.big}</span></div>`;
+    card = `<div class="la">
+      <div class="la-top"><span class="la-icon">${I.check}</span>
+        <div class="grow"><div class="la-name">${esc(t.name)}</div><div class="la-cat">${t.cat}${pz ? ' · Pausiert' : ''}</div></div>
+        <div class="la-time ${cls}" data-l="big" data-over="la">${ts.big}</div></div>
+      ${a.target ? `<div class="la-bar"><i data-bar data-over="bar"></i></div>
+      <div class="la-span"><span>${hhmm(start)}</span><span data-l="end">${hhmm(start + a.target * 1000)}</span></div>`
+      : `<div class="la-span" style="margin-top:12px"><span>seit ${hhmm(start)}</span><span>Erster Lauf</span></div>`}
+      <div class="la-btns"><button data-a="toggle">${pz ? I.play + 'Weiter' : I.pause + 'Pause'}</button><button class="ok" data-a="finish">${I.checkS}Fertig</button></div>
+    </div>
+    <div class="la-live"><span class="dot ${pz ? 'paused' : 'live'}"></span>${pz ? 'Pausiert' : 'Live, aktualisiert jede Sekunde'}</div>`;
+  }
+  return `<div class="lock"></div>${island}
+    <div class="lock-top" style="position:relative"><div class="lk">${I.lock}</div>
+      <div class="lock-date">${days[d.getDay()]}, ${d.getDate()}. ${months[d.getMonth()]}</div>
+      <div class="lock-clock" data-l="clock">${hhmm(Date.now())}</div></div>
+    ${card}
+    <div class="lock-btn" style="left:46px">${I.torch}</div><div class="lock-btn" style="right:46px">${I.camera}</div>`;
+}
+
+function fSummary() {
+  const s = S.summary, timed = s.items.filter(i => i.target);
+  const max = Math.max(1, ...s.items.map(i => Math.max(i.target || 0, i.actual)));
+  const rel = i => (i.actual - i.target) / i.target;
+  const fast = timed.length ? timed.reduce((a, b) => rel(b) < rel(a) ? b : a) : null;
+  const slow = timed.filter(i => i.actual > i.target).reduce((a, b) => !a || rel(b) > rel(a) ? b : a, null);
+  const hl = (lab, ic, i, none) => `<div class="card"><div class="lab">${ic}${lab}</div>${i
+    ? `<div class="nm">${esc(i.name)}</div><div class="dv ${dcls(i.actual - i.target)}">${sdelta(i.actual - i.target)}</div>`
+    : `<div class="nm muted">${none}</div>`}</div>`;
+  const rows = s.items.map(i => {
+    const d = i.target ? i.actual - i.target : null;
+    return `<div class="row srow"><div class="top"><span class="name">${esc(i.name)}</span><b class="${d === null ? 'muted' : dcls(d)}">${d === null ? 'neu' : sdelta(d)}</b></div>
+      <div class="sbar"><i style="width:${i.actual / max * 100}%;background:${d === null ? 'var(--grey)' : d <= 0 ? 'var(--good)' : 'var(--bad)'}"></i>${i.target ? `<u style="left:${i.target / max * 100}%"></u>` : ''}</div>
+      <div class="foot">${i.target ? `Ziel ${fmt(i.target)} · ` : ''}Ist ${fmt(i.actual)}</div></div>`;
+  }).join('');
+  return `${statusBar()}<div class="scroll" style="padding-bottom:20px">
+    <div class="nav"><span class="foot">${s.label}</span></div>
+    <div class="foot" style="margin-top:6px">Gesamtzeit</div>
+    <div class="sum-total">${fmt(s.total)}</div>
+    <div class="sum-head ${dcls(s.delta)}">${fmt(Math.abs(s.delta))} ${s.delta <= 0 ? 'schneller' : 'langsamer'} als der letzte Run</div>
+    <div class="hl">${hl('Schnellster', I.bolt, fast, 'Keine Zielzeit')}${hl('Langsamster', I.clock, slow, 'Alles im Ziel')}</div>
+    <div class="sec-h"><span>${s.items.length} Handgriffe</span><span>weiß = Zielzeit</span></div>
+    <div class="group">${rows || '<div class="empty">Kein Handgriff erledigt.</div>'}</div>
+  </div>
+  <div class="bottom"><button class="btn second" data-a="go" data-v="1">Fertig</button><button class="btn primary" data-a="new-run">Nochmal</button></div>`;
+}
+
+const FRAMES = [['Home', fHome], ['Run-Liste', fRun], ['Laufender Handgriff', fActive], ['Lock Screen', fLock], ['Zusammenfassung', fSummary]];
+
+/* ---------- render ---------- */
+const root = document.getElementById('frames');
+root.innerHTML = FRAMES.map(([n], i) => `<div class="frame-wrap"><div class="frame-label"><span>${i + 1}</span>${n}</div>
+  <div class="phone" id="f${i + 1}"><div class="screen"></div>${i === 3 ? '' : '<div class="island"></div>'}<div class="homebar"></div></div></div>`).join('');
+
+function render() {
+  const focused = document.activeElement && document.activeElement.id === 'addName';
+  FRAMES.forEach(([, fn], i) => {
+    const scr = document.querySelector(`#f${i + 1} .screen`);
+    const sc = scr.querySelector('.scroll'), top = sc ? sc.scrollTop : 0;
+    scr.innerHTML = fn();
+    const sc2 = scr.querySelector('.scroll'); if (sc2) sc2.scrollTop = top;
+  });
+  const inp = document.getElementById('addName');
+  if (inp && (focused || S.add && S.add.fresh)) { inp.focus(); S.add.fresh = false; }
+  live();
+}
+
+function live() {
+  const set = (k, v) => document.querySelectorAll(`[data-l="${k}"]`).forEach(e => { if (e.textContent !== v) e.textContent = v; });
+  set('clock', hhmm(Date.now()));
+  if (S.run) set('total', fmt(S.run.total));
+  const a = activeItem(); if (!a) return;
+  const ts = timerState(a), pz = a.status === 'pause';
+  set('big', ts.big);
+  if (!pz) { set('sub', ts.sub); set('row', ts.row); }
+  document.querySelectorAll('[data-over]').forEach(e => e.classList.toggle('is-over', ts.mode === 'over'));
+  document.querySelectorAll('[data-over="rowdot"]').forEach(e => e.classList.toggle('over', ts.mode === 'over'));
+  document.querySelectorAll('[data-ring]').forEach(e => {
+    e.style.strokeDashoffset = e.dataset.ring * (1 - ts.frac);
+    e.classList.toggle('is-over', ts.mode === 'over'); e.classList.toggle('is-watch', ts.mode === 'watch');
+  });
+  document.querySelectorAll('[data-bar]').forEach(e => { e.style.width = (ts.mode === 'watch' ? ts.frac : ts.bar) * 100 + '%'; });
+}
+
+/* ---------- actions ---------- */
+function focusFrame(n) {
+  const el = document.getElementById('f' + n);
+  el.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+  el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 700);
+}
+function newRun() {
+  S.run = { total: 0, active: null, lastDone: null, items: grouped(S.tasks).flatMap(g => g[1]).map(t => ({ tid: t.id, target: t.last, status: 'todo', elapsed: 0, startedAt: 0 })) };
+  S.add = null;
+}
+function activate(id) {
+  const r = S.run, cur = activeItem();
+  if (cur && cur.tid !== id && cur.status === 'run') cur.status = 'pause';
+  const it = r.items.find(i => i.tid === id);
+  if (it.status === 'done' || it.status === 'skip') return;
+  it.status = 'run'; it.startedAt = Date.now() - it.elapsed * 1000; r.active = id;
+}
+function finish() {
+  const a = activeItem(); if (!a) return;
+  a.status = 'done'; S.run.lastDone = a.tid; S.run.active = null;
+}
+function endRun() {
+  const r = S.run; if (!r) return;
+  const done = r.items.filter(i => i.status === 'done');
+  const delta = done.filter(i => i.target).reduce((s, i) => s + i.elapsed - i.target, 0);
+  const label = 'Heute, ' + hhmm(Date.now());
+  S.summary = { label, total: r.total, delta, items: done.map(i => ({ name: task(i.tid).name, cat: task(i.tid).cat, target: i.target, actual: i.elapsed })) };
+  done.forEach(i => { task(i.tid).last = i.elapsed; });
+  S.lastRun = { label, total: r.total, delta };
+  S.run = null; S.add = null;
+}
+
+document.addEventListener('input', e => { if (e.target.dataset.in === 'name' && S.add) S.add.name = e.target.value; });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'addName') act('add-save'); });
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]'); if (!el) return;
+  e.stopPropagation();
+  act(el.dataset.a, el.dataset.id, el.dataset.v, el.dataset.d);
+});
+
+function act(a, id, v, d) {
+  const r = S.run;
+  switch (a) {
+    case 'pick': PICK[d] = v; renderBar(); break;
+    case 'copy': {
+      const txt = picksText();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).catch(() => {}).finally(() => {
+        const b = document.querySelector('.copy'); b.textContent = 'Kopiert'; setTimeout(() => renderBar(), 1200);
+      });
+      return;
+    }
+    case 'go': focusFrame(+v); return;
+    case 'new-run': newRun(); focusFrame(2); break;
+    case 'edit-home': S.editHome = !S.editHome; if (!S.editHome && S.add && S.add.where === 'home') S.add = null; break;
+    case 'del':
+      S.tasks = S.tasks.filter(t => t.id !== id);
+      if (r) { r.items = r.items.filter(i => i.tid !== id || i.status !== 'todo'); }
+      break;
+    case 'add-open': S.add = { where: v, name: '', cat: 'Putzen', fresh: true }; break;
+    case 'add-cat': S.add.cat = v; break;
+    case 'add-cancel': S.add = null; break;
+    case 'add-save': {
+      const name = (S.add.name || '').trim(); if (!name) return;
+      const t = { id: 'n' + uid++, name, cat: S.add.cat, last: null };
+      S.tasks.push(t);
+      if (S.add.where === 'run' && r) r.items.push({ tid: t.id, target: null, status: 'todo', elapsed: 0, startedAt: 0 });
+      S.add = null; break;
+    }
+    case 'open': {
+      if (!r) return;
+      const it = r.items.find(i => i.tid === id);
+      if (it.status === 'done' || it.status === 'skip') return;
+      if (r.active !== id) activate(id);
+      focusFrame(3); break;
+    }
+    case 'check': {
+      if (!r) return;
+      const it = r.items.find(i => i.tid === id);
+      if (r.active === id) finish();
+      else if (it.status === 'done' || it.status === 'skip') { it.status = 'todo'; it.elapsed = 0; }
+      else { activate(id); focusFrame(3); }
+      break;
+    }
+    case 'toggle': {
+      const it = activeItem(); if (!it) return;
+      it.status = it.status === 'run' ? 'pause' : 'run';
+      if (it.status === 'run') it.startedAt = Date.now() - it.elapsed * 1000;
+      break;
+    }
+    case 'finish': finish(); break;
+    case 'skip': { const it = activeItem(); if (!it) return; it.status = 'skip'; r.active = null; break; }
+    case 'end-run': endRun(); focusFrame(5); break;
+  }
+  render();
+}
+
+/* ---------- 1 Hz ticker ---------- */
+setInterval(() => {
+  if (S.run) {
+    S.run.total++;
+    const a = activeItem();
+    if (a && a.status === 'run') a.elapsed++;
+  }
+  live();
+}, 1000);
+
+renderBar();
+render();
+</script>
+</body>
+</html>

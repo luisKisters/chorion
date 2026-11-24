@@ -1,0 +1,8 @@
+.DS_Store
+Chorion/build/
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.agents/
+.claude/
+skills-lock.json
