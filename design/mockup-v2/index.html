@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chorion v2 mockup</title>
-<!-- designr mockup v2, round 1. App part: Chorion redesign (lists, statistics, timer). Picker part: designr template. -->
+<!-- designr mockup v2, round 2. App part: Chorion redesign (lists, statistics, timer). Picker part: designr template. -->
 <style>
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; background: #2b2b2b; color: #d8d8dc; font: 13px/1.4 -apple-system, system-ui, sans-serif; }
@@ -247,9 +247,13 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
 .fact span:first-child { color: var(--fg2); }
 .step { display: flex; align-items: center; gap: 4px; }
 .step button { width: 36px; height: 36px; border-radius: 50%; background: var(--raise); display: grid; place-items: center; font-size: 14px; }
-.step b { min-width: 72px; text-align: center; font-weight: 400; }
-.menu { position: absolute; right: 64px; top: 56px; z-index: 5; border-radius: 16px; background: var(--press); padding: 0 16px; min-width: 200px; height: 48px; display: flex; align-items: center; justify-content: space-between; }
-.menu .sf { color: var(--hot); }
+.step b { min-width: 104px; text-align: center; font-weight: 400; }
+.menu { position: absolute; right: 64px; top: 56px; z-index: 25; border-radius: 16px; background: var(--press); min-width: 220px; overflow: hidden; }
+.menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 48px; padding: 0 16px; }
+.menu button + button { border-top: 1px solid var(--hair); }
+.menu button:last-child .sf { color: var(--hot); }
+.scr > .menu { right: 72px; top: 114px; }
+.bar .r { display: flex; gap: 8px; }
 .fld { display: block; width: 100%; height: 52px; border-radius: 16px; background: var(--raise); padding: 0 16px; margin: 8px 0 20px; font-size: var(--fs-body); user-select: text; }
 .desk input::placeholder { color: var(--fg2); }
 .lbl { font-size: var(--fs-sub); color: var(--fg2); display: block; }
@@ -284,6 +288,22 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
 @keyframes up { from { transform: translateY(100%); } } @keyframes push { from { transform: translateX(100%); } } @keyframes pop { from { transform: translateY(16px); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .desk *, .ghost { animation: none !important; transition: none !important; } }
 
+/* round 2: rhythm, temporary lists, the note between two chores */
+.line { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; margin: 0 0 24px; }
+.line .nm, .line .sub { display: block; }
+.sheet .chips { margin-bottom: 20px; }
+.rhy .step { margin: -8px 0 20px; }
+.sw { width: 52px; height: 32px; border-radius: 16px; background: #4a4a4a; position: relative; flex: none; transition: background .2s; }
+.sw::before { content: ""; position: absolute; left: 2px; top: 2px; width: 28px; height: 28px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease); }
+.sw.on { background: var(--mint); } .sw.on::before { transform: translateX(20px); }
+.note { display: flex; align-items: center; gap: 12px; min-height: 60px; margin-bottom: 16px; padding: 8px 12px 8px 20px; border-radius: 30px; background: rgba(0,0,0,.42); }
+.note > .sf { color: var(--mint); }
+.note .x { flex: 1; min-width: 0; } .note .x span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.note .pill { background: rgba(255,255,255,.16); padding: 0 14px; }
+.cover .q { font-weight: 600; text-align: center; margin: 0 0 16px; } .cover .tempq.sub { text-align: center; margin: 0 24px 16px; text-wrap: balance; }
+.go-next .ttl, .go-next .mid { animation: pop .35s var(--ease); } .go-next .level { animation: rise .6s var(--ease); }
+@keyframes rise { from { height: 0; } }
+
 /* SF Symbols (semibold) as masks, and the status bar from the iPhone 17 simulator. Generated, do not edit. */
 :root {
   --st: url(data:image/png;base64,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);
@@ -314,6 +334,8 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
   --sf-lock-fill: url(data:image/png;base64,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);
   --sf-arrow-uturn-backward: url(data:image/png;base64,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);
   --sf-list-bullet: url(data:image/png;base64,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);
+  --sf-person-2-fill: url(data:image/png;base64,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);
+  --sf-pencil: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAAXNSR0IArs4c6QAAAGxlWElmTU0AKgAAAAgABAEaAAUAAAABAAAAPgEbAAUAAAABAAAARgEoAAMAAAABAAIAAIdpAAQAAAABAAAATgAAAAAAAACQAAAAAQAAAJAAAAABAAKgAgAEAAAAAQAAAICgAwAEAAAAAQAAAIAAAAAAIqTtcQAAAAlwSFlzAAAWJQAAFiUBSVIk8AAAA9hJREFUeAHtnbtu1EAUhgMCRABBS0FFEV6FBgok7i8Br5AKekRLQYFEATUgLoKKB4A3QAgkREHFnf9IjDSx4rVnMmufGX+Wjta38ZzzfWNn483GGxtMEIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAAIQgAAEILCTwCEtnti5iqUlENhSkY8VPxR/Fe8V5xVMCyBwVjV+U5j4OP5o+aaCqWECdpZ/V8Tiu/M3Gq5/0aVdUPXhkt+V3l2+vmhSDRZ/UTX9VHRF9y1/1b7HG+SwyJKuqOpfij7Zfetne1O4f5Ga1lf0AR16X8bhD2e0oYlTAvYz/bei72zvrrd9TzmthbQyCdggGPuj4G5mHzRzTuDaiEHwWvtw+Xcusi+9S9rwVHGkbwetXzUI3mj7sRVt2eSYgMkPv+q90HzqILAzH/mOBa9KLZYf3tANDYKrOmB4T/BK80dXdcA2vwR2k58yCJ4h36/cocxMfjiLg/Tu69CVYKgPtjslMEZ+GAzPVcOq9wROSyStPgIp8hkEfRQrXX9ZeQ9d9oP07qtdCTYrrZu0RWAv8m0w2F8BHYRknQSQX6e3IlkjvwjGOg+C/Dq9Fcka+UUw1nkQ5NfprUjWyC+Csc6DIL9Ob0WyRn4RjHUeBPl1eiuSNfKLYKzzIMiv01uRrHO/tBE+5OHefhEN8xwE+fNwd9Er8l1omCcJ5M/D3UWve5X/SFXweb4LlelJID+dWTMtkN+MyvRCkJ/OrJkWyG9GZXohyE9n1kwL5DejMr0Q5Kcza6YF8ptRmV5I/HXr8GFNyis3edKZu2mBfDcqpk8E+dMzd9Mj8t2omD4R5E/P3E2PyHejYvpEkD89czc9It+NiukTQf70zN30iHw3KqZPBPnTM3fTY85/44pv/3J7143K9ETsQQsfFLHQlHnkpzN31cIespQiPN4X+a5U5iXzJHMAID+Pt6tWp5WNPUgxPqvHzCPflcb8ZG4hPx9e7S3tgcqfEgcAZ37t1qP87fv6Yy73YR/kR/BamH2ZMAAeaF++q9eC9f81nBkh/6P2ua2wfZkaI7CtesKlPX61hy7bf+M4p7AbRExrJDAn4C+dut5p+Z7ivuJzZxuLayIw5wC4o5rst4CTioeKtwomCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACEIAABCAAAQhAAAIQgAAEIAABCEAAAhCAAAQgAAEIQAACENiVwD+w/XuwL1RhHQAAAABJRU5ErkJggg==);
 }
 </style>
 </head>
@@ -321,47 +343,68 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
 <div id="root"><div id="stage"><div class="desk" id="desk"></div></div><aside id="picker"></aside></div>
 <script>
 // ================= edit for each round =================
-const PRODUCT = 'Chorion', VERSION = 'v2', ROUND = 1;
+const PRODUCT = 'Chorion', VERSION = 'v2', ROUND = 2;
 const DESK = { w: 402, h: 874 };             // iPhone 17, in points
-const SCENES = [['home', 'Lists'], ['list', 'One list'], ['timer', 'Timer running'], ['over', 'Timer over time'], ['done', 'Chore finished'], ['stats', 'Statistics'], ['chore', 'One chore'], ['lock', 'Lock screen'], ['empty', 'First start'], ['old', 'The app today']];
+const SCENES = [['home', 'Lists'], ['list', 'One list'], ['temp', 'Temporary list'], ['newlist', 'New list'], ['newchore', 'New chore'], ['timer', 'Timer running'], ['over', 'Timer over time'], ['watch', 'Stopwatch'], ['next', 'Next chore in a list'], ['end', 'Temporary list finished'], ['done', 'One chore finished'], ['stats', 'Statistics'], ['chore', 'One chore'], ['lock', 'Lock screen'], ['empty', 'First start'], ['old', 'The app today']];
 const HOWTO = ['Everything in the phone is clickable, also adding and deleting.', 'Click the big time to jump 1 minute ahead.', 'The scene buttons only jump to a starting state.', 'Keys: G alignment guides.', 'Notes on one element: open Agentation (⌘⇧F), click the element, write. "Copy my picks" takes the notes.'];
 // The design read and dials from tasteskill (design-taste-frontend).
 const READ = 'Redesign (overhaul) of an iPhone utility for one person with ADHD who times household chores. Calm, Apple-native, dark. System type and SF Symbols, neutral greys, one accent (mint: running or done), red-orange only when a timer is over. Dials: VARIANCE 5, MOTION 4, DENSITY 4. App UI, so only the general rules apply.';
-const LOCKED = {};
+const LOCKED = { lists: 'tiles', due: 'rhythm', timer: 'fill', target: 'usual', after: 'flow', top: 'bars', rows: 'spark' };
 const BEFORE = {};
 const DECISIONS = [
-  { g: 'Round 1', id: 'lists', name: 'What your lists look like', fb: 'i wanna have lists of things like i can do', note: 'Look at the Lists tab. Every version starts a chore with one tap on play.', scene: 'home', hl: '.sech, .tile, .next, .segc', opts: [
+  { g: 'Round 2', id: 'result', name: 'Where you see your time when the next chore starts at once', fb: 'Dann soll es direkt in die nächste reingehen', note: 'Tap "Fertig" in the timer. The next chore starts without a question.', scene: 'next', hl: '.note, .okmark, .cover .ttl', opts: [
+    ['note', 'A short note in the next timer', 'The next timer runs at once. Your time for the last chore stays above the buttons for 6 seconds. "Zurück" there undoes a wrong tap on "Fertig".'],
+    ['full', 'The result fills the screen for 2 seconds', 'You see your time in large numbers. Then the next timer starts on its own. You do not have to tap.'],
+    ['none', 'Only at the end of the list', 'The timer changes to the next chore and shows nothing else. The summary at the end has all times.'],
+  ] },
+  { id: 'enough', name: 'When the stopwatch becomes a countdown', fb: 'when there isnt enough data i think there should be just a stopwatch basically', note: 'This chore was measured 2 times. The stopwatch only counts up, so the screen stays black.', scene: 'watch', hl: '.big, .mid .sub', opts: [
+    ['3', 'After 3 times', 'With 3 times, one unusual time no longer decides the target. For a weekly chore this takes 3 weeks.'],
+    ['1', 'After the first time (as today)', 'The countdown comes quickly, but the target is only one time and can be far off.'],
+    ['5', 'After 5 times', 'The target is the most reliable. A monthly chore stays a stopwatch for 5 months.'],
+  ] },
+  { id: 'rhy', name: 'Where you set the rhythm of a chore', fb: 'das der rythumus erst hier definiert wird ergibt null sinn das muss früher kommen', note: 'You set it when you add the chore. The page of a chore only shows it. To change it later: "…", then "Bearbeiten".', scene: 'newchore', hl: '.rhy', opts: [
+    ['chore', 'You choose it for each new chore', 'Name, list and rhythm are in one step. "Jede Woche" is already selected.'],
+    ['list', 'Once per list, new chores take it over', 'You choose a rhythm when you make the list. A new chore takes it over, and "Ändern" sets a different one. Also look at the scene "New list".'],
+    ['guess', 'The app suggests it from the name', 'Type a name: "Müll" gives every 3 days, "Fenster" gives every month. "Ändern" corrects it.'],
+  ] },
+  { id: 'temp', name: 'When a temporary list is finished', fb: 'ich will auch, dass eine Liste temporär sein kann', note: 'The switch "Temporär" is in the scene "New list". Chores in a temporary list have no rhythm: you do them once.', scene: 'end', hl: '.tempq, .tempb', opts: [
+    ['auto', 'It goes away on its own', 'When all is done, the list is removed. One tap keeps it for next time. Your times stay in the statistics.'],
+    ['ask', 'The app asks: delete or keep', 'You decide each time. "Behalten" opens all chores again, for example for the next visit.'],
+    ['date', 'It stays until a day you choose', 'You choose the last day when you make the list. The list goes away after that day, also when something is still open.'],
+  ] },
+  { id: 'lists', lock: true, name: 'What your lists look like', fb: 'i wanna have lists of things like i can do', note: 'Look at the Lists tab. Every version starts a chore with one tap on play.', scene: 'home', hl: '.sech, .tile, .next, .segc', opts: [
     ['open', 'Several lists, open below each other', 'Kitchen, bathroom, laundry and so on on one page. Each list shows the 3 chores that need you most. Tap the list name for the full list. The button at the list name starts the whole list.'],
     ['tiles', 'Several lists as tiles', 'One tile per list. Tap a tile to see its chores. Below the tiles: the 3 chores that need you most from all lists. Calmer, but one more tap.'],
     ['one', 'One to-do list, most important first', 'No separate lists on this page. One large card says what is next. Everything else follows below in order.'],
     ['time', 'By free time: 5, 15, 30, 60 minutes', 'You say how much time you have. The app fills it with chores that fit, from your measured times. "Other chores" gives a new selection.'],
   ] },
-  { id: 'due', name: 'How a list says what needs doing', fb: 'its unclear', note: 'Look at the grey line under each chore and at the order.', scene: 'home', hl: '.row .sb, .row .nm', opts: [
+  { id: 'due', lock: true, name: 'How a list says what needs doing', fb: 'its unclear', note: 'Look at the grey line under each chore and at the order.', scene: 'home', hl: '.row .sb, .row .nm', opts: [
     ['ago', 'How long ago: "vor 6 Tagen", oldest first', 'Uses the history the app already has. Nothing to set up and no pressure.'],
     ['rhythm', 'Your rhythm: "heute dran", "2 Tage überfällig"', 'Each chore gets a rhythm, for example every 4 days. You change it in the chore. Overdue chores get a dot and come first. This is new data in the app.'],
     ['plain', 'Nothing: only name and time, your own order', 'The calmest list. You decide what needs doing.'],
   ] },
-  { id: 'timer', name: 'The running timer', fb: 'rn the ui is dogshit imo its unclear', note: 'The Live Activity on the lock screen stays in every version.', scene: 'timer', hl: '.level, .ring, .disc', opts: [
+  { id: 'timer', lock: true, name: 'The running timer', fb: 'rn the ui is dogshit imo its unclear', note: 'The Live Activity on the lock screen stays in every version.', scene: 'timer', hl: '.level, .ring, .disc', opts: [
     ['fill', 'The whole screen drains', 'The coloured level sinks with the time that is left. You can read it from across the room. Over time the whole screen is red-orange.'],
     ['disc', 'A disc that gets smaller', 'Like a Time Timer clock: the coloured slice is the time that is left. Over time a red-orange slice grows.'],
     ['ring', 'Ring (as today)', 'The ring from the current app, with fewer words around it.'],
   ] },
-  { id: 'target', name: 'Which time counts down', fb: 'its unclear', note: 'Today it is the last time only, so one bad day changes the target. The times in the lists use the same value.', scene: 'timer', hl: '.big, .mid .sub', opts: [
+  { id: 'target', lock: true, name: 'Which time counts down', fb: 'its unclear', note: 'Today it is the last time only, so one bad day changes the target. The times in the lists use the same value.', scene: 'timer', hl: '.big, .mid .sub', opts: [
     ['usual', 'Your usual time (middle of the last 5)', 'One very fast or very slow time does not change the target.'],
     ['last', 'The last time (as today)', 'The target is exactly how long you needed last time.'],
     ['best', 'Your best time', 'You always race your record. You are over time more often.'],
   ] },
-  { id: 'after', name: 'When a chore is finished', fb: 'its unclear', note: 'Finish a chore with "Fertig" to see it.', scene: 'done', hl: '.upnext, .toast, .ctl', opts: [
-    ['ask', 'Show the result, then ask for the next one', 'You see your time against the target. One tap starts the next chore.'],
+  { id: 'after', lock: true, name: 'When a chore is finished', fb: 'its unclear', note: 'Finish a chore with "Fertig" to see it.', scene: 'next', hl: '.upnext, .toast, .ctl', opts: [
+    ['flow', 'In a list: straight into the next one. One chore alone: result first', 'In a list the next timer starts when you tap "Fertig". There is no question in between. If you start only one chore, you see the result and choose.'],
+    ['ask', 'Show the result, then ask for the next one (round 1)', 'You see your time against the target. One tap starts the next chore.'],
     ['auto', 'Start the next one after 5 seconds', 'The next chore starts on its own, so you stay in the flow. "Zur Liste" stops it.'],
     ['list', 'Go straight back to the list', 'A short note at the bottom shows the result and offers the next chore.'],
   ] },
-  { id: 'top', name: 'Top of the statistics', fb: 'nice stats as well', note: 'Tap a bar or a day to see its value.', scene: 'stats', hl: '.statsTop', opts: [
+  { id: 'top', lock: true, name: 'Top of the statistics', fb: 'nice stats as well', note: 'Tap a bar or a day to see its value.', scene: 'stats', hl: '.statsTop', opts: [
     ['bars', 'Your time per day', 'The total, the difference to the days before, and one bar per day. Switch to 4 or 12 weeks.'],
     ['where', 'Where your time goes', 'The same total, split by list: kitchen, bathroom, laundry and so on.'],
     ['cal', 'On which days you did something', 'A calendar of the last 12 weeks. A brighter day means more minutes.'],
   ] },
-  { id: 'rows', name: 'How long each chore really takes', fb: 'nice stats as well', note: 'Tap a chore for its full history.', scene: 'stats', hl: '.srow', opts: [
+  { id: 'rows', lock: true, name: 'How long each chore really takes', fb: 'nice stats as well', note: 'Tap a chore for its full history.', scene: 'stats', hl: '.srow', opts: [
     ['spark', 'Usual time with a line of the last 10 times', 'The line shows if a chore gets faster or slower. The number is your usual time.'],
     ['range', 'From fastest to slowest', 'The bar goes from your fastest to your slowest time. The dot is your usual time. All chores share one scale.'],
     ['bar', 'Longest chore first, as bars', 'One bar per chore. It answers only one question: what takes the most time.'],
@@ -381,24 +424,41 @@ const DEF = {
     ['dusche', 'bad', 'Dusche putzen', 560, 540, 7, 9], ['wasch', 'bad', 'Waschbecken und Spiegel', 380, 350, 4, 3], ['wc', 'bad', 'WC putzen', 330, 300, 4, 4], ['tuecher', 'bad', 'Handtücher wechseln', 130, 125, 7, 5],
     ['maschine', 'waesche', 'Waschmaschine füllen', 260, 235, 4, 4], ['haengen', 'waesche', 'Wäsche aufhängen', 620, 650, 4, 3], ['falten', 'waesche', 'Wäsche zusammenlegen', 1150, 940, 5, 6],
     ['saugen', 'wohnen', 'Staubsaugen', 1180, 1090, 6, 7], ['staub', 'wohnen', 'Staub wischen', 540, 555, 10, 8], ['giessen', 'wohnen', 'Pflanzen gießen', 340, 330, 5, 5],
-    ['balkon', 'wohnen', 'Kräuter auf dem Balkon zurückschneiden', 0, 0, 21, null],
+    ['fenster', 'wohnen', 'Fenster putzen', 1500, 1440, 30, 12], ['balkon', 'wohnen', 'Kräuter auf dem Balkon zurückschneiden', 0, 0, 21, null],
   ],
 };
-const ICONS = ['refrigerator.fill', 'shower.fill', 'washer.fill', 'sofa.fill', 'bed.double.fill', 'leaf.fill'];
+// A temporary list: id, name, usual seconds, times measured on earlier visits, done yesterday
+const TEMP = [['bett', 'Gästebett beziehen', 420, 4, false], ['flur', 'Flur aufräumen', 510, 4, false], ['glaeser', 'Gläser und Kerzen hinstellen', 190, 3, false], ['bad2', 'Gästehandtücher rauslegen', 80, 3, true], ['kalt', 'Getränke kalt stellen', 150, 3, true]];
+// The first word that fits gives the suggested rhythm in days.
+const GUESS = [[/müll|spülm|abwasch|geschirr|katze/i, 3], [/bett|saug|dusche|wc|toilette|handt|wisch|staub/i, 7], [/pflanz|gieß/i, 3], [/kühl|backofen|herd/i, 14], [/fenster|keller|entkalk|balkon|matratze/i, 30]];
+const guess = n => (GUESS.find(g => g[0].test(n)) || [0, 7])[1];
+const LISTDAYS = { kueche: 3, bad: 7, waesche: 7, wohnen: 7 };
+const EV = { 1: 'jeden Tag', 7: 'jede Woche', 14: 'alle 2 Wochen', 30: 'jeden Monat' }, every = n => EV[n] || 'alle ' + n + ' Tage', cap = x => x[0].toUpperCase() + x.slice(1);
+const ENDS = [[1, 'Morgen'], [3, 'Sonntag'], [14, 'In 2 Wochen']];
+const ICONS = ['refrigerator.fill', 'shower.fill', 'washer.fill', 'sofa.fill', 'bed.double.fill', 'leaf.fill', 'person.2.fill'];
+const blank = (kind, both, list) => ({ kind, both, name: '', list: list || A.lists[0]?.id, icon: 'bed.double.fill', temp: false, end: 3, every: null, open: false });
 const NAV = () => ({ tab: 'lists', list: null, chore: null, cover: false, lock: false, old: false, add: null, menu: false, toast: null, bar: null, enter: null, oldN: 0 });
 function fresh(empty) {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const recs = [];
   if (!empty) DEF.chores.forEach(([c, , , from, to, every, last]) => {
     if (last === null) return;
-    for (let d = last, i = 0; d < 170; i++) {
+    for (let d = last, i = 0; d < (c === 'fenster' ? 60 : 170); i++) {
       const p = 1 - d / 170, odd = rnd() > .93 ? 1.35 : 1;
       recs.push({ c, d, s: Math.round((from + (to - from) * p) * (1 + (rnd() - .5) * .3) * odd) });
       d += Math.max(1, every + Math.round((rnd() - .45) * every * .6));
     }
   });
   const mk = () => DEF.chores.map(([id, list, name, , , every]) => ({ id, list, name, every }));
-  return { ...NAV(), lists: empty ? [] : DEF.lists.map(([id, name, icon]) => ({ id, name, icon })), chores: empty ? [] : mk(), recs, timer: null, period: 'd', free: 15, mix: 0 };
+  const a = { ...NAV(), lists: empty ? [] : DEF.lists.map(([id, name, icon]) => ({ id, name, icon, every: LISTDAYS[id] })), chores: empty ? [] : mk(), recs, timer: null, period: 'd', free: 15, mix: 0 };
+  if (!empty) seedTemp(a);
+  return a;
+}
+function seedTemp(a) {
+  a.lists = a.lists.filter(l => l.id !== 'besuch').concat({ id: 'besuch', name: 'Besuch am Samstag', icon: 'person.2.fill', temp: true, end: 3 });
+  const mine = TEMP.map(t => t[0]);
+  a.chores = a.chores.filter(c => c.list !== 'besuch').concat(TEMP.map(([id, name, , , done]) => ({ id, list: 'besuch', name, every: null, done })));
+  a.recs = a.recs.filter(r => !mine.includes(r.c)).concat(TEMP.flatMap(([c, , s, n, done]) => Array.from({ length: n }, (_, i) => ({ c, d: done && !i ? 1 : 26 + i * 33, s: s + [12, -18, 25, -6][i] }))));
 }
 // ---------- values ----------
 const by = f => (a, b) => f(a) - f(b);
@@ -407,12 +467,16 @@ const listOf = id => A.lists.find(l => l.id === id);
 const hist = id => A.recs.filter(r => r.c === id).sort(by(r => r.d));       // newest first
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2)) : null; };
 const usual = id => median(hist(id).slice(0, 5).map(r => r.s));
-const target = id => { const h = hist(id); if (!h.length) return null; const t = C('target'); return t === 'last' ? h[0].s : t === 'best' ? Math.min(...h.map(r => r.s)) : usual(id); };
+const est = id => { const h = hist(id); if (!h.length) return null; const t = C('target'); return t === 'last' ? h[0].s : t === 'best' ? Math.min(...h.map(r => r.s)) : usual(id); };
+// The countdown needs enough times. Before that the timer is a stopwatch.
+const need = id => +C('enough') - hist(id).length;
+const target = id => (need(id) > 0 ? null : est(id));
+const isTemp = c => !!listOf(c.list)?.temp;
 const since = id => { const h = hist(id); return h.length ? h[0].d : null; };
-const isDone = id => since(id) === 0;
+const isDone = id => { const c = chore(id); return c && isTemp(c) ? !!c.done : since(id) === 0; };
 const dueIn = c => { const s = since(c.id); return s === null ? 0 : c.every - s; };
 const sum = a => a.reduce((x, y) => x + y, 0);
-const secs = cs => sum(cs.map(c => target(c.id) || 0));
+const secs = cs => sum(cs.map(c => est(c.id) || 0));
 const ms = s => Math.floor(Math.abs(s) / 60) + ':' + String(Math.abs(s) % 60).padStart(2, '0');
 const min = s => (s === null ? 'neu' : Math.max(1, Math.round(s / 60)) + ' Min');
 const dur = s => { const m = Math.round(s / 60); return m < 60 ? m + ' Min' : Math.floor(m / 60) + ' Std' + (m % 60 ? ' ' + (m % 60) + ' Min' : ''); };
@@ -422,33 +486,37 @@ const date = d => dt(d).toLocaleDateString('de-DE', { weekday: 'short', day: 'nu
 const pl = (n, a, b) => n + ' ' + (n === 1 ? a : b);
 function order(cs) {
   const w = C('due');
-  if (w === 'plain') return [...cs].sort(by(c => (isDone(c.id) ? 1 : 0)));
+  if (w === 'plain' || (cs[0] && isTemp(cs[0]))) return [...cs].sort(by(c => (isDone(c.id) ? 1 : 0)));
   const k = w === 'rhythm' ? c => dueIn(c) : c => -(since(c.id) ?? -.5);
   return [...cs].sort(by(c => (isDone(c.id) ? 1e4 : 0) + k(c)));
 }
-const todo = l => order(A.chores.filter(c => (!l || c.list === l) && !isDone(c.id)));
-const doneToday = l => A.chores.filter(c => (!l || c.list === l) && isDone(c.id));
+// A temporary list stays out of the shared order: its chores have no rhythm.
+const todo = l => order(A.chores.filter(c => (l ? c.list === l : !isTemp(c)) && !isDone(c.id)));
+const doneToday = l => A.chores.filter(c => (!l || c.list === l) && isDone(c.id) && (l || since(c.id) === 0));
+const tempSub = l => { const cs = A.chores.filter(c => c.list === l.id); return (C('temp') === 'date' ? 'Bis ' + dt(-l.end).toLocaleDateString('de-DE', { weekday: 'long' }) : 'Temporär') + (cs.length ? ', ' + cs.filter(c => c.done).length + ' von ' + cs.length + ' erledigt' : ''); };
 function hint(c) {
   if (isDone(c.id)) return '';
-  if (C('due') === 'plain') return '';
+  if (C('due') === 'plain' || isTemp(c)) return '';
+  if (C('due') === 'rhythm' && since(c.id) === null) return cap(every(c.every));
   if (C('due') === 'ago' || since(c.id) === null) return ago(since(c.id));
-  const n = dueIn(c);
-  return n < 0 ? '<i class="dot"></i>' + pl(-n, 'Tag', 'Tage') + ' überfällig' : n === 0 ? 'heute dran' : n === 1 ? 'morgen' : 'in ' + n + ' Tagen';
+  return (dueIn(c) < 0 ? '<i class="dot"></i>' : '') + dueTxt(c);
 }
+const dueTxt = c => { const n = dueIn(c); return isDone(c.id) ? 'heute erledigt' : n < 0 ? pl(-n, 'Tag', 'Tage') + ' überfällig' : n === 0 ? 'heute dran' : n === 1 ? 'morgen' : 'in ' + n + ' Tagen'; };
 // ---------- timer ----------
 const T = () => A.timer;
 const elapsed = t => Math.floor((t.acc + (t.on ? now() - t.on : 0)) / 1000);
 function read(t) {
   const e = elapsed(t), g = t.goal;
-  if (!g) return { mode: 'new', text: ms(e), frac: 0, ring: (e % 60) / 60, sub: 'Erstes Mal, die Zeit wird gemessen' };
+  if (!g) return { mode: 'new', text: ms(e), frac: 0, ring: (e % 60) / 60, sub: toGo(t.id) };
   if (e <= g) return { mode: 'down', text: ms(g - e), frac: (g - e) / g };
   return { mode: 'over', text: '+' + ms(e - g), frac: C('timer') === 'fill' && !A.lock ? 1 : Math.min(1, (e - g) / g) };
 }
+const toGo = id => { const n = need(id); return n <= 1 ? 'Ab dem nächsten Mal mit Countdown' : 'Noch ' + n + ' Mal, dann mit Countdown'; };
 const word = { usual: 'üblich', last: 'letztes Mal', best: 'Bestzeit' };
 const than = { usual: 'als üblich', last: 'als letztes Mal', best: 'als deine Bestzeit' };
 function begin(id, queue, list) {
   const old = T();
-  A.timer = { id, acc: 0, on: now(), goal: target(id), queue: queue || [id], list: list || null, results: old && queue && old.queue === queue ? old.results : [], phase: 'run' };
+  A.timer = { id, acc: 0, on: now(), goal: target(id), queue: queue || [id], list: list || null, results: old && queue && old.queue === queue ? old.results : [], phase: 'run', note: null };
 }
 function startOne(id) { if (T() && T().phase === 'run' && T().id === id) return openCover(); begin(id); openCover(); }
 function startMany(cs, list) { if (!cs.length) return; const q = cs.map(c => c.id); begin(q[0], q, list); openCover(); }
@@ -460,39 +528,54 @@ function nextId(t) {
 }
 const isRound = t => t.queue.length > 1;
 function finish(skip) {
-  const t = T(), s = elapsed(t);
+  const t = T(), s = elapsed(t), c = chore(t.id), flow = C('after') === 'flow' && isRound(t);
+  const back = { ...t, acc: s * 1000, on: null, results: [...t.results], note: null };
   if (skip && !isRound(t)) { A.timer = null; A.cover = false; return; }
-  if (!skip) { A.recs.push({ c: t.id, d: 0, s }); t.results.push({ c: t.id, s, goal: t.goal }); }
+  if (!skip) { A.recs.push({ c: t.id, d: 0, s }); t.results.push({ c: t.id, s, goal: t.goal }); if (isTemp(c)) c.done = true; }
   t.last = skip ? null : { s, goal: t.goal }; t.on = null; t.next = nextId(t);
   if (skip) { if (t.next) return goNext(); t.phase = 'sum'; if (!t.results.length) { A.timer = null; A.cover = false; } return; }
-  if (isRound(t) && !t.next) { t.phase = 'sum'; return; }
+  if (!t.next && (isRound(t) || endOf(t))) { t.phase = 'sum'; if (!t.list && endOf(t)) t.list = c.list; return; }
+  if (flow && C('result') === 'full') { t.phase = 'done'; t.quick = true; t.auto = now() + 2000; return; }
+  if (flow) { goNext(); if (C('result') === 'note') T().note = { s, goal: t.goal, c: t.id, back, until: now() + 6000 }; return; }
   if (C('after') === 'list') { A.toast = { c: t.id, next: t.next }; A.enter = 'toast'; A.cover = false; t.phase = 'wait'; return; }
   t.phase = 'done'; if (C('after') === 'auto' && t.next) t.auto = now() + 5000;
 }
-function goNext() { const t = T(); if (!t || !t.next) return; begin(t.next, isRound(t) ? t.queue : null, t.list); A.toast = null; if (!A.lock) { if (!A.cover) A.enter = 'cover'; A.cover = true; } }
-function leave() { if (T() && T().phase !== 'run') A.timer = null; A.cover = false; }
-const against = r => { if (!r.goal) return 'Zum ersten Mal gemessen'; const d = r.s - r.goal; return Math.abs(d) < 5 ? 'Genau wie ' + (C('target') === 'usual' ? 'üblich' : C('target') === 'last' ? 'letztes Mal' : 'deine Bestzeit') : (Math.abs(d) < 60 ? Math.abs(d) + ' Sekunden' : ms(d) + ' Min') + (d < 0 ? ' schneller ' : ' langsamer ') + than[C('target')]; };
+function goNext() { const t = T(); if (!t || !t.next) return; begin(t.next, isRound(t) ? t.queue : null, t.list); A.toast = null; if (!A.lock && !(isRound(t) && C('after') === 'flow' && !A.cover)) { A.enter = A.cover ? 'next' : 'cover'; A.cover = true; } }
+// "Zurück" in the note: the last chore runs again from the same second.
+function undoFinish() { const b = T().note.back, i = A.recs.map(r => r.c === b.id && r.d === 0).lastIndexOf(true); if (i >= 0) A.recs.splice(i, 1); if (chore(b.id)) chore(b.id).done = false; A.timer = { ...b, on: now(), next: null, last: null }; A.enter = 'next'; }
+// A temporary list is finished when none of its chores is open.
+const endOf = t => { const l = listOf(t.list || chore(t.id)?.list); return l && l.temp && !A.chores.some(c => c.list === l.id && !c.done) ? l : null; };
+function dropList(id) { A.lists = A.lists.filter(l => l.id !== id); A.chores = A.chores.filter(c => c.list !== id); if (A.list === id) A.list = null; }
+function leave(keep) { const t = T(), l = t && t.phase === 'sum' && endOf(t); if (l && keep) A.chores.forEach(c => { if (c.list === l.id) c.done = false; }); else if (l && C('temp') !== 'date') dropList(l.id); if (t && t.phase !== 'run') A.timer = null; A.cover = false; }
+const against = r => { if (!r.goal) { const n = hist(r.c || T().id).length; return n < 2 ? 'Zum ersten Mal gemessen' : 'Zum ' + n + '. Mal gemessen'; } const d = r.s - r.goal; return Math.abs(d) < 5 ? 'Genau wie ' + (C('target') === 'usual' ? 'üblich' : C('target') === 'last' ? 'letztes Mal' : 'deine Bestzeit') : (Math.abs(d) < 60 ? Math.abs(d) + ' Sekunden' : ms(d) + ' Min') + (d < 0 ? ' schneller ' : ' langsamer ') + than[C('target')]; };
 
 // ---------- scenes ----------
 function applyScene(id) {
   if (id !== 'empty' && !A.lists.length) A = fresh();
   if (id === 'empty') A = fresh(true);
   const go = x => Object.assign(A, NAV(), x);
-  const demo = left => { const q = order(A.chores.filter(c => c.list === 'kueche')).map(c => c.id); A.recs = A.recs.filter(r => !(r.c === 'herd' && r.d === 0)); const qq = [...q.filter(x => x !== 'herd')]; qq.splice(1, 0, 'herd'); begin('herd', qq, 'kueche'); T().acc = (T().goal - left) * 1000; T().results = [{ c: qq[0], s: (target(qq[0]) || 60) - 22, goal: target(qq[0]) }]; };
+  const demo = left => { seedTemp(A); const q = order(A.chores.filter(c => c.list === 'kueche')).map(c => c.id); A.recs = A.recs.filter(r => !(r.c === 'herd' && r.d === 0)); const qq = [...q.filter(x => x !== 'herd')]; qq.splice(1, 0, 'herd'); begin('herd', qq, 'kueche'); T().acc = (T().goal - left) * 1000; T().results = [{ c: qq[0], s: (target(qq[0]) || 60) - 22, goal: target(qq[0]) }]; };
   if (id !== 'home') A.timer = null;
   go({});
   if (id === 'home') A.timer = null;
+  if (['home', 'temp', 'end', 'stats'].includes(id)) seedTemp(A);
   if (id === 'list') A.list = 'kueche';
+  if (id === 'temp') A.list = 'besuch';
+  if (id === 'newlist') A.add = { ...blank('list', true), name: 'Keller ausmisten', icon: 'leaf.fill', temp: true };
+  if (id === 'newchore') { A.add = { ...blank('chore', true, 'wohnen'), name: 'Fenster im Flur putzen' }; }
+  if (id === 'watch') { A.recs = A.recs.filter(r => !(r.c === 'fenster' && r.d === 0)); begin('fenster'); T().acc = 252e3; A.cover = true; }
+  if (id === 'next') { demo(41); A.cover = true; finish(); }
+  if (id === 'end') { const q = A.chores.filter(c => c.list === 'besuch' && !c.done).map(c => c.id); begin(q[0], q, 'besuch'); T().results = q.slice(0, 2).map((c, i) => ({ c, s: est(c) + [-31, 24][i], goal: est(c) })); q.slice(0, 2).forEach((c, i) => { chore(c).done = true; A.recs.push({ c, d: 0, s: T().results[i].s }); }); T().id = q[2]; T().goal = target(q[2]); T().acc = 171e3; A.cover = true; finish(); }
   if (id === 'timer') { demo(Math.round(target('herd') * .64)); A.cover = true; }
   if (id === 'over') { demo(-80); A.cover = true; }
-  if (id === 'done') { demo(41); A.cover = true; finish(); }
+  if (id === 'done') { demo(41); T().queue = ['herd']; T().list = null; T().results = []; A.cover = true; finish(); }
   if (id === 'stats') A.tab = 'stats';
   if (id === 'chore') { A.tab = 'stats'; A.chore = 'herd'; }
   if (id === 'lock') { demo(Math.round(target('herd') * .64)); A.lock = true; }
   if (id === 'old') A.old = true;
   A.enter = null;
 }
-const sceneOf = () => A.old ? 'old' : A.lock ? 'lock' : A.cover && T() ? (T().phase === 'run' ? (read(T()).mode === 'over' ? 'over' : 'timer') : 'done') : A.toast ? 'done' : A.chore ? 'chore' : !A.lists.length && A.tab === 'lists' ? 'empty' : A.tab === 'stats' ? 'stats' : A.list ? 'list' : 'home';
+const sceneOf = () => A.old ? 'old' : A.lock ? 'lock' : A.cover && T() ? (T().phase === 'run' ? (T().note || A.enter === 'next' ? 'next' : { over: 'over', new: 'watch', down: 'timer' }[read(T()).mode]) : T().quick ? 'next' : endOf(T()) && T().phase === 'sum' ? 'end' : 'done') : A.add ? (A.add.kind === 'list' ? 'newlist' : 'newchore') : A.toast ? 'done' : A.chore ? 'chore' : !A.lists.length && A.tab === 'lists' ? 'empty' : A.tab === 'stats' ? 'stats' : A.list ? (listOf(A.list)?.temp ? 'temp' : 'list') : 'home';
 
 // ================= the app =================
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -503,30 +586,31 @@ const live = c => T() && T().phase === 'run' && T().id === c.id;
 
 function row(c, lead) {
   const on = live(c), dn = isDone(c.id) && !on, h = hint(c);
-  const time = on ? `<span class="tm num" data-live="time">${read(T()).text}</span>` : `<span class="tm num ${target(c.id) === null ? 'none' : ''}">${dn ? ms(hist(c.id)[0].s) : min(target(c.id))}</span>`;
+  const time = on ? `<span class="tm num" data-live="time">${read(T()).text}</span>` : `<span class="tm num ${est(c.id) === null ? 'none' : ''}">${dn ? ms(hist(c.id)[0].s) : min(est(c.id))}</span>`;
   const btn = dn ? `<button class="play done" data-a="undo" data-id="${c.id}" aria-label="Doch nicht erledigt">${sf('checkmark')}</button>` : `<button class="play ${on ? 'live' : ''}" data-a="start" data-id="${c.id}" aria-label="${esc(c.name)} starten">${sf(on ? 'timer' : 'play.fill')}</button>`;
   return `<div class="row ${dn ? 'is-done' : ''} ${lead ? 'lead' : ''}">${lead ? `<span class="li">${sf(listOf(c.list).icon)}</span>` : ''}<button class="main" data-a="chore" data-id="${c.id}"><span class="nm">${esc(c.name)}</span>${h ? `<span class="sb">${h}</span>` : ''}</button>${time}${btn}</div>`;
 }
 const cardOf = (cs, lead, extra) => `<div class="card">${cs.map(c => row(c, lead)).join('')}${extra || ''}</div>`;
 const addRow = l => `<button class="addrow" data-a="addChore" ${l ? `data-id="${l}"` : ''}>${sf('plus')}Aufgabe hinzufügen</button>`;
-const doneSec = (l, lead) => { const d = doneToday(l); return d.length ? `<section class="sec"><div class="sech"><h2>Heute erledigt</h2></div>${cardOf(d, lead)}</section>` : ''; };
+const doneSec = (l, lead) => { const d = doneToday(l); return d.length ? `<section class="sec"><div class="sech"><h2>${l && listOf(l).temp ? 'Erledigt' : 'Heute erledigt'}</h2></div>${cardOf(d, lead)}</section>` : ''; };
 
 function homeView() {
   if (!A.lists.length) return `<div class="h1row"><h1>Listen</h1></div><h2>Womit willst du anfangen?</h2><div class="card" style="margin-top:12px">${DEF.lists.map(([id, n, ic]) => `<div class="row lead"><span class="li">${sf(ic)}</span><button class="main" data-a="tpl" data-id="${id}"><span class="nm">${n}</span><span class="sb">${pl(DEF.chores.filter(c => c[1] === id).length, 'Aufgabe', 'Aufgaben')}</span></button><button class="play" data-a="tpl" data-id="${id}" aria-label="${n} hinzufügen">${sf('plus')}</button></div>`).join('')}<button class="addrow" data-a="addList">${sf('plus')}Eigene Liste</button></div>`;
   const v = C('lists'), head = t => `<div class="h1row"><h1>${t}</h1><button class="circ" data-a="add" aria-label="Neu">${sf('plus')}</button></div>`;
   const allDone = `<div class="next"><h2>Für heute alles erledigt</h2></div>`;
   if (v === 'open') return head('Listen') + A.lists.map((l, i) => { const t = todo(l.id); return `<section class="${i ? 'sec' : ''}"><div class="sech"><button class="name" data-a="list" data-id="${l.id}">${sf(l.icon)}<span class="t">${esc(l.name)}</span><span class="chev">${sf('chevron.right')}</span></button>${t.length ? `<button class="pill num" data-a="startList" data-id="${l.id}" aria-label="${esc(l.name)} starten">${sf('play.fill')}${secs(t) ? dur(secs(t)) : 'Starten'}</button>` : `<span class="play done">${sf('checkmark')}</span>`}</div>${t.length ? cardOf(t.slice(0, 3)) : `<div class="card">${addRow(l.id)}</div>`}</section>`; }).join('') + doneSec(null, true);
-  if (v === 'tiles') return head('Listen') + `<div class="tiles">${A.lists.map(l => { const t = todo(l.id); return `<button class="tile" data-a="list" data-id="${l.id}"><span class="top"><span class="ib">${sf(l.icon)}</span><span class="n num">${t.length || sf('checkmark')}</span></span><span><span class="nm">${esc(l.name)}</span><span class="sub num">${t.length ? dur(secs(t)) : 'erledigt'}</span></span></button>`; }).join('')}</div><section class="sec"><div class="sech"><h2>${C('due') === 'rhythm' ? 'Zuerst dran' : C('due') === 'ago' ? 'Am längsten her' : 'Schnell erledigt'}</h2></div>${cardOf((C('due') === 'plain' ? todo().filter(c => target(c.id)).sort(by(c => target(c.id))) : todo()).slice(0, 3), true)}</section>` + doneSec(null, true);
-  if (v === 'one') { const t = todo(), f = t[0]; if (!f) return head('Aufgaben') + allDone + doneSec(null, true); return head('Aufgaben') + `<div class="next"><span class="sub">Als Nächstes</span><h2>${esc(f.name)}</h2><button class="btn num" data-a="start" data-id="${f.id}">${sf('play.fill')}${live(f) ? 'Läuft' : 'Starten' + (target(f.id) ? ', ' + min(target(f.id)) : '')}</button></div><section class="sec"><div class="sech"><h2>Danach</h2></div>${cardOf(t.slice(1), true, addRow())}</section>` + doneSec(null, true); }
-  const p = pick(), rest = todo().filter(c => !p.includes(c) && (target(c.id) || 0) <= A.free * 60).slice(0, 5);
+  if (v === 'tiles') return head('Listen') + `<div class="tiles">${A.lists.map(l => { const t = todo(l.id); return `<button class="tile" data-a="list" data-id="${l.id}"><span class="top"><span class="ib">${sf(l.icon)}</span><span class="n num">${t.length || (A.chores.some(c => c.list === l.id) ? sf('checkmark') : 0)}</span></span><span><span class="nm">${esc(l.name)}</span><span class="sub num">${l.temp ? tempSub(l) : t.length ? (secs(t) ? dur(secs(t)) : 'Noch keine Zeiten') : A.chores.some(c => c.list === l.id) ? 'Erledigt' : 'Noch leer'}</span></span></button>`; }).join('')}</div><section class="sec"><div class="sech"><h2>${C('due') === 'rhythm' ? 'Zuerst dran' : C('due') === 'ago' ? 'Am längsten her' : 'Schnell erledigt'}</h2></div>${cardOf((C('due') === 'plain' ? todo().filter(c => est(c.id)).sort(by(c => est(c.id))) : todo()).slice(0, 3), true)}</section>` + doneSec(null, true);
+  if (v === 'one') { const t = todo(), f = t[0]; if (!f) return head('Aufgaben') + allDone + doneSec(null, true); return head('Aufgaben') + `<div class="next"><span class="sub">Als Nächstes</span><h2>${esc(f.name)}</h2><button class="btn num" data-a="start" data-id="${f.id}">${sf('play.fill')}${live(f) ? 'Läuft' : 'Starten' + (est(f.id) ? ', ' + min(est(f.id)) : '')}</button></div><section class="sec"><div class="sech"><h2>Danach</h2></div>${cardOf(t.slice(1), true, addRow())}</section>` + doneSec(null, true); }
+  const p = pick(), rest = todo().filter(c => !p.includes(c) && (est(c.id) || 0) <= A.free * 60).slice(0, 5);
   return head('Freie Zeit') + `<div class="segc" role="group" aria-label="Minuten">${[5, 15, 30, 60].map(m => `<button class="num ${A.free === m ? 'on' : ''}" data-a="free" data-id="${m}">${m} Min</button>`).join('')}</div><section style="margin-top:20px"><div class="sech"><h2>Das schaffst du</h2><button class="pill" data-a="mix">${sf('shuffle')}Andere</button></div>${p.length ? cardOf(p, true) + `<button class="btn num" style="margin-top:12px" data-a="startPick">${sf('play.fill')}Alle starten, ${dur(secs(p))}</button>` : allDone}</section>${rest.length ? `<section class="sec"><div class="sech"><h2>Passt auch</h2></div>${cardOf(rest, true)}</section>` : ''}` + doneSec(null, true);
 }
 // Fill the free minutes with the chores that wait longest. "Andere" starts one chore later.
-function pick() { const all = todo().filter(c => target(c.id)), n = all.length, out = []; let left = A.free * 60 + 45; for (let i = 0; i < n; i++) { const c = all[(i + A.mix * 2) % n]; if (target(c.id) <= left) { out.push(c); left -= target(c.id); } } return out; }
+function pick() { const all = todo().filter(c => est(c.id)), n = all.length, out = []; let left = A.free * 60 + 45; for (let i = 0; i < n; i++) { const c = all[(i + A.mix * 2) % n]; if (est(c.id) <= left) { out.push(c); left -= est(c.id); } } return out; }
 
+const menu = items => `<div class="menu">${items.map(([a, id, t, i]) => `<button data-a="${a}" data-id="${id}">${t}${sf(i)}</button>`).join('')}</div>`;
 function listView() {
   const l = listOf(A.list), t = todo(l.id);
-  return `<div class="scr" data-area="list" data-sc="list-${l.id}"><div class="bar"><button class="circ" data-a="back" aria-label="Zurück zu den Listen">${sf('chevron.left')}</button><button class="circ" data-a="addChore" data-id="${l.id}" aria-label="Neue Aufgabe">${sf('plus')}</button></div><div class="h1row" style="margin-top:12px"><h1>${esc(l.name)}</h1></div>${cardOf(t, false, addRow(l.id))}${doneSec(l.id)}</div><div class="fade-b"></div>${T() && T().phase === 'run' ? '' : t.length ? `<div class="dock"><button class="btn num" data-a="startList" data-id="${l.id}">${sf('play.fill')}Alle starten${secs(t) ? ', ' + dur(secs(t)) : ''}</button></div>` : ''}`;
+  return `<div class="scr" data-area="list" data-sc="list-${l.id}"><div class="bar"><button class="circ" data-a="back" aria-label="Zurück zu den Listen">${sf('chevron.left')}</button><span class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="addChore" data-id="${l.id}" aria-label="Neue Aufgabe">${sf('plus')}</button></span></div>${A.menu && !A.chore ? menu([['editList', l.id, 'Liste bearbeiten', 'pencil'], ['delList', l.id, 'Liste löschen', 'trash']]) : ''}<div class="h1row" style="margin-top:12px"><span><h1>${esc(l.name)}</h1>${l.temp ? `<span class="sub num">${tempSub(l)}</span>` : ''}</span></div>${cardOf(t, false, addRow(l.id))}${doneSec(l.id)}</div><div class="fade-b"></div>${T() && T().phase === 'run' ? '' : t.length ? `<div class="dock"><button class="btn num" data-a="startList" data-id="${l.id}">${sf('play.fill')}Alle starten${secs(t) ? ', ' + dur(secs(t)) : ''}</button></div>` : ''}`;
 }
 // ---------- statistics ----------
 const PER = { d: [7, 1, '7 Tage'], w: [4, 7, '4 Wochen'], q: [12, 7, '12 Wochen'] };
@@ -550,7 +634,7 @@ function statsTop() {
   return `<div class="statsTop">${seg}${head}<div class="chart">${L.map(q => `<div class="hb"><span>${esc(q.l.name)}</span><span class="num">${dur(q.s)}</span><i class="tr" style="width:${Math.max(1, q.s / mx * 100)}%"></i></div>`).join('')}</div></div>`;
 }
 function statRows() {
-  const cs = A.chores.filter(c => hist(c.id).length).sort(by(c => -usual(c.id))), v = C('rows');
+  const cs = A.chores.filter(c => hist(c.id).length && !isTemp(c)).sort(by(c => -usual(c.id))), v = C('rows');
   const open = c => `data-a="chore" data-id="${c.id}"`;
   if (v === 'spark') return `<div class="card">${cs.map(c => { const h = hist(c.id).slice(0, 10).reverse().map(r => r.s), lo = Math.min(...h), hi = Math.max(...h), X = i => (h.length < 2 ? 46 : 2 + i * 44 / (h.length - 1)), Y = s => 24 - (hi === lo ? 10 : (s - lo) / (hi - lo) * 20); return `<button class="srow" ${open(c)}><span class="nm">${esc(c.name)}</span><svg width="52" height="28" aria-hidden="true"><polyline points="${h.map((s, i) => X(i).toFixed(1) + ',' + Y(s).toFixed(1)).join(' ')}" fill="none" stroke="#8c8c8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(h.length - 1)}" cy="${Y(h[h.length - 1])}" r="5" fill="var(--mint)" stroke="var(--card)" stroke-width="2"/></svg><span class="v num">${min(usual(c.id))}</span></button>`; }).join('')}</div>`;
   if (v === 'range') { const R = cs.map(c => { const h = hist(c.id).slice(0, 10).map(r => r.s); return { c, lo: Math.min(...h), hi: Math.max(...h), u: usual(c.id) }; }), mx = Math.max(...R.map(r => r.hi)); return `<div class="rkey"><span><b></b>üblich</span><span><i></i>schnellstes bis langsamstes Mal</span></div><div class="card">${R.map(r => `<button class="srow tall" ${open(r.c)}><span class="nm">${esc(r.c.name)}</span><span class="v num">${min(r.u)}</span><span class="trk"><i style="left:${r.lo / mx * 100}%;width:${(r.hi - r.lo) / mx * 100}%"></i><b style="left:${r.u / mx * 100}%"></b></span></button>`).join('')}</div>`; }
@@ -562,36 +646,49 @@ function statsView() {
 }
 // ---------- one chore ----------
 function choreSheet() {
-  const c = chore(A.chore), h = hist(c.id), u = target(c.id), last = h.slice(0, 12).reverse(), sel = A.bar !== null && last[A.bar] ? A.bar : null;
+  const c = chore(A.chore), h = hist(c.id), u = est(c.id), last = h.slice(0, 12).reverse(), sel = A.bar !== null && last[A.bar] ? A.bar : null;
   let body = '';
   if (h.length) {
     const W = 362, H = 132, base = 128, mx = Math.max(...last.map(r => r.s), u) * 1.08, slot = 276 / 12, y = s => base - s / mx * 120, x = sel === null ? null : last[sel], all = h.map(r => r.s);
-    const gaps = h.slice(0, 8).map((r, i, a) => (i ? r.d - a[i - 1].d : null)).filter(g => g !== null), every = median(gaps);
+    const gaps = h.slice(0, 8).map((r, i, a) => (i ? r.d - a[i - 1].d : null)).filter(g => g !== null), real = median(gaps);
     const label = C('target') === 'usual' ? 'üblich' : C('target') === 'last' ? 'letztes' : 'Bestzeit';
-    body = `<div style="margin-top:12px"><div class="hero num">${ms(x ? x.s : u)}</div><div class="sub">${x ? (x.d === 0 ? 'Heute' : date(x.d)) : { usual: 'üblich, aus den letzten 5 Malen', last: 'letztes Mal, ' + ago(h[0].d), best: 'deine Bestzeit' }[C('target')]}</div></div><div class="chart"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Die letzten ${last.length} Male">${last.map((r, i) => { const cx = slot * (i + .5), t = y(r.s), on = sel === null ? i === last.length - 1 : sel === i; return `<g class="bw" data-a="bar" data-id="${i}" tabindex="0" role="button" aria-label="${date(r.d)}: ${ms(r.s)}"><rect class="hit" x="${slot * i}" y="0" width="${slot}" height="${H}"/><path d="M${cx - 8} ${base}V${t + 4}q0 -4 4 -4h8q4 0 4 4V${base}z" fill="${on ? 'var(--mint)' : 'var(--mark)'}"/></g>`; }).join('')}<line x1="0" x2="284" y1="${y(u)}" y2="${y(u)}" stroke="#a6a6a6" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W}" y="${y(u) + 4}" text-anchor="end">${label}</text></svg></div>`;
+    body = `<div style="margin-top:12px"><div class="hero num">${ms(x ? x.s : u)}</div><div class="sub">${x ? (x.d === 0 ? 'Heute' : date(x.d)) : { usual: h.length < 2 ? 'bisher einmal gemessen' : 'üblich, aus den letzten ' + Math.min(5, h.length) + ' Malen', last: 'letztes Mal, ' + ago(h[0].d), best: 'deine Bestzeit' }[C('target')]}</div></div><div class="chart"><svg viewBox="0 0 ${W} ${H}" height="${H}" role="img" aria-label="Die letzten ${last.length} Male">${last.map((r, i) => { const cx = slot * (i + .5), t = y(r.s), on = sel === null ? i === last.length - 1 : sel === i; return `<g class="bw" data-a="bar" data-id="${i}" tabindex="0" role="button" aria-label="${date(r.d)}: ${ms(r.s)}"><rect class="hit" x="${slot * i}" y="0" width="${slot}" height="${H}"/><path d="M${cx - 8} ${base}V${t + 4}q0 -4 4 -4h8q4 0 4 4V${base}z" fill="${on ? 'var(--mint)' : 'var(--mark)'}"/></g>`; }).join('')}<line x1="0" x2="284" y1="${y(u)}" y2="${y(u)}" stroke="#a6a6a6" stroke-width="1.5" stroke-dasharray="6 4"/><text x="${W}" y="${y(u) + 4}" text-anchor="end">${label}</text></svg></div>`;
     const lo = h.find(r => r.s === Math.min(...all)), hi = h.find(r => r.s === Math.max(...all));
-    body += `<div class="facts num"><div class="fact"><span>Schnellstes Mal</span><span>${ms(lo.s)}</span></div><div class="fact"><span>Langsamstes Mal</span><span>${ms(hi.s)}</span></div>${C('due') === 'rhythm' ? rhythm(c) : every ? `<div class="fact"><span>Meistens</span><span>${every === 1 ? 'jeden Tag' : 'alle ' + every + ' Tage'}</span></div>` : ''}<div class="fact"><span>Insgesamt</span><span>${dur(sum(all))} in ${pl(all.length, 'Mal', 'Malen')}</span></div></div>`;
-  } else body = `<p class="sub" style="margin:8px 0 20px">Noch nie gemessen. Beim ersten Mal läuft eine Stoppuhr.</p>${C('due') === 'rhythm' ? `<div class="facts num">${rhythm(c)}</div>` : ''}`;
-  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet" data-sc="sheet"><div class="top"><h2>${esc(c.name)}</h2><div class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div></div>${A.menu ? `<button class="menu" data-a="del" data-id="${c.id}">Aufgabe löschen${sf('trash')}</button>` : ''}${body}<button class="btn" data-a="start" data-id="${c.id}">${sf('play.fill')}${live(c) ? 'Zum Timer' : 'Starten'}</button></div>`;
+    body += `<div class="facts num"><div class="fact"><span>Schnellstes Mal</span><span>${ms(lo.s)}</span></div><div class="fact"><span>Langsamstes Mal</span><span>${ms(hi.s)}</span></div>${real && !isTemp(c) ? `<div class="fact"><span>Wirklich gemacht</span><span>${every(real)}</span></div>` : ''}<div class="fact"><span>Insgesamt</span><span>${dur(sum(all))} in ${pl(all.length, 'Mal', 'Malen')}</span></div></div>`;
+  } else body = `<p class="sub" style="margin:8px 0 20px">Noch nie gemessen. Beim ersten Mal läuft eine Stoppuhr.</p>`;
+  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet" data-sc="sheet"><div class="top"><span><h2>${esc(c.name)}</h2><span class="sub">${isTemp(c) ? esc(listOf(c.list).name) : C('due') === 'rhythm' ? cap(every(c.every)) + (since(c.id) === null ? '' : ', ' + dueTxt(c)) : esc(listOf(c.list).name)}</span></span><div class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div></div>${A.menu ? menu([['edit', c.id, 'Bearbeiten', 'pencil'], ['del', c.id, 'Aufgabe löschen', 'trash']]) : ''}${body}<button class="btn" data-a="start" data-id="${c.id}">${sf('play.fill')}${live(c) ? 'Zum Timer' : 'Starten'}</button></div>`;
 }
-const rhythm = c => `<div class="fact"><span>Rhythmus</span><span class="step"><button data-a="less" data-id="${c.id}" aria-label="Öfter">${sf('minus')}</button><b data-centred>${c.every === 1 ? 'jeden Tag' : c.every + ' Tage'}</b><button data-a="more" data-id="${c.id}" aria-label="Seltener">${sf('plus')}</button></span></div>`;
+// ---------- add and edit ----------
+const PRESET = [1, 3, 7, 14, 30];
+// The rhythm of the open sheet: your own choice, or what the picked option fills in.
+const addEvery = d => d.every ?? (d.kind === 'chore' && C('rhy') === 'list' ? listOf(d.list)?.every ?? 7 : d.kind === 'chore' && C('rhy') === 'guess' ? guess(d.name) : 7);
+function rhythm(d) {
+  const e = addEvery(d), L = d.kind === 'list', own = d.own || !PRESET.includes(e);
+  const title = L ? 'Rhythmus für neue Aufgaben' : 'Rhythmus';
+  if (!L && !d.edit && !d.open && C('rhy') !== 'chore') return `<div class="rhy line"><span><span class="nm">${cap(every(e))}</span><span class="sub">${C('rhy') === 'list' ? 'Rhythmus von ' + esc(listOf(d.list)?.name) : 'Vorschlag für den Rhythmus'}</span></span><button class="pill" data-a="openRhy">Ändern</button></div>`;
+  return `<div class="rhy"><span class="lbl">${title}</span><div class="chips">${PRESET.map(n => `<button class="chip ${!own && e === n ? 'on' : ''}" data-a="every" data-id="${n}">${cap(every(n))}</button>`).join('')}<button class="chip ${own ? 'on' : ''}" data-a="own">Andere</button></div>${own ? `<div class="step"><button data-a="less" aria-label="Öfter">${sf('minus')}</button><b class="num" data-centred>${cap(every(e))}</b><button data-a="more" aria-label="Seltener">${sf('plus')}</button></div>` : ''}</div>`;
+}
+const TEMPTXT = { auto: 'Verschwindet, wenn alles erledigt ist', ask: 'Fragt am Ende, ob du sie behalten willst', date: 'Verschwindet nach dem letzten Tag' };
 function addSheet() {
-  const d = A.add, L = d.kind === 'list';
-  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet"><div class="top"><h2>${L ? 'Neue Liste' : 'Neue Aufgabe'}</h2><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div>${d.both && A.lists.length ? `<div class="segc"><button class="${L ? '' : 'on'}" data-a="kind" data-id="chore">Aufgabe</button><button class="${L ? 'on' : ''}" data-a="kind" data-id="list">Liste</button></div>` : '<div style="height:16px"></div>'}<label class="lbl" for="nm">Name</label><input class="fld" id="nm" maxlength="60" autocomplete="off" value="${esc(d.name)}" placeholder="${L ? 'Schlafzimmer' : 'Fenster putzen'}">${L ? `<span class="lbl">Symbol</span><div class="chips">${ICONS.map(i => `<button class="circ" style="${d.icon === i ? 'background:var(--act);color:var(--onact)' : ''}" data-a="icon" data-id="${i}" aria-label="Symbol">${sf(i)}</button>`).join('')}</div>` : `<span class="lbl">Liste</span><div class="chips">${A.lists.map(l => `<button class="chip ${d.list === l.id ? 'on' : ''}" data-a="inlist" data-id="${l.id}">${esc(l.name)}</button>`).join('')}</div>`}<button class="btn" id="save" data-a="save" ${d.name.trim() ? '' : 'disabled'}>${L ? 'Liste anlegen' : 'Hinzufügen'}</button></div>`;
+  const d = A.add, L = d.kind === 'list', l = listOf(d.list), rh = C('due') === 'rhythm';
+  const list = `<span class="lbl">Symbol</span><div class="chips">${ICONS.map(i => `<button class="circ" style="${d.icon === i ? 'background:var(--act);color:var(--onact)' : ''}" data-a="icon" data-id="${i}" aria-label="Symbol">${sf(i)}</button>`).join('')}</div><button class="line" data-a="temp" role="switch" aria-checked="${d.temp}"><span><span class="nm">Temporär</span><span class="sub">${TEMPTXT[C('temp')]}</span></span><span class="sw ${d.temp ? 'on' : ''}"></span></button>${d.temp && C('temp') === 'date' ? `<span class="lbl">Letzter Tag</span><div class="chips">${ENDS.map(([n, t]) => `<button class="chip ${d.end === n ? 'on' : ''}" data-a="end" data-id="${n}">${t}</button>`).join('')}</div>` : ''}${rh && C('rhy') === 'list' && !d.temp ? rhythm(d) : ''}`;
+  const one = `<span class="lbl">Liste</span><div class="chips">${A.lists.map(x => `<button class="chip ${d.list === x.id ? 'on' : ''}" data-a="inlist" data-id="${x.id}">${esc(x.name)}</button>`).join('')}</div>${l?.temp ? `<p class="sub rhy" style="margin:0 0 24px">Ohne Rhythmus, weil diese Liste temporär ist.</p>` : rh ? rhythm(d) : ''}`;
+  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet"><div class="top"><h2>${d.edit ? (L ? 'Liste bearbeiten' : 'Aufgabe bearbeiten') : L ? 'Neue Liste' : 'Neue Aufgabe'}</h2><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div>${d.both && A.lists.length ? `<div class="segc"><button class="${L ? '' : 'on'}" data-a="kind" data-id="chore">Aufgabe</button><button class="${L ? 'on' : ''}" data-a="kind" data-id="list">Liste</button></div>` : '<div style="height:16px"></div>'}<label class="lbl" for="nm">Name</label><input class="fld" id="nm" maxlength="60" autocomplete="off" value="${esc(d.name)}" placeholder="${L ? 'Schlafzimmer' : 'Fenster putzen'}">${L ? list : one}<button class="btn" id="save" data-a="save" ${d.name.trim() ? '' : 'disabled'}>${d.edit ? 'Sichern' : L ? 'Liste anlegen' : 'Hinzufügen'}</button></div>`;
 }
 // ---------- timer screen ----------
 function coverView() {
   const t = T(), c = chore(t.id), l = t.list && listOf(t.list), v = C('timer');
-  if (t.phase === 'sum') { const R = t.results, tot = sum(R.map(r => r.s)); return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" style="flex:none;padding:32px 0 24px" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${l ? esc(l.name) + ' fertig' : 'Alles fertig'}</h1><span class="sub num">${pl(R.length, 'Aufgabe', 'Aufgaben')} in ${dur(tot)}</span></div><div class="card" style="overflow-y:auto">${R.map(r => { const d = r.goal ? r.s - r.goal : null; return `<div class="srow"><span class="nm">${esc(chore(r.c)?.name)}</span><span class="sub num">${d === null ? 'neu' : (d <= 0 ? '−' : '+') + ms(d)}</span><span class="v num">${ms(r.s)}</span></div>`; }).join('')}</div><div style="flex:1;min-height:16px"></div><button class="btn" data-a="leave">Fertig</button></div></div>`; }
-  if (t.phase === 'done') { const n = t.next && chore(t.next), left = t.auto ? Math.max(1, Math.ceil((t.auto - now()) / 1000)) : 0; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${esc(c.name)}</h1><span class="big num ${ms(t.last.s).length > 5 ? 'long' : ''}" style="margin-top:20px">${ms(t.last.s)}</span><span class="sub num">${against(t.last)}</span></div>${n ? `<div class="upnext"><span><span class="sub">Als Nächstes</span><span class="nm">${esc(n.name)}</span></span><span class="num">${min(target(n.id))}</span></div>` : ''}<div class="btns">${n ? `<button class="btn num" data-a="next">${t.auto ? `<span data-live="auto">Startet in ${left}</span>` : sf('play.fill') + 'Starten'}</button>` : ''}<button class="btn ${n ? 'two' : ''}" data-a="leave">Zur Liste</button></div></div></div>`; }
+  if (t.phase === 'sum') { const R = t.results, tot = sum(R.map(r => r.s)), e = endOf(t), w = C('temp'), keep = `<button class="btn two tempb" data-a="keep">Für nächstes Mal behalten</button>`; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" style="flex:none;padding:32px 0 24px" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${l ? esc(l.name) + ' fertig' : 'Alles fertig'}</h1><span class="sub num">${pl(R.length, 'Aufgabe', 'Aufgaben')} in ${dur(tot)}</span></div><div class="card" style="overflow-y:auto">${R.map(r => { const d = r.goal ? r.s - r.goal : null; return `<div class="srow"><span class="nm">${esc(chore(r.c)?.name)}</span><span class="sub num">${d === null ? 'neu' : (d <= 0 ? '−' : '+') + ms(d)}</span><span class="v num">${ms(r.s)}</span></div>`; }).join('')}</div><div style="flex:1;min-height:16px"></div>${e ? `<p class="tempq ${w === 'ask' ? 'q' : 'sub'}" data-centred>${{ auto: 'Die Liste verschwindet jetzt. Deine Zeiten bleiben in der Statistik.', ask: 'Brauchst du die Liste noch einmal?', date: 'Die Liste bleibt bis ' + dt(-e.end).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '.' }[w]}</p>` : ''}<div class="btns">${e && w === 'ask' ? keep + '<button class="btn two tempb" data-a="leave">Liste löschen</button>' : `<button class="btn" data-a="leave">Fertig</button>${e && w === 'auto' ? keep : ''}`}</div></div></div>`; }
+  if (t.phase === 'done') { const n = t.next && chore(t.next), left = t.auto ? Math.max(1, Math.ceil((t.auto - now()) / 1000)) : 0; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${esc(c.name)}</h1><span class="big num ${ms(t.last.s).length > 5 ? 'long' : ''}" style="margin-top:20px">${ms(t.last.s)}</span><span class="sub num">${against(t.last)}</span></div>${n && !t.quick ? `<div class="upnext"><span><span class="sub">Als Nächstes</span><span class="nm">${esc(n.name)}</span></span><span class="num">${min(est(n.id))}</span></div>` : ''}<div class="btns">${t.quick ? `<p class="q" data-centred>Dann ${esc(n.name)}</p>` : ''}${n && !t.quick ? `<button class="btn num" data-a="next">${t.auto ? `<span data-live="auto">Startet in ${left}</span>` : sf('play.fill') + 'Starten'}</button>` : ''}${t.quick ? '' : `<button class="btn ${n ? 'two' : ''}" data-a="leave">Zur Liste</button>`}</div></div></div>`; }
+  const N = t.note && now() < t.note.until ? t.note : null, note = N ? `<div class="note" role="status">${sf('checkmark')}<span class="x"><span>${esc(chore(N.c)?.name)}</span><span class="sub num">${ms(N.s)}, ${against(N).replace(/^Z/, 'z').replace(/^G/, 'g').replace(/ als .*/, '')}</span></span><button class="pill" data-a="undoFinish">Zurück</button></div>` : '';
   const r = read(t), big = `<button class="big num ${r.text.length > 5 ? 'long' : ''}" data-a="jump" data-live="time" aria-label="Zeit">${r.text}</button>`, sub = `<span class="sub num">${t.on ? (r.mode === 'new' ? r.sub : ms(t.goal) + ' ' + word[C('target')]) : 'Pausiert'}</span>`, pos = isRound(t) ? `${t.queue.indexOf(t.id) + 1} von ${t.queue.length}` : '';
   const mid = v === 'ring' ? `<div class="ring"><svg width="304" height="304" aria-hidden="true"><circle cx="152" cy="152" r="145" fill="none" stroke="var(--raise)" stroke-width="12"/><circle class="ringp" cx="152" cy="152" r="145" fill="none" stroke-width="12" stroke-linecap="round" pathLength="100"/></svg><div data-centred>${big}${sub}</div></div>` : v === 'disc' ? `<div class="disc" aria-hidden="true"><i class="w"></i><i class="k"></i></div>${big}${sub}` : big + sub;
-  return `<div class="cover f-${v} ${r.mode === 'over' ? 'is-over' : ''} ${t.on ? '' : 'paused'}${anim('cover')}" data-area="cover" data-frac style="--frac:${v === 'ring' && r.ring !== undefined ? r.ring : r.frac}">${v === 'fill' ? '<div class="level"></div>' : ''}<div class="in"><div class="bar"><button class="circ" data-a="min" aria-label="Verkleinern">${sf('chevron.down')}</button><span class="num" data-centred>${pos}</span><span style="width:44px"></span></div><div class="ttl" style="text-align:center" data-centred><h1>${esc(c.name)}</h1></div><div class="mid" data-centred>${mid}</div><div class="ctl"><button class="circ" data-a="toggle" aria-label="${t.on ? 'Pause' : 'Weiter'}">${sf(t.on ? 'pause.fill' : 'play.fill')}</button><button class="btn" data-a="finish">${sf('checkmark')}Fertig</button><button class="circ" data-a="skip" aria-label="${isRound(t) ? 'Überspringen' : 'Abbrechen'}">${sf(isRound(t) ? 'forward.end.fill' : 'xmark')}</button></div></div></div>`;
+  return `<div class="cover f-${v} ${r.mode === 'over' ? 'is-over' : ''}${anim('next')} ${t.on ? '' : 'paused'}${anim('cover')}" data-area="cover" data-frac style="--frac:${v === 'ring' && r.ring !== undefined ? r.ring : r.frac}">${v === 'fill' ? '<div class="level"></div>' : ''}<div class="in"><div class="bar"><button class="circ" data-a="min" aria-label="Verkleinern">${sf('chevron.down')}</button><span class="num" data-centred>${pos}</span><span style="width:44px"></span></div><div class="ttl" style="text-align:center" data-centred><h1>${esc(c.name)}</h1></div><div class="mid" data-centred>${mid}</div>${note}<div class="ctl"><button class="circ" data-a="toggle" aria-label="${t.on ? 'Pause' : 'Weiter'}">${sf(t.on ? 'pause.fill' : 'play.fill')}</button><button class="btn" data-a="finish">${sf('checkmark')}Fertig</button><button class="circ" data-a="skip" aria-label="${isRound(t) ? 'Überspringen' : 'Abbrechen'}">${sf(isRound(t) ? 'forward.end.fill' : 'xmark')}</button></div></div></div>`;
 }
 function miniBar() { const t = T(); if (!t || t.phase !== 'run') return ''; const r = read(t); return `<div class="mini ${r.mode === 'over' ? 'is-over' : ''}" data-frac><button class="open" data-a="cover" aria-label="Timer öffnen"><span class="t">${esc(chore(t.id).name)}</span><span class="c num" data-live="time">${r.text}</span></button><button class="circ" data-a="toggle" aria-label="${t.on ? 'Pause' : 'Weiter'}">${sf(t.on ? 'pause.fill' : 'play.fill')}</button><button class="circ" data-a="finish" aria-label="Fertig">${sf('checkmark')}</button></div>`; }
 function lockView() {
   const t = T(); let la = '';
-  if (t && t.phase === 'run') { const r = read(t), c = chore(t.id), st = now() - elapsed(t) * 1000; la = `<div class="la ${r.mode === 'over' ? 'is-over' : r.mode === 'new' ? 'is-new' : ''}" data-area="live" data-frac style="--frac:${r.frac}"><div class="l1r"><span class="app">${sf('checkmark')}</span><button class="w" data-a="cover"><span class="nm">${esc(c.name)}</span><span class="sub">${t.on ? esc(listOf(c.list)?.name) : 'Pausiert'}</span></button><span class="t num" data-live="time">${r.text}</span></div><div class="pg"><i></i></div><div class="ends num"><span>${clock(st)}</span><span>${t.goal ? clock(st + t.goal * 1000) : 'Erstes Mal'}</span></div><div class="b"><button class="btn two" data-a="toggle">${sf(t.on ? 'pause.fill' : 'play.fill')}${t.on ? 'Pause' : 'Weiter'}</button><button class="btn" data-a="finish">${sf('checkmark')}Fertig</button></div></div>`; }
+  if (t && t.phase === 'run') { const r = read(t), c = chore(t.id), st = now() - elapsed(t) * 1000; la = `<div class="la ${r.mode === 'over' ? 'is-over' : r.mode === 'new' ? 'is-new' : ''}" data-area="live" data-frac style="--frac:${r.frac}"><div class="l1r"><span class="app">${sf('checkmark')}</span><button class="w" data-a="cover"><span class="nm">${esc(c.name)}</span><span class="sub">${t.on ? esc(listOf(c.list)?.name) + (isRound(t) ? ', ' + (t.queue.indexOf(t.id) + 1) + ' von ' + t.queue.length : '') : 'Pausiert'}</span></button><span class="t num" data-live="time">${r.text}</span></div><div class="pg"><i></i></div><div class="ends num"><span>${clock(st)}</span><span>${t.goal ? clock(st + t.goal * 1000) : 'Stoppuhr'}</span></div><div class="b"><button class="btn two" data-a="toggle">${sf(t.on ? 'pause.fill' : 'play.fill')}${t.on ? 'Pause' : 'Weiter'}</button><button class="btn" data-a="finish">${sf('checkmark')}Fertig</button></div></div>`; }
   else if (t && t.last) { const n = t.next && chore(t.next); la = `<div class="la" data-area="live"><div class="l1r"><span class="app">${sf('checkmark')}</span><span class="w"><span class="nm">${esc(chore(t.id).name)}</span><span class="sub">${n && t.phase !== 'sum' ? 'Fertig. Dann ' + esc(n.name) : 'Alles fertig'}</span></span><span class="t num">${ms(t.last.s)}</span></div><div class="b">${n ? `<button class="btn two" data-a="leave">Aufhören</button><button class="btn num" data-a="next">${t.auto ? `<span data-live="auto">Startet in ${Math.max(1, Math.ceil((t.auto - now()) / 1000))}</span>` : sf('play.fill') + 'Starten'}</button>` : '<button class="btn" data-a="leave">Schließen</button>'}</div></div>`; }
   return `<div class="lock" data-area="lock"><div class="date" data-centred>Donnerstag, 17. Dezember</div><div class="clock num" data-centred>09:41</div>${la}<span class="q a">${sf('flashlight.off.fill')}</span><span class="q b">${sf('camera.fill')}</span></div>`;
 }
@@ -618,25 +715,37 @@ function appClick(t) {
   const a = t.dataset.a, id = t.dataset.id; if (!a) return false;
   if (A.toast && !['next'].includes(a)) { A.toast = null; if (T() && T().phase === 'wait') A.timer = null; }
   const keepMenu = a === 'menu'; if (!keepMenu) A.menu = false;
-  const newAdd = (kind, both, list) => { A.add = { kind, both, name: '', list: list || A.lists[0]?.id, icon: 'bed.double.fill' }; A.enter = 'sheet'; };
+  const newAdd = (kind, both, list) => { A.add = blank(kind, both, list); A.enter = 'sheet'; };
   const acts = {
     tab() { A.tab = id; A.list = null; A.bar = null; }, list() { A.list = id; A.enter = 'push'; }, back() { A.list = null; },
     chore() { A.chore = id; A.bar = null; A.enter = 'sheet'; }, close() { A.chore = null; A.add = null; A.bar = null; }, menu() { A.menu = !A.menu; },
     start() { startOne(id); }, startList() { startMany(todo(id), id); }, startPick() { startMany(pick(), null); },
-    undo() { A.recs = A.recs.filter(r => !(r.c === id && r.d === 0)); },
+    undo() { const c = chore(id); if (isTemp(c)) c.done = false; A.recs = A.recs.filter(r => !(r.c === id && r.d === 0)); }, undoFinish() { undoFinish(); }, keep() { leave(true); },
     toggle() { const x = T(); if (x.on) { x.acc += now() - x.on; x.on = null; } else x.on = now(); }, finish() { finish(); }, skip() { finish(true); }, next() { goNext(); },
     leave() { leave(); if (A.lock) A.timer = null; }, min() { A.cover = false; }, cover() { openCover(); }, jump() { T().acc += 60000; },
     free() { A.free = +id; A.mix = 0; }, mix() { A.mix++; }, period() { A.period = id; A.bar = null; }, bar() { A.bar = A.bar === +id ? null : +id; },
-    less() { const c = chore(id); c.every = Math.max(1, c.every - 1); }, more() { chore(id).every++; },
+    less() { A.add.every = Math.max(1, addEvery(A.add) - 1); A.add.own = true; }, more() { A.add.every = addEvery(A.add) + 1; A.add.own = true; }, every() { A.add.every = +id; A.add.own = false; }, own() { A.add.every = addEvery(A.add); A.add.own = true; }, openRhy() { A.add.open = true; },
+    temp() { A.add.temp = !A.add.temp; }, end() { A.add.end = +id; },
+    edit() { const c = chore(id); A.chore = null; A.add = { ...blank('chore', false, c.list), name: c.name, every: c.every, edit: id }; A.enter = 'sheet'; }, editList() { const l = listOf(id); A.add = { ...blank('list', false), name: l.name, icon: l.icon, temp: !!l.temp, end: l.end || 3, every: l.every || null, edit: id }; A.enter = 'sheet'; }, delList() { if (T() && chore(T().id)?.list === id) A.timer = null; dropList(id); },
     del() { if (T() && T().id === id) A.timer = null; A.chores = A.chores.filter(c => c.id !== id); A.recs = A.recs.filter(r => r.c !== id); A.chore = null; },
     add() { newAdd(A.lists.length ? 'chore' : 'list', true); }, addChore() { newAdd('chore', false, id); }, addList() { newAdd('list', false); },
     kind() { A.add.kind = id; }, icon() { A.add.icon = id; }, inlist() { A.add.list = id; }, save() { saveAdd(); },
-    tpl() { const [lid, n, ic] = DEF.lists.find(l => l[0] === id); A.lists.push({ id: lid, name: n, icon: ic }); DEF.chores.filter(c => c[1] === id).forEach(([cid, list, name, , , every]) => A.chores.push({ id: cid, list, name, every })); },
+    tpl() { const [lid, n, ic] = DEF.lists.find(l => l[0] === id); A.lists.push({ id: lid, name: n, icon: ic, every: LISTDAYS[lid] }); DEF.chores.filter(c => c[1] === id).forEach(([cid, list, name, , , every]) => A.chores.push({ id: cid, list, name, every })); },
     old() { A.oldN = (A.oldN + 1) % 4; },
   };
   if (!acts[a]) return false; acts[a](); return true;
 }
-function saveAdd() { const d = A.add, name = d.name.trim(); if (!name) return; const id = 'n' + now(); if (d.kind === 'list') { A.lists.push({ id, name, icon: d.icon }); if (['open', 'tiles'].includes(C('lists'))) A.list = id; } else A.chores.push({ id, list: d.list, name, every: 7 }); A.add = null; }
+function saveAdd() {
+  const d = A.add, name = d.name.trim(); if (!name) return;
+  const id = d.edit || 'n' + now(), e = addEvery(d);
+  if (d.kind === 'list') {
+    const x = { name, icon: d.icon, temp: d.temp, end: d.end, every: e }, old = listOf(id);
+    if (old) { if (old.temp && !d.temp) A.chores.forEach(c => { if (c.list === id && !c.every) c.every = e; }); Object.assign(old, x); }
+    else { A.lists.push({ id, ...x }); if (['open', 'tiles'].includes(C('lists'))) A.list = id; }
+  } else if (d.edit) Object.assign(chore(id), { name, list: d.list, every: e });
+  else A.chores.push({ id, list: d.list, name, every: e });
+  A.add = null;
+}
 
 // ================= picker machinery: keep =================
 const KEY = `designr-${PRODUCT}-${VERSION}`;
@@ -644,8 +753,13 @@ let S = null;
 try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
 S = S || { c: {}, scene: SCENES[0][0], hover: true };
 DECISIONS.forEach(d => { if (!d.opts.some(o => o[0] === S.c[d.id])) S.c[d.id] = d.lock ? LOCKED[d.id] : d.opts[0][0]; });
-let A = fresh(), PV = null;
+if (S.round !== ROUND) {
+  Object.assign(S.c, LOCKED); S.round = ROUND; S.notes = []; S.unlock = false;
+  try { Object.keys(localStorage).filter(k => k.startsWith('feedback-annotations-') && k.includes('mockup-v2')).forEach(k => localStorage.removeItem(k)); } catch (e) {}
+}
+let A = null, PV = null;
 const C = id => (S.before && id in BEFORE ? BEFORE[id] : S.c[id]);
+A = fresh();
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(PV ? { ...S, c: { ...S.c, [PV.id]: PV.orig } } : S)); } catch (e) {} };
 const desk = document.getElementById('desk'), picker = document.getElementById('picker');
 const shot = location.hash.includes('&shot');
@@ -822,13 +936,14 @@ picker.addEventListener('mouseover', ev => {
 });
 picker.addEventListener('mouseleave', () => { clearTimeout(PT); previewOff(); });
 desk.addEventListener('click', ev => { const t = ev.target.closest('[data-a]'); if (t && !t.disabled && appClick(t)) { S.scene = sceneOf(); save(); renderPicker(); } });
-desk.addEventListener('input', ev => { if (ev.target.id === 'nm') { A.add.name = ev.target.value; desk.querySelector('#save').disabled = !ev.target.value.trim(); } });
+desk.addEventListener('input', ev => { if (ev.target.id === 'nm') { A.add.name = ev.target.value; const rh = desk.querySelector('.rhy.line .nm'); if (rh) rh.textContent = cap(every(addEvery(A.add))); desk.querySelector('#save').disabled = !ev.target.value.trim(); } });
 desk.addEventListener('keydown', ev => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const t = ev.target; if (t.id === 'nm' ? ev.key === 'Enter' : t.matches('g[data-a]')) { ev.preventDefault(); if (t.id === 'nm') saveAdd(); else appClick(t); S.scene = sceneOf(); save(); renderPicker(); } });
 // The live parts tick without a new render, so scrolling and transitions stay smooth.
 let MODE = null;
 function tick() {
   const t = T(); if (!t) { MODE = null; return; }
   if (t.auto) { if (now() >= t.auto) { goNext(); S.scene = sceneOf(); render(); renderScene(); } else desk.querySelectorAll('[data-live=auto]').forEach(e => { e.textContent = 'Startet in ' + Math.max(1, Math.ceil((t.auto - now()) / 1000)); }); return; }
+  if (t.note && now() >= t.note.until) { t.note = null; const e = desk.querySelector('.note'); if (e) { e.style.transition = 'opacity .3s'; e.style.opacity = 0; } }
   if (t.phase !== 'run' || !t.on) return;
   const r = read(t), key = t.id + r.mode + r.text.length;
   if (MODE && MODE !== key && MODE.startsWith(t.id)) { MODE = key; S.scene = PV ? S.scene : sceneOf(); render(); renderScene(); return; }
