@@ -19,17 +19,34 @@ Mockup: `design/mockup-v2/index.html`. The picker shows the same state. It repla
 
 "When a chore is finished" combines two answers. The picks text said "Show the result, then ask for the next one". The message said "wenn eine Aufgabe fertig ist, eine von mehreren [...] Dann soll es direkt in die nächste reingehen". So the message rules in a list, and the picks text rules for one chore alone.
 
-## Round 2 (open)
+## Locked in round 2
+| Element | Pick |
+| --- | --- |
+| Where you see your time when the next chore starts at once | A short note in the next timer, with "Zurück" |
+| When the stopwatch becomes a countdown | After 3 times |
+| Where you set the rhythm of a chore | For each new chore |
+| When a temporary list is finished | It goes away on its own |
+
+## Round 3 (open)
 The first option is the recommendation.
 
 | Element | Feedback | Options |
 | --- | --- | --- |
-| Where you see your time when the next chore starts at once | "Dann soll es direkt in die nächste reingehen" | **A short note in the next timer** / the result fills the screen for 2 seconds / only at the end of the list |
-| When the stopwatch becomes a countdown | "when there isnt enough data i think there should be just a stopwatch basically" | **After 3 times** / after the first time (as today) / after 5 times |
-| Where you set the rhythm of a chore | "das der rythumus erst hier definiert wird ergibt null sinn das muss früher kommen" | **For each new chore** / once per list / suggested from the name |
-| When a temporary list is finished | "ich will auch, dass eine Liste temporär sein kann" | **It goes away on its own** / the app asks / it stays until a day you choose |
+| How you set the rhythm | "Den Rhythmus, [...] Die Buttons sind richtig scheiße, die können deutlich schöner sein" | **A scale you drag** / one line with a menu / a switch and two wheels |
+| How your own order works in a list | "man kann gerade, glaube ich, nicht Aufgaben reordern" | **Due chores on top, your order inside** / only your order / by rhythm until you drag |
+| How you put a chore off | "dass man das quasi dann skippt, wenn was eigentlich dran ist und snoost" | **Swipe to the left** / tap on "heute dran" / only on the page of the chore |
+| What a chore says when you did not do it in time | "das wird überfällig, ich weiß nicht, ob ich das gut finde" | **It stays "heute dran"** / "seit 2 Tagen dran" / "2 Tage überfällig" with a red dot |
+
+The last one reopens a part of the round 1 pick "Your rhythm", because the user asked for it. The rhythm itself stays.
 
 ## Changed without a decision
+Round 3:
+- "+" on the Lists page makes a list. "+" in a list makes a chore. The switch "Aufgabe / Liste" is gone.
+- The form for a chore and a list is new: the name is the title, and the list is one small line below it.
+- A chore can be "Einmalig". It is done once and does not come back.
+- "Fertig" is below "Für nächstes Mal behalten". The same rule now holds everywhere: the main button is always the lowest one ("Starten" is below "Zur Liste" and "Nicht heute").
+- "Nicht heute" is on the page of a chore in every option. Putting off shows a note with "Zurück".
+
 Round 2:
 - The page of a chore shows the rhythm but no longer sets it. "Bearbeiten" in its menu changes it.
 - A list has a menu with "Liste bearbeiten" and "Liste löschen". The switch "Temporär" is in the form of a list, so an existing list can become temporary too.
@@ -49,7 +66,7 @@ Round 1:
 ## What each pick needs in the app
 - History per chore, the usual time and all statistics come from `records`, which already exist.
 - `records` store the chore name, not its ID. New records need the ID, so a renamed chore keeps its history.
-- Named lists, one chore alone, the rhythm, and temporary lists need new fields in `Store`.
+- Named lists, one chore alone, the rhythm, the order, putting off (a date per chore) and temporary lists need new fields in `Store`.
 - The floating tab bar and the bar above it are the iOS 26 look. On iOS 17 the system draws its own tab bar.
 
 ## Sources
@@ -58,4 +75,4 @@ Round 1:
 - Guidance: designr, tasteskill (general rules only) and product-design-rules. System font, SF Symbols and native controls replace its web fonts, icon sets and web kits.
 
 ## Alignment check
-Press G (or "Alignment guides" in the picker). Round 2: 30 states checked (every scene, and every option that changes the layout). No red box, nothing outside the screen. One long list name is shortened, only in the replaced option "open below each other".
+Press G (or "Alignment guides" in the picker). Round 3: 38 states checked (every scene, and every option that changes the layout). No red box. Outside the screen: only the part of a row that you swiped away. One long list name is shortened, only in the replaced option "open below each other".

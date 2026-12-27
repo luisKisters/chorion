@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chorion v2 mockup</title>
-<!-- designr mockup v2, round 2. App part: Chorion redesign (lists, statistics, timer). Picker part: designr template. -->
+<!-- designr mockup v2, round 3. App part: Chorion redesign (lists, statistics, timer). Picker part: designr template. -->
 <style>
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; background: #2b2b2b; color: #d8d8dc; font: 13px/1.4 -apple-system, system-ui, sans-serif; }
@@ -304,6 +304,42 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
 .go-next .ttl, .go-next .mid { animation: pop .35s var(--ease); } .go-next .level { animation: rise .6s var(--ease); }
 @keyframes rise { from { height: 0; } }
 
+/* round 3: the sheet, the rhythm, moving rows */
+.sheet.add .top { align-items: flex-start; }
+.ttlin { flex: 1; min-width: 0; display: block; width: 100%; border: 0; padding: 2px 0 0; margin: 0; background: none; color: var(--fg); font: 700 var(--fs-title)/1.15 var(--font); letter-spacing: -.01em; resize: none; overflow: hidden; outline: none; caret-color: var(--mint); user-select: text; }
+.ttlin::placeholder { color: #6b6b6b; opacity: 1; }
+.inl { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--fg2); margin-bottom: 12px; } .inl .sf:last-child { font-size: var(--fs-tab); }
+.rcard { display: block; width: 100%; background: var(--raise); border-radius: var(--r-card); padding: 16px; margin: 0 0 20px; }
+.rcard.line { display: flex; min-height: 64px; padding: 10px 16px; } .rcard .line { margin: -6px 0; min-height: 52px; }
+.rcard .pill, .rcard .sw:not(.on) { background: #4a4a4a; }
+.rcard .val { display: flex; align-items: center; gap: 8px; color: var(--fg2); } .rcard .val .sf { font-size: var(--fs-tab); }
+.icons { display: flex; justify-content: space-between; margin: 16px 0 20px; } .icons .circ.on { background: var(--act); color: var(--onact); }
+.rbig { display: block; font-size: var(--fs-head); line-height: 1.25; font-weight: 600; }
+.scale { position: relative; height: 44px; margin-top: 12px; }
+.ticks { position: absolute; left: 14px; right: 14px; top: 0; bottom: 0; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.ticks i { width: 2px; height: 14px; margin: 0 -1px; border-radius: 1px; background: #6b6b6b; } .ticks i.z { width: 8px; height: 8px; margin: 0 -4px; border-radius: 50%; }
+.scale input { position: absolute; inset: 0; width: 100%; height: 44px; margin: 0; background: none; -webkit-appearance: none; appearance: none; cursor: grab; touch-action: none; }
+.scale input::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 40px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 5px var(--raise); }
+.scale input::-moz-range-thumb { width: 28px; height: 40px; border: 0; border-radius: 14px; background: #fff; box-shadow: 0 0 0 5px var(--raise); }
+.desk .scale input:focus-visible { outline: none; } .scale input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--mint); }
+.rcard .ends { display: flex; justify-content: space-between; color: var(--fg2); font-size: var(--fs-small); margin-top: 4px; }
+.wheels { display: grid; grid-template-columns: 1fr 1fr; position: relative; margin-top: 12px; }
+.wheels::before { content: ""; position: absolute; left: 0; right: 0; top: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,.1); }
+.wheel { height: 120px; overflow-y: auto; scroll-snap-type: y mandatory; scrollbar-width: none; padding: 40px 0; position: relative; -webkit-mask: linear-gradient(transparent, #000 40%, #000 60%, transparent); mask: linear-gradient(transparent, #000 40%, #000 60%, transparent); outline: none; }
+.wheel::-webkit-scrollbar { display: none; }
+.wheel span { display: grid; place-items: center; height: 40px; scroll-snap-align: center; color: var(--fg2); font-size: var(--fs-head); cursor: pointer; } .wheel span.on { color: var(--fg); }
+.popx { position: absolute; inset: 0; width: 100%; z-index: 47; } .desk .popx:active { opacity: 1; }
+.pop { position: absolute; z-index: 48; min-width: 220px; border-radius: 16px; background: #3a3a3a; overflow: hidden; box-shadow: 0 12px 40px rgba(0,0,0,.5); }
+.pop button { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; height: 48px; padding: 0 16px; } .pop button + button { border-top: 1px solid var(--hair); } .pop .sf { font-size: var(--fs-sub); }
+
+.card.moving button:active { opacity: 1 !important; }
+.row { transition: transform .25s var(--ease); touch-action: pan-y; }
+.card.moving .row { cursor: grabbing; } .card.moving .row.lift { transition: none; z-index: 5; background: var(--press); border-radius: 16px; } .row.lift::before, .row.lift + .row::before { opacity: 0; }
+.acts { position: absolute; left: 100%; top: 0; bottom: 0; display: flex; } .acts button { width: 92px; text-align: center; background: var(--press); font-size: var(--fs-sub); font-weight: 600; } .acts button + button { width: 100px; background: #4a4a4a; }
+.row.far .acts button:first-child { width: 402px; text-align: left; padding-left: 32px; background: var(--act); color: var(--onact); } .row.far .acts button + button { display: none; }
+.row .main.two { padding: 0; } .row .main.two .nm { padding-top: 9px; } .row .main.two .sb { padding-bottom: 9px; min-height: 32px; } .row .sb .sf { font-size: 9px; }
+.toast .pill { height: 44px; border-radius: 22px; padding: 0 16px; background: rgba(255,255,255,.16); }
+
 /* SF Symbols (semibold) as masks, and the status bar from the iPhone 17 simulator. Generated, do not edit. */
 :root {
   --st: url(data:image/png;base64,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);
@@ -343,31 +379,51 @@ input { font: inherit; color: inherit; background: none; border: 0; outline: 0; 
 <div id="root"><div id="stage"><div class="desk" id="desk"></div></div><aside id="picker"></aside></div>
 <script>
 // ================= edit for each round =================
-const PRODUCT = 'Chorion', VERSION = 'v2', ROUND = 2;
+const PRODUCT = 'Chorion', VERSION = 'v2', ROUND = 3;
 const DESK = { w: 402, h: 874 };             // iPhone 17, in points
-const SCENES = [['home', 'Lists'], ['list', 'One list'], ['temp', 'Temporary list'], ['newlist', 'New list'], ['newchore', 'New chore'], ['timer', 'Timer running'], ['over', 'Timer over time'], ['watch', 'Stopwatch'], ['next', 'Next chore in a list'], ['end', 'Temporary list finished'], ['done', 'One chore finished'], ['stats', 'Statistics'], ['chore', 'One chore'], ['lock', 'Lock screen'], ['empty', 'First start'], ['old', 'The app today']];
-const HOWTO = ['Everything in the phone is clickable, also adding and deleting.', 'Click the big time to jump 1 minute ahead.', 'The scene buttons only jump to a starting state.', 'Keys: G alignment guides.', 'Notes on one element: open Agentation (⌘⇧F), click the element, write. "Copy my picks" takes the notes.'];
+const SCENES = [['home', 'Lists'], ['list', 'One list'], ['temp', 'Temporary list'], ['newlist', 'New list'], ['newchore', 'New chore'], ['snooze', 'Not today'], ['timer', 'Timer running'], ['over', 'Timer over time'], ['watch', 'Stopwatch'], ['next', 'Next chore in a list'], ['end', 'Temporary list finished'], ['done', 'One chore finished'], ['stats', 'Statistics'], ['chore', 'One chore'], ['lock', 'Lock screen'], ['empty', 'First start'], ['old', 'The app today']];
+const HOWTO = ['Everything in the phone is clickable, also adding and deleting.', 'In a list: drag a chore up or down to move it. Drag it to the left to put it off.', 'Click the big time to jump 1 minute ahead.', 'The scene buttons only jump to a starting state.', 'Keys: G alignment guides.', 'Notes on one element: open Agentation (⌘⇧F), click the element, write. "Copy my picks" takes the notes.'];
 // The design read and dials from tasteskill (design-taste-frontend).
 const READ = 'Redesign (overhaul) of an iPhone utility for one person with ADHD who times household chores. Calm, Apple-native, dark. System type and SF Symbols, neutral greys, one accent (mint: running or done), red-orange only when a timer is over. Dials: VARIANCE 5, MOTION 4, DENSITY 4. App UI, so only the general rules apply.';
-const LOCKED = { lists: 'tiles', due: 'rhythm', timer: 'fill', target: 'usual', after: 'flow', top: 'bars', rows: 'spark' };
+const LOCKED = { lists: 'tiles', due: 'rhythm', timer: 'fill', target: 'usual', after: 'flow', top: 'bars', rows: 'spark', result: 'note', enough: '3', rhy: 'chore', temp: 'auto' };
 const BEFORE = {};
 const DECISIONS = [
-  { g: 'Round 2', id: 'result', name: 'Where you see your time when the next chore starts at once', fb: 'Dann soll es direkt in die nächste reingehen', note: 'Tap "Fertig" in the timer. The next chore starts without a question.', scene: 'next', hl: '.note, .okmark, .cover .ttl', opts: [
+  { g: 'Round 3', id: 'pick', name: 'How you set the rhythm', fb: 'Den Rhythmus, [...] Die Buttons sind richtig scheiße, die können deutlich schöner sein', note: 'All three can also set "Einmalig" (it does not come back). Try the control in the phone.', scene: 'newchore', hl: '.rcard', opts: [
+    ['scale', 'A scale you drag, with the rhythm in large text', 'One move from every day to every 3 months. The right end is "Einmalig". You always see one clear answer and no wall of buttons.'],
+    ['menu', 'One line that opens a menu', 'The calmest form, like in the iPhone reminders. It takes two taps and has 8 fixed choices.'],
+    ['wheel', 'A switch and two wheels', 'The switch says if the chore comes back. The wheels set any number of days, weeks or months. The most exact, and the largest.'],
+  ] },
+  { id: 'order', name: 'How your own order works in a list', fb: 'man kann gerade, glaube ich, nicht Aufgaben reordern', note: 'Drag a chore up or down. On the iPhone you hold it first. "Starten" runs the list in the order you see.', scene: 'list', hl: '.sech, .card .row, .dock', opts: [
+    ['today', 'Due chores on top, your order inside', 'The list has two parts: "Heute dran" and "Später". You drag inside each part. The button starts only what is due today, and the tiles count only that.'],
+    ['own', 'Only your order', 'The list never moves on its own. What is due can be anywhere in it, and the grey line tells you.'],
+    ['sort', 'By rhythm, until you drag', 'What is due comes first. When you drag a chore, the list keeps your order. "…" brings back the order by rhythm.'],
+  ] },
+  { id: 'snooze', name: 'How you put a chore off', fb: 'dass man das quasi dann skippt, wenn was eigentlich dran ist und snoost', note: 'Put a chore off, then look at the note at the bottom: "Zurück" undoes it.', scene: 'snooze', hl: '.acts, .pop, .notnow', opts: [
+    ['swipe', 'Swipe the chore to the left', '"Morgen" moves it by one day. "Auslassen" skips this time, and the chore comes back after one full rhythm. A long swipe is "Morgen". The page of a chore has the same choices under "Nicht heute".'],
+    ['tap', 'Tap on "heute dran"', 'The grey text under the name opens a menu: tomorrow, at the weekend, next week, or skip this time. Easier to find, but there is more to tap in each line.'],
+    ['page', 'Only on the page of the chore', 'Open the chore and tap "Nicht heute". The lists stay the simplest, but it takes one more tap.'],
+  ] },
+  { id: 'late', name: 'What a chore says when you did not do it in time', fb: 'das wird überfällig, ich weiß nicht, ob ich das gut finde', note: 'Look at the grey line under each chore on the Lists tab. The chore that waits the longest is always first.', scene: 'home', hl: '.row .sb', opts: [
+    ['soft', 'It stays "heute dran", no guilt', 'Nothing is ever overdue and there is no red. The chore waits until you do it or put it off.'],
+    ['since', '"seit 2 Tagen dran", in grey', 'You see how long it waits, but without red and without the word "überfällig".'],
+    ['late', '"2 Tage überfällig" with a red dot (round 2)', 'The clearest signal, and the most pressure.'],
+  ] },
+  { id: 'result', lock: true, name: 'Where you see your time when the next chore starts at once', fb: 'Dann soll es direkt in die nächste reingehen', note: 'Tap "Fertig" in the timer. The next chore starts without a question.', scene: 'next', hl: '.note, .okmark, .cover .ttl', opts: [
     ['note', 'A short note in the next timer', 'The next timer runs at once. Your time for the last chore stays above the buttons for 6 seconds. "Zurück" there undoes a wrong tap on "Fertig".'],
     ['full', 'The result fills the screen for 2 seconds', 'You see your time in large numbers. Then the next timer starts on its own. You do not have to tap.'],
     ['none', 'Only at the end of the list', 'The timer changes to the next chore and shows nothing else. The summary at the end has all times.'],
   ] },
-  { id: 'enough', name: 'When the stopwatch becomes a countdown', fb: 'when there isnt enough data i think there should be just a stopwatch basically', note: 'This chore was measured 2 times. The stopwatch only counts up, so the screen stays black.', scene: 'watch', hl: '.big, .mid .sub', opts: [
+  { id: 'enough', lock: true, name: 'When the stopwatch becomes a countdown', fb: 'when there isnt enough data i think there should be just a stopwatch basically', note: 'This chore was measured 2 times. The stopwatch only counts up, so the screen stays black.', scene: 'watch', hl: '.big, .mid .sub', opts: [
     ['3', 'After 3 times', 'With 3 times, one unusual time no longer decides the target. For a weekly chore this takes 3 weeks.'],
     ['1', 'After the first time (as today)', 'The countdown comes quickly, but the target is only one time and can be far off.'],
     ['5', 'After 5 times', 'The target is the most reliable. A monthly chore stays a stopwatch for 5 months.'],
   ] },
-  { id: 'rhy', name: 'Where you set the rhythm of a chore', fb: 'das der rythumus erst hier definiert wird ergibt null sinn das muss früher kommen', note: 'You set it when you add the chore. The page of a chore only shows it. To change it later: "…", then "Bearbeiten".', scene: 'newchore', hl: '.rhy', opts: [
+  { id: 'rhy', lock: true, name: 'Where you set the rhythm of a chore', fb: 'das der rythumus erst hier definiert wird ergibt null sinn das muss früher kommen', note: 'You set it when you add the chore. The page of a chore only shows it. To change it later: "…", then "Bearbeiten".', scene: 'newchore', hl: '.rhy', opts: [
     ['chore', 'You choose it for each new chore', 'Name, list and rhythm are in one step. "Jede Woche" is already selected.'],
     ['list', 'Once per list, new chores take it over', 'You choose a rhythm when you make the list. A new chore takes it over, and "Ändern" sets a different one. Also look at the scene "New list".'],
     ['guess', 'The app suggests it from the name', 'Type a name: "Müll" gives every 3 days, "Fenster" gives every month. "Ändern" corrects it.'],
   ] },
-  { id: 'temp', name: 'When a temporary list is finished', fb: 'ich will auch, dass eine Liste temporär sein kann', note: 'The switch "Temporär" is in the scene "New list". Chores in a temporary list have no rhythm: you do them once.', scene: 'end', hl: '.tempq, .tempb', opts: [
+  { id: 'temp', lock: true, name: 'When a temporary list is finished', fb: 'ich will auch, dass eine Liste temporär sein kann', note: 'The switch "Temporär" is in the scene "New list". Chores in a temporary list have no rhythm: you do them once.', scene: 'end', hl: '.tempq, .tempb', opts: [
     ['auto', 'It goes away on its own', 'When all is done, the list is removed. One tap keeps it for next time. Your times stay in the statistics.'],
     ['ask', 'The app asks: delete or keep', 'You decide each time. "Behalten" opens all chores again, for example for the next visit.'],
     ['date', 'It stays until a day you choose', 'You choose the last day when you make the list. The list goes away after that day, also when something is still open.'],
@@ -424,7 +480,7 @@ const DEF = {
     ['dusche', 'bad', 'Dusche putzen', 560, 540, 7, 9], ['wasch', 'bad', 'Waschbecken und Spiegel', 380, 350, 4, 3], ['wc', 'bad', 'WC putzen', 330, 300, 4, 4], ['tuecher', 'bad', 'Handtücher wechseln', 130, 125, 7, 5],
     ['maschine', 'waesche', 'Waschmaschine füllen', 260, 235, 4, 4], ['haengen', 'waesche', 'Wäsche aufhängen', 620, 650, 4, 3], ['falten', 'waesche', 'Wäsche zusammenlegen', 1150, 940, 5, 6],
     ['saugen', 'wohnen', 'Staubsaugen', 1180, 1090, 6, 7], ['staub', 'wohnen', 'Staub wischen', 540, 555, 10, 8], ['giessen', 'wohnen', 'Pflanzen gießen', 340, 330, 5, 5],
-    ['fenster', 'wohnen', 'Fenster putzen', 1500, 1440, 30, 12], ['balkon', 'wohnen', 'Kräuter auf dem Balkon zurückschneiden', 0, 0, 21, null],
+    ['fenster', 'wohnen', 'Fenster putzen', 1500, 1440, 30, 12], ['birne', 'wohnen', 'Glühbirne im Flur wechseln', 0, 0, null, null], ['balkon', 'wohnen', 'Kräuter auf dem Balkon zurückschneiden', 0, 0, 21, null],
   ],
 };
 // A temporary list: id, name, usual seconds, times measured on earlier visits, done yesterday
@@ -433,11 +489,11 @@ const TEMP = [['bett', 'Gästebett beziehen', 420, 4, false], ['flur', 'Flur auf
 const GUESS = [[/müll|spülm|abwasch|geschirr|katze/i, 3], [/bett|saug|dusche|wc|toilette|handt|wisch|staub/i, 7], [/pflanz|gieß/i, 3], [/kühl|backofen|herd/i, 14], [/fenster|keller|entkalk|balkon|matratze/i, 30]];
 const guess = n => (GUESS.find(g => g[0].test(n)) || [0, 7])[1];
 const LISTDAYS = { kueche: 3, bad: 7, waesche: 7, wohnen: 7 };
-const EV = { 1: 'jeden Tag', 7: 'jede Woche', 14: 'alle 2 Wochen', 30: 'jeden Monat' }, every = n => EV[n] || 'alle ' + n + ' Tage', cap = x => x[0].toUpperCase() + x.slice(1);
+const EV = { 1: 'jeden Tag', 7: 'jede Woche', 14: 'alle 2 Wochen', 30: 'jeden Monat' }, every = n => n == null ? 'einmalig' : EV[n] || (n % 30 === 0 ? 'alle ' + n / 30 + ' Monate' : n % 7 === 0 ? 'alle ' + n / 7 + ' Wochen' : 'alle ' + n + ' Tage'), cap = x => x[0].toUpperCase() + x.slice(1);
 const ENDS = [[1, 'Morgen'], [3, 'Sonntag'], [14, 'In 2 Wochen']];
 const ICONS = ['refrigerator.fill', 'shower.fill', 'washer.fill', 'sofa.fill', 'bed.double.fill', 'leaf.fill', 'person.2.fill'];
-const blank = (kind, both, list) => ({ kind, both, name: '', list: list || A.lists[0]?.id, icon: 'bed.double.fill', temp: false, end: 3, every: null, open: false });
-const NAV = () => ({ tab: 'lists', list: null, chore: null, cover: false, lock: false, old: false, add: null, menu: false, toast: null, bar: null, enter: null, oldN: 0 });
+const blank = (kind, both, list) => ({ kind, both, name: '', list: list || A.lists[0]?.id, icon: 'bed.double.fill', temp: false, end: 3, every: undefined, open: false });
+const NAV = () => ({ tab: 'lists', list: null, chore: null, cover: false, lock: false, old: false, add: null, menu: false, pop: null, swipe: null, msg: null, toast: null, bar: null, enter: null, oldN: 0 });
 function fresh(empty) {
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const recs = [];
@@ -473,8 +529,11 @@ const need = id => +C('enough') - hist(id).length;
 const target = id => (need(id) > 0 ? null : est(id));
 const isTemp = c => !!listOf(c.list)?.temp;
 const since = id => { const h = hist(id); return h.length ? h[0].d : null; };
-const isDone = id => { const c = chore(id); return c && isTemp(c) ? !!c.done : since(id) === 0; };
-const dueIn = c => { const s = since(c.id); return s === null ? 0 : c.every - s; };
+// A chore without a rhythm is done once and does not come back.
+const once = c => isTemp(c) || c.every == null;
+const isDone = id => { const c = chore(id); return c && once(c) ? !!c.done : since(id) === 0; };
+const dueIn = c => { const s = since(c.id); return c.snooze ? c.snooze : once(c) || s === null ? 0 : c.every - s; };
+const isDue = c => dueIn(c) <= 0;
 const sum = a => a.reduce((x, y) => x + y, 0);
 const secs = cs => sum(cs.map(c => est(c.id) || 0));
 const ms = s => Math.floor(Math.abs(s) / 60) + ':' + String(Math.abs(s) % 60).padStart(2, '0');
@@ -491,17 +550,23 @@ function order(cs) {
   return [...cs].sort(by(c => (isDone(c.id) ? 1e4 : 0) + k(c)));
 }
 // A temporary list stays out of the shared order: its chores have no rhythm.
-const todo = l => order(A.chores.filter(c => (l ? c.list === l : !isTemp(c)) && !isDone(c.id)));
+// One list keeps your own order (A.chores). Only "sort" follows the rhythm, until you drag.
+const todo = l => { const cs = A.chores.filter(c => (l ? c.list === l : !isTemp(c)) && !isDone(c.id)); return !l || (C('order') === 'sort' && !listOf(l)?.own) ? order(cs) : cs; };
+// What the button of a list starts, and what its tile counts.
+const parts = l => C('order') === 'today' && !listOf(l)?.temp;
+const runOf = l => { const t = todo(l), d = t.filter(isDue); return parts(l) && d.length ? d : t; };
 const doneToday = l => A.chores.filter(c => (!l || c.list === l) && isDone(c.id) && (l || since(c.id) === 0));
 const tempSub = l => { const cs = A.chores.filter(c => c.list === l.id); return (C('temp') === 'date' ? 'Bis ' + dt(-l.end).toLocaleDateString('de-DE', { weekday: 'long' }) : 'Temporär') + (cs.length ? ', ' + cs.filter(c => c.done).length + ' von ' + cs.length + ' erledigt' : ''); };
-function hint(c) {
+function hint(c, sec) {
   if (isDone(c.id)) return '';
+  if (!isTemp(c) && c.every == null && !c.snooze) return 'Einmalig';
+  if (sec && C('due') === 'rhythm' && dueTxt(c) === 'heute dran') return cap(every(c.every));
   if (C('due') === 'plain' || isTemp(c)) return '';
   if (C('due') === 'rhythm' && since(c.id) === null) return cap(every(c.every));
   if (C('due') === 'ago' || since(c.id) === null) return ago(since(c.id));
-  return (dueIn(c) < 0 ? '<i class="dot"></i>' : '') + dueTxt(c);
+  return (dueIn(c) < 0 && C('late') === 'late' ? '<i class="dot"></i>' : '') + dueTxt(c);
 }
-const dueTxt = c => { const n = dueIn(c); return isDone(c.id) ? 'heute erledigt' : n < 0 ? pl(-n, 'Tag', 'Tage') + ' überfällig' : n === 0 ? 'heute dran' : n === 1 ? 'morgen' : 'in ' + n + ' Tagen'; };
+const dueTxt = c => { const n = dueIn(c); return isDone(c.id) ? 'heute erledigt' : n < 0 && C('late') !== 'soft' ? (C('late') === 'late' ? pl(-n, 'Tag', 'Tage') + ' überfällig' : 'seit ' + (n === -1 ? 'gestern' : -n + ' Tagen') + ' dran') : n < 0 ? 'heute dran' : n === 0 ? 'heute dran' : n === 1 ? 'morgen' : 'in ' + n + ' Tagen'; };
 // ---------- timer ----------
 const T = () => A.timer;
 const elapsed = t => Math.floor((t.acc + (t.on ? now() - t.on : 0)) / 1000);
@@ -529,9 +594,9 @@ function nextId(t) {
 const isRound = t => t.queue.length > 1;
 function finish(skip) {
   const t = T(), s = elapsed(t), c = chore(t.id), flow = C('after') === 'flow' && isRound(t);
-  const back = { ...t, acc: s * 1000, on: null, results: [...t.results], note: null };
+  const back = { ...t, snooze: c.snooze, acc: s * 1000, on: null, results: [...t.results], note: null };
   if (skip && !isRound(t)) { A.timer = null; A.cover = false; return; }
-  if (!skip) { A.recs.push({ c: t.id, d: 0, s }); t.results.push({ c: t.id, s, goal: t.goal }); if (isTemp(c)) c.done = true; }
+  if (!skip) { A.recs.push({ c: t.id, d: 0, s }); t.results.push({ c: t.id, s, goal: t.goal }); if (once(c)) c.done = true; delete c.snooze; }
   t.last = skip ? null : { s, goal: t.goal }; t.on = null; t.next = nextId(t);
   if (skip) { if (t.next) return goNext(); t.phase = 'sum'; if (!t.results.length) { A.timer = null; A.cover = false; } return; }
   if (!t.next && (isRound(t) || endOf(t))) { t.phase = 'sum'; if (!t.list && endOf(t)) t.list = c.list; return; }
@@ -542,7 +607,7 @@ function finish(skip) {
 }
 function goNext() { const t = T(); if (!t || !t.next) return; begin(t.next, isRound(t) ? t.queue : null, t.list); A.toast = null; if (!A.lock && !(isRound(t) && C('after') === 'flow' && !A.cover)) { A.enter = A.cover ? 'next' : 'cover'; A.cover = true; } }
 // "Zurück" in the note: the last chore runs again from the same second.
-function undoFinish() { const b = T().note.back, i = A.recs.map(r => r.c === b.id && r.d === 0).lastIndexOf(true); if (i >= 0) A.recs.splice(i, 1); if (chore(b.id)) chore(b.id).done = false; A.timer = { ...b, on: now(), next: null, last: null }; A.enter = 'next'; }
+function undoFinish() { const b = T().note.back, i = A.recs.map(r => r.c === b.id && r.d === 0).lastIndexOf(true); if (i >= 0) A.recs.splice(i, 1); if (chore(b.id)) { chore(b.id).done = false; if (b.snooze) chore(b.id).snooze = b.snooze; } A.timer = { ...b, on: now(), next: null, last: null }; A.enter = 'next'; }
 // A temporary list is finished when none of its chores is open.
 const endOf = t => { const l = listOf(t.list || chore(t.id)?.list); return l && l.temp && !A.chores.some(c => c.list === l.id && !c.done) ? l : null; };
 function dropList(id) { A.lists = A.lists.filter(l => l.id !== id); A.chores = A.chores.filter(c => c.list !== id); if (A.list === id) A.list = null; }
@@ -554,15 +619,16 @@ function applyScene(id) {
   if (id !== 'empty' && !A.lists.length) A = fresh();
   if (id === 'empty') A = fresh(true);
   const go = x => Object.assign(A, NAV(), x);
-  const demo = left => { seedTemp(A); const q = order(A.chores.filter(c => c.list === 'kueche')).map(c => c.id); A.recs = A.recs.filter(r => !(r.c === 'herd' && r.d === 0)); const qq = [...q.filter(x => x !== 'herd')]; qq.splice(1, 0, 'herd'); begin('herd', qq, 'kueche'); T().acc = (T().goal - left) * 1000; T().results = [{ c: qq[0], s: (target(qq[0]) || 60) - 22, goal: target(qq[0]) }]; };
+  const demo = left => { seedTemp(A); A.chores.forEach(c => { if (c.list === 'kueche') { delete c.snooze; A.recs = A.recs.filter(r => !(r.c === c.id && r.d === 0)); } }); const q = runOf('kueche').map(c => c.id); const qq = [...q.filter(x => x !== 'herd')]; qq.splice(1, 0, 'herd'); begin('herd', qq, 'kueche'); T().acc = (T().goal - left) * 1000; T().results = [{ c: qq[0], s: (target(qq[0]) || 60) - 22, goal: target(qq[0]) }]; };
   if (id !== 'home') A.timer = null;
   go({});
   if (id === 'home') A.timer = null;
   if (['home', 'temp', 'end', 'stats'].includes(id)) seedTemp(A);
   if (id === 'list') A.list = 'kueche';
   if (id === 'temp') A.list = 'besuch';
-  if (id === 'newlist') A.add = { ...blank('list', true), name: 'Keller ausmisten', icon: 'leaf.fill', temp: true };
-  if (id === 'newchore') { A.add = { ...blank('chore', true, 'wohnen'), name: 'Fenster im Flur putzen' }; }
+  if (id === 'newlist') A.add = { ...blank('list', false), name: 'Keller ausmisten', icon: 'leaf.fill', temp: true };
+  if (id === 'newchore') { A.add = { ...blank('chore', false, 'wohnen'), name: 'Fenster im Flur putzen' }; A.list = 'wohnen'; }
+  if (id === 'snooze') { const v = C('snooze'); A.list = 'bad'; const c = chore('dusche'); if (c) { delete c.snooze; A.recs = A.recs.filter(r => !(r.c === 'dusche' && r.d === 0)); if (v === 'swipe') A.swipe = 'dusche'; else if (v === 'tap') A.pop = { k: 'snooze', id: 'dusche', x: 36, y: 298 }; else { A.chore = 'dusche'; } } }
   if (id === 'watch') { A.recs = A.recs.filter(r => !(r.c === 'fenster' && r.d === 0)); begin('fenster'); T().acc = 252e3; A.cover = true; }
   if (id === 'next') { demo(41); A.cover = true; finish(); }
   if (id === 'end') { const q = A.chores.filter(c => c.list === 'besuch' && !c.done).map(c => c.id); begin(q[0], q, 'besuch'); T().results = q.slice(0, 2).map((c, i) => ({ c, s: est(c) + [-31, 24][i], goal: est(c) })); q.slice(0, 2).forEach((c, i) => { chore(c).done = true; A.recs.push({ c, d: 0, s: T().results[i].s }); }); T().id = q[2]; T().goal = target(q[2]); T().acc = 171e3; A.cover = true; finish(); }
@@ -575,7 +641,7 @@ function applyScene(id) {
   if (id === 'old') A.old = true;
   A.enter = null;
 }
-const sceneOf = () => A.old ? 'old' : A.lock ? 'lock' : A.cover && T() ? (T().phase === 'run' ? (T().note || A.enter === 'next' ? 'next' : { over: 'over', new: 'watch', down: 'timer' }[read(T()).mode]) : T().quick ? 'next' : endOf(T()) && T().phase === 'sum' ? 'end' : 'done') : A.add ? (A.add.kind === 'list' ? 'newlist' : 'newchore') : A.toast ? 'done' : A.chore ? 'chore' : !A.lists.length && A.tab === 'lists' ? 'empty' : A.tab === 'stats' ? 'stats' : A.list ? (listOf(A.list)?.temp ? 'temp' : 'list') : 'home';
+const sceneOf = () => A.swipe || A.pop?.k === 'snooze' ? 'snooze' : A.old ? 'old' : A.lock ? 'lock' : A.cover && T() ? (T().phase === 'run' ? (T().note || A.enter === 'next' ? 'next' : { over: 'over', new: 'watch', down: 'timer' }[read(T()).mode]) : T().quick ? 'next' : endOf(T()) && T().phase === 'sum' ? 'end' : 'done') : A.add ? (A.add.kind === 'list' ? 'newlist' : 'newchore') : A.toast ? 'done' : A.chore ? 'chore' : !A.lists.length && A.tab === 'lists' ? 'empty' : A.tab === 'stats' ? 'stats' : A.list ? (listOf(A.list)?.temp ? 'temp' : 'list') : 'home';
 
 // ================= the app =================
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
@@ -584,13 +650,17 @@ const deskClass = () => '';
 const anim = n => (A.enter === n ? ' go-' + n : '');
 const live = c => T() && T().phase === 'run' && T().id === c.id;
 
-function row(c, lead) {
-  const on = live(c), dn = isDone(c.id) && !on, h = hint(c);
+// "Nicht heute": what you can choose. Saturday is 2 days away in the demo.
+const LATER = c => [[1, 'Morgen'], [2, 'Am Wochenende'], [7, 'Nächste Woche']].concat(c.every == null || isTemp(c) ? [] : [[c.every, 'Dieses Mal auslassen']]);
+const canSnooze = c => c && !isTemp(c) && !isDone(c.id) && !live(c) && isDue(c);
+const acts = c => `<span class="acts"><button data-a="snooze" data-id="${c.id}" data-n="1">Morgen</button>${c.every == null ? '' : `<button data-a="snooze" data-id="${c.id}" data-n="${c.every}">Auslassen</button>`}</span>`;
+function row(c, lead, sec) {
+  const on = live(c), dn = isDone(c.id) && !on, h = hint(c, sec), sw = A.swipe === c.id && canSnooze(c), tap = h && C('snooze') === 'tap' && canSnooze(c);
   const time = on ? `<span class="tm num" data-live="time">${read(T()).text}</span>` : `<span class="tm num ${est(c.id) === null ? 'none' : ''}">${dn ? ms(hist(c.id)[0].s) : min(est(c.id))}</span>`;
   const btn = dn ? `<button class="play done" data-a="undo" data-id="${c.id}" aria-label="Doch nicht erledigt">${sf('checkmark')}</button>` : `<button class="play ${on ? 'live' : ''}" data-a="start" data-id="${c.id}" aria-label="${esc(c.name)} starten">${sf(on ? 'timer' : 'play.fill')}</button>`;
-  return `<div class="row ${dn ? 'is-done' : ''} ${lead ? 'lead' : ''}">${lead ? `<span class="li">${sf(listOf(c.list).icon)}</span>` : ''}<button class="main" data-a="chore" data-id="${c.id}"><span class="nm">${esc(c.name)}</span>${h ? `<span class="sb">${h}</span>` : ''}</button>${time}${btn}</div>`;
+  return `<div class="row ${dn ? 'is-done' : ''} ${lead ? 'lead' : ''}" data-row="${c.id}"${sw ? ` style="transform:translateX(-${c.every == null ? 92 : 192}px)"` : ''}>${lead ? `<span class="li">${sf(listOf(c.list).icon)}</span>` : ''}${tap ? `<span class="main two"><button class="nm" data-a="chore" data-id="${c.id}">${esc(c.name)}</button><button class="sb" data-a="popSnooze" data-id="${c.id}">${h}${sf('chevron.down')}</button></span>` : `<button class="main" data-a="chore" data-id="${c.id}"><span class="nm">${esc(c.name)}</span>${h ? `<span class="sb">${h}</span>` : ''}</button>`}${time}${btn}${sw ? acts(c) : ''}</div>`;
 }
-const cardOf = (cs, lead, extra) => `<div class="card">${cs.map(c => row(c, lead)).join('')}${extra || ''}</div>`;
+const cardOf = (cs, lead, extra, ord) => `<div class="card"${ord ? ` data-ord="${ord}"` : ''}>${cs.map(c => row(c, lead, ord === 'due')).join('')}${extra || ''}</div>`;
 const addRow = l => `<button class="addrow" data-a="addChore" ${l ? `data-id="${l}"` : ''}>${sf('plus')}Aufgabe hinzufügen</button>`;
 const doneSec = (l, lead) => { const d = doneToday(l); return d.length ? `<section class="sec"><div class="sech"><h2>${l && listOf(l).temp ? 'Erledigt' : 'Heute erledigt'}</h2></div>${cardOf(d, lead)}</section>` : ''; };
 
@@ -599,7 +669,7 @@ function homeView() {
   const v = C('lists'), head = t => `<div class="h1row"><h1>${t}</h1><button class="circ" data-a="add" aria-label="Neu">${sf('plus')}</button></div>`;
   const allDone = `<div class="next"><h2>Für heute alles erledigt</h2></div>`;
   if (v === 'open') return head('Listen') + A.lists.map((l, i) => { const t = todo(l.id); return `<section class="${i ? 'sec' : ''}"><div class="sech"><button class="name" data-a="list" data-id="${l.id}">${sf(l.icon)}<span class="t">${esc(l.name)}</span><span class="chev">${sf('chevron.right')}</span></button>${t.length ? `<button class="pill num" data-a="startList" data-id="${l.id}" aria-label="${esc(l.name)} starten">${sf('play.fill')}${secs(t) ? dur(secs(t)) : 'Starten'}</button>` : `<span class="play done">${sf('checkmark')}</span>`}</div>${t.length ? cardOf(t.slice(0, 3)) : `<div class="card">${addRow(l.id)}</div>`}</section>`; }).join('') + doneSec(null, true);
-  if (v === 'tiles') return head('Listen') + `<div class="tiles">${A.lists.map(l => { const t = todo(l.id); return `<button class="tile" data-a="list" data-id="${l.id}"><span class="top"><span class="ib">${sf(l.icon)}</span><span class="n num">${t.length || (A.chores.some(c => c.list === l.id) ? sf('checkmark') : 0)}</span></span><span><span class="nm">${esc(l.name)}</span><span class="sub num">${l.temp ? tempSub(l) : t.length ? (secs(t) ? dur(secs(t)) : 'Noch keine Zeiten') : A.chores.some(c => c.list === l.id) ? 'Erledigt' : 'Noch leer'}</span></span></button>`; }).join('')}</div><section class="sec"><div class="sech"><h2>${C('due') === 'rhythm' ? 'Zuerst dran' : C('due') === 'ago' ? 'Am längsten her' : 'Schnell erledigt'}</h2></div>${cardOf((C('due') === 'plain' ? todo().filter(c => est(c.id)).sort(by(c => est(c.id))) : todo()).slice(0, 3), true)}</section>` + doneSec(null, true);
+  if (v === 'tiles') return head('Listen') + `<div class="tiles">${A.lists.map(l => { const all = todo(l.id), t = parts(l.id) ? all.filter(isDue) : all; return `<button class="tile" data-a="list" data-id="${l.id}"><span class="top"><span class="ib">${sf(l.icon)}</span><span class="n num">${t.length || (A.chores.some(c => c.list === l.id) ? sf('checkmark') : 0)}</span></span><span><span class="nm">${esc(l.name)}</span><span class="sub num">${l.temp ? tempSub(l) : t.length ? (secs(t) ? dur(secs(t)) : 'Noch keine Zeiten') : all.length ? 'Heute nichts dran' : A.chores.some(c => c.list === l.id) ? 'Erledigt' : 'Noch leer'}</span></span></button>`; }).join('')}</div><section class="sec"><div class="sech"><h2>${C('due') === 'rhythm' ? 'Zuerst dran' : C('due') === 'ago' ? 'Am längsten her' : 'Schnell erledigt'}</h2></div>${cardOf((C('due') === 'plain' ? todo().filter(c => est(c.id)).sort(by(c => est(c.id))) : todo()).slice(0, 3), true)}</section>` + doneSec(null, true);
   if (v === 'one') { const t = todo(), f = t[0]; if (!f) return head('Aufgaben') + allDone + doneSec(null, true); return head('Aufgaben') + `<div class="next"><span class="sub">Als Nächstes</span><h2>${esc(f.name)}</h2><button class="btn num" data-a="start" data-id="${f.id}">${sf('play.fill')}${live(f) ? 'Läuft' : 'Starten' + (est(f.id) ? ', ' + min(est(f.id)) : '')}</button></div><section class="sec"><div class="sech"><h2>Danach</h2></div>${cardOf(t.slice(1), true, addRow())}</section>` + doneSec(null, true); }
   const p = pick(), rest = todo().filter(c => !p.includes(c) && (est(c.id) || 0) <= A.free * 60).slice(0, 5);
   return head('Freie Zeit') + `<div class="segc" role="group" aria-label="Minuten">${[5, 15, 30, 60].map(m => `<button class="num ${A.free === m ? 'on' : ''}" data-a="free" data-id="${m}">${m} Min</button>`).join('')}</div><section style="margin-top:20px"><div class="sech"><h2>Das schaffst du</h2><button class="pill" data-a="mix">${sf('shuffle')}Andere</button></div>${p.length ? cardOf(p, true) + `<button class="btn num" style="margin-top:12px" data-a="startPick">${sf('play.fill')}Alle starten, ${dur(secs(p))}</button>` : allDone}</section>${rest.length ? `<section class="sec"><div class="sech"><h2>Passt auch</h2></div>${cardOf(rest, true)}</section>` : ''}` + doneSec(null, true);
@@ -609,8 +679,8 @@ function pick() { const all = todo().filter(c => est(c.id)), n = all.length, out
 
 const menu = items => `<div class="menu">${items.map(([a, id, t, i]) => `<button data-a="${a}" data-id="${id}">${t}${sf(i)}</button>`).join('')}</div>`;
 function listView() {
-  const l = listOf(A.list), t = todo(l.id);
-  return `<div class="scr" data-area="list" data-sc="list-${l.id}"><div class="bar"><button class="circ" data-a="back" aria-label="Zurück zu den Listen">${sf('chevron.left')}</button><span class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="addChore" data-id="${l.id}" aria-label="Neue Aufgabe">${sf('plus')}</button></span></div>${A.menu && !A.chore ? menu([['editList', l.id, 'Liste bearbeiten', 'pencil'], ['delList', l.id, 'Liste löschen', 'trash']]) : ''}<div class="h1row" style="margin-top:12px"><span><h1>${esc(l.name)}</h1>${l.temp ? `<span class="sub num">${tempSub(l)}</span>` : ''}</span></div>${cardOf(t, false, addRow(l.id))}${doneSec(l.id)}</div><div class="fade-b"></div>${T() && T().phase === 'run' ? '' : t.length ? `<div class="dock"><button class="btn num" data-a="startList" data-id="${l.id}">${sf('play.fill')}Alle starten${secs(t) ? ', ' + dur(secs(t)) : ''}</button></div>` : ''}`;
+  const l = listOf(A.list), all = todo(l.id), t = runOf(l.id), P = parts(l.id), due = all.filter(isDue), later = all.filter(c => !isDue(c));
+  return `<div class="scr" data-area="list" data-sc="list-${l.id}"><div class="bar"><button class="circ" data-a="back" aria-label="Zurück zu den Listen">${sf('chevron.left')}</button><span class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="addChore" data-id="${l.id}" aria-label="Neue Aufgabe">${sf('plus')}</button></span></div>${A.menu && !A.chore ? menu([...(C('order') === 'sort' && l.own ? [['unsort', l.id, 'Nach Rhythmus sortieren', 'arrow.uturn.backward']] : []), ['editList', l.id, 'Liste bearbeiten', 'pencil'], ['delList', l.id, 'Liste löschen', 'trash']]) : ''}<div class="h1row" style="margin-top:12px"><span><h1>${esc(l.name)}</h1>${l.temp ? `<span class="sub num">${tempSub(l)}</span>` : C('order') === 'sort' && l.own ? '<span class="sub">Eigene Reihenfolge</span>' : ''}</span></div>${P && all.length ? (due.length ? `<div class="sech"><h2>Heute dran</h2></div>${cardOf(due, false, later.length ? '' : addRow(l.id), 'due')}` : '') + (later.length ? `<section class="${due.length ? 'sec' : ''}"><div class="sech"><h2>Später</h2></div>${cardOf(later, false, addRow(l.id), 'later')}</section>` : '') : cardOf(all, false, addRow(l.id), 'all')}${doneSec(l.id)}</div><div class="fade-b"></div>${T() && T().phase === 'run' ? '' : t.length ? `<div class="dock"><button class="btn num" data-a="startList" data-id="${l.id}">${sf('play.fill')}${P && due.length && later.length ? 'Heute starten' : 'Alle starten'}${secs(t) ? ', ' + dur(secs(t)) : ''}</button></div>` : ''}`;
 }
 // ---------- statistics ----------
 const PER = { d: [7, 1, '7 Tage'], w: [4, 7, '4 Wochen'], q: [12, 7, '12 Wochen'] };
@@ -656,30 +726,43 @@ function choreSheet() {
     const lo = h.find(r => r.s === Math.min(...all)), hi = h.find(r => r.s === Math.max(...all));
     body += `<div class="facts num"><div class="fact"><span>Schnellstes Mal</span><span>${ms(lo.s)}</span></div><div class="fact"><span>Langsamstes Mal</span><span>${ms(hi.s)}</span></div>${real && !isTemp(c) ? `<div class="fact"><span>Wirklich gemacht</span><span>${every(real)}</span></div>` : ''}<div class="fact"><span>Insgesamt</span><span>${dur(sum(all))} in ${pl(all.length, 'Mal', 'Malen')}</span></div></div>`;
   } else body = `<p class="sub" style="margin:8px 0 20px">Noch nie gemessen. Beim ersten Mal läuft eine Stoppuhr.</p>`;
-  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet" data-sc="sheet"><div class="top"><span><h2>${esc(c.name)}</h2><span class="sub">${isTemp(c) ? esc(listOf(c.list).name) : C('due') === 'rhythm' ? cap(every(c.every)) + (since(c.id) === null ? '' : ', ' + dueTxt(c)) : esc(listOf(c.list).name)}</span></span><div class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div></div>${A.menu ? menu([['edit', c.id, 'Bearbeiten', 'pencil'], ['del', c.id, 'Aufgabe löschen', 'trash']]) : ''}${body}<button class="btn" data-a="start" data-id="${c.id}">${sf('play.fill')}${live(c) ? 'Zum Timer' : 'Starten'}</button></div>`;
+  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet" data-sc="sheet"><div class="top"><span><h2>${esc(c.name)}</h2><span class="sub">${isTemp(c) ? esc(listOf(c.list).name) : C('due') === 'rhythm' ? cap(every(c.every)) + (since(c.id) === null && !c.snooze ? '' : ', ' + dueTxt(c)) : esc(listOf(c.list).name)}</span></span><div class="r"><button class="circ" data-a="menu" aria-label="Mehr">${sf('ellipsis')}</button><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div></div>${A.menu ? menu([['edit', c.id, 'Bearbeiten', 'pencil'], ['del', c.id, 'Aufgabe löschen', 'trash']]) : ''}${body}${canSnooze(c) ? `<button class="btn two notnow" style="margin-bottom:8px" data-a="popSnooze" data-id="${c.id}">Nicht heute</button>` : ''}<button class="btn" data-a="start" data-id="${c.id}">${sf('play.fill')}${live(c) ? 'Zum Timer' : 'Starten'}</button></div>`;
 }
 // ---------- add and edit ----------
-const PRESET = [1, 3, 7, 14, 30];
-// The rhythm of the open sheet: your own choice, or what the picked option fills in.
-const addEvery = d => d.every ?? (d.kind === 'chore' && C('rhy') === 'list' ? listOf(d.list)?.every ?? 7 : d.kind === 'chore' && C('rhy') === 'guess' ? guess(d.name) : 7);
+const STOPS = [1, 2, 3, 4, 5, 7, 10, 14, 21, 30, 60, 90, null];
+const MENU = [1, 2, 3, 7, 14, 30, 90, null];
+const UNITS = [[1, 'Tage', 30, 'Tag'], [7, 'Wochen', 12, 'Woche'], [30, 'Monate', 12, 'Monat']];
+const split = n => { const u = n % 30 === 0 ? 2 : n % 7 === 0 ? 1 : 0; return [n / UNITS[u][0], u]; };
+// The rhythm of the open sheet: your own choice, or what the picked option fills in. null is "einmalig".
+const addEvery = d => d.every !== undefined ? d.every : (d.kind === 'chore' && C('rhy') === 'list' ? listOf(d.list)?.every ?? 7 : d.kind === 'chore' && C('rhy') === 'guess' ? guess(d.name) : 7);
 function rhythm(d) {
-  const e = addEvery(d), L = d.kind === 'list', own = d.own || !PRESET.includes(e);
-  const title = L ? 'Rhythmus für neue Aufgaben' : 'Rhythmus';
-  if (!L && !d.edit && !d.open && C('rhy') !== 'chore') return `<div class="rhy line"><span><span class="nm">${cap(every(e))}</span><span class="sub">${C('rhy') === 'list' ? 'Rhythmus von ' + esc(listOf(d.list)?.name) : 'Vorschlag für den Rhythmus'}</span></span><button class="pill" data-a="openRhy">Ändern</button></div>`;
-  return `<div class="rhy"><span class="lbl">${title}</span><div class="chips">${PRESET.map(n => `<button class="chip ${!own && e === n ? 'on' : ''}" data-a="every" data-id="${n}">${cap(every(n))}</button>`).join('')}<button class="chip ${own ? 'on' : ''}" data-a="own">Andere</button></div>${own ? `<div class="step"><button data-a="less" aria-label="Öfter">${sf('minus')}</button><b class="num" data-centred>${cap(every(e))}</b><button data-a="more" aria-label="Seltener">${sf('plus')}</button></div>` : ''}</div>`;
+  const e = addEvery(d), L = d.kind === 'list', v = C('pick');
+  if (!L && !d.edit && !d.open && C('rhy') !== 'chore') return `<div class="rcard rhy line"><span><span class="nm">${cap(every(e))}</span><span class="sub">${C('rhy') === 'list' ? 'Rhythmus von ' + esc(listOf(d.list)?.name) : 'Vorschlag für den Rhythmus'}</span></span><button class="pill" data-a="openRhy">Ändern</button></div>`;
+  if (v === 'menu') return `<button class="rcard rhy line" data-a="popRhy" aria-haspopup="menu"><span class="nm">Wiederholen</span><span class="val">${cap(every(e))}${sf('chevron.down')}</span></button>`;
+  if (v === 'wheel') { const [n, u] = split(e || d.was || 7); return `<div class="rcard rhy"><button class="line" data-a="repeat" role="switch" aria-checked="${e !== null}"><span><span class="nm">Wiederholen</span><span class="sub" id="rtxt">${cap(every(e))}</span></span><span class="sw ${e === null ? '' : 'on'}"></span></button>${e === null ? '' : `<div class="wheels"><div class="wheel" data-w="n" data-at="${n - 1}" tabindex="0" aria-label="Anzahl">${Array.from({ length: UNITS[u][2] }, (_, i) => `<span class="num">${i + 1}</span>`).join('')}</div><div class="wheel" data-w="u" data-at="${u}" tabindex="0" aria-label="Einheit">${UNITS.map(x => `<span>${n === 1 ? x[3] : x[1]}</span>`).join('')}</div></div>`}</div>`; }
+  let i = STOPS.indexOf(e); if (i < 0) i = STOPS.findIndex(x => x === null || x >= e);
+  return `<div class="rcard rhy"><span class="sub">${L ? 'Rhythmus für neue Aufgaben' : 'Rhythmus'}</span><b class="rbig" id="rtxt">${cap(every(e))}</b><div class="scale"><span class="ticks">${STOPS.map(x => `<i class="${x === null ? 'z' : ''}"></i>`).join('')}</span><input type="range" id="rng" min="0" max="${STOPS.length - 1}" step="1" value="${i}" aria-label="Rhythmus" aria-valuetext="${cap(every(e))}"></div><div class="ends"><span>Jeden Tag</span><span>Einmalig</span></div></div>`;
 }
 const TEMPTXT = { auto: 'Verschwindet, wenn alles erledigt ist', ask: 'Fragt am Ende, ob du sie behalten willst', date: 'Verschwindet nach dem letzten Tag' };
 function addSheet() {
   const d = A.add, L = d.kind === 'list', l = listOf(d.list), rh = C('due') === 'rhythm';
-  const list = `<span class="lbl">Symbol</span><div class="chips">${ICONS.map(i => `<button class="circ" style="${d.icon === i ? 'background:var(--act);color:var(--onact)' : ''}" data-a="icon" data-id="${i}" aria-label="Symbol">${sf(i)}</button>`).join('')}</div><button class="line" data-a="temp" role="switch" aria-checked="${d.temp}"><span><span class="nm">Temporär</span><span class="sub">${TEMPTXT[C('temp')]}</span></span><span class="sw ${d.temp ? 'on' : ''}"></span></button>${d.temp && C('temp') === 'date' ? `<span class="lbl">Letzter Tag</span><div class="chips">${ENDS.map(([n, t]) => `<button class="chip ${d.end === n ? 'on' : ''}" data-a="end" data-id="${n}">${t}</button>`).join('')}</div>` : ''}${rh && C('rhy') === 'list' && !d.temp ? rhythm(d) : ''}`;
-  const one = `<span class="lbl">Liste</span><div class="chips">${A.lists.map(x => `<button class="chip ${d.list === x.id ? 'on' : ''}" data-a="inlist" data-id="${x.id}">${esc(x.name)}</button>`).join('')}</div>${l?.temp ? `<p class="sub rhy" style="margin:0 0 24px">Ohne Rhythmus, weil diese Liste temporär ist.</p>` : rh ? rhythm(d) : ''}`;
-  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet${anim('sheet')}" data-area="sheet"><div class="top"><h2>${d.edit ? (L ? 'Liste bearbeiten' : 'Aufgabe bearbeiten') : L ? 'Neue Liste' : 'Neue Aufgabe'}</h2><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div>${d.both && A.lists.length ? `<div class="segc"><button class="${L ? '' : 'on'}" data-a="kind" data-id="chore">Aufgabe</button><button class="${L ? 'on' : ''}" data-a="kind" data-id="list">Liste</button></div>` : '<div style="height:16px"></div>'}<label class="lbl" for="nm">Name</label><input class="fld" id="nm" maxlength="60" autocomplete="off" value="${esc(d.name)}" placeholder="${L ? 'Schlafzimmer' : 'Fenster putzen'}">${L ? list : one}<button class="btn" id="save" data-a="save" ${d.name.trim() ? '' : 'disabled'}>${d.edit ? 'Sichern' : L ? 'Liste anlegen' : 'Hinzufügen'}</button></div>`;
+  const list = `<div class="icons" role="group" aria-label="Symbol">${ICONS.map(i => `<button class="circ ${d.icon === i ? 'on' : ''}" data-a="icon" data-id="${i}" aria-label="Symbol">${sf(i)}</button>`).join('')}</div><button class="rcard line" data-a="temp" role="switch" aria-checked="${d.temp}"><span><span class="nm">Temporär</span><span class="sub">${TEMPTXT[C('temp')]}</span></span><span class="sw ${d.temp ? 'on' : ''}"></span></button>${d.temp && C('temp') === 'date' ? `<span class="lbl">Letzter Tag</span><div class="chips">${ENDS.map(([n, t]) => `<button class="chip ${d.end === n ? 'on' : ''}" data-a="end" data-id="${n}">${t}</button>`).join('')}</div>` : ''}${rh && C('rhy') === 'list' && !d.temp ? rhythm(d) : ''}`;
+  const one = `<button class="inl" data-a="popList" aria-haspopup="menu" aria-label="Liste: ${esc(l?.name)}">${l ? sf(l.icon) : ''}<span>${esc(l?.name)}</span>${sf('chevron.down')}</button>${l?.temp ? '<p class="rcard rhy sub">Einmalig, weil diese Liste temporär ist.</p>' : rh ? rhythm(d) : ''}`;
+  return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet add${anim('sheet')}" data-area="sheet"><div class="top"><textarea class="ttlin" id="nm" rows="1" maxlength="60" autocomplete="off" spellcheck="false" aria-label="Name" placeholder="${L ? 'Neue Liste' : 'Neue Aufgabe'}">${esc(d.name)}</textarea><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div>${L ? list : one}<button class="btn" id="save" data-a="save" ${d.name.trim() ? '' : 'disabled'}>${d.edit ? 'Sichern' : L ? 'Liste anlegen' : 'Hinzufügen'}</button></div>`;
 }
+// ---------- small menu at the place you tapped ----------
+function popView() {
+  const p = A.pop; if (!p) return ''; const c = p.id && chore(p.id);
+  const it = p.k === 'snooze' ? (c ? LATER(c).map(([n, t]) => [`data-a="snooze" data-id="${c.id}" data-n="${n}"`, t, false]) : []) : p.k === 'rhy' ? MENU.map(n => [`data-a="every" data-id="${n}"`, cap(every(n)), addEvery(A.add) === n]) : A.lists.map(l => [`data-a="inlist" data-id="${l.id}"`, esc(l.name), A.add.list === l.id]);
+  const h = it.length * 48, y = p.y + h > 830 ? Math.max(70, p.y - h - (p.h || 0) - 16) : p.y;
+  return `<button class="popx" data-a="closepop" aria-label="Menü schließen"></button><div class="pop" role="menu" data-area="menu" style="top:${y}px;${p.right ? 'right:36px' : `left:${p.x}px`}">${it.map(([at, t, on]) => `<button role="menuitem" ${at}><span>${t}</span>${on ? sf('checkmark') : ''}</button>`).join('')}</div>`;
+}
+function msgView(dock) { const m = A.msg, c = m && chore(m.id); return c ? `<div class="toast${anim('toast')}" role="status"${dock ? ` style="bottom:${dock}px"` : ''}><span class="x"><span>${esc(c.name)}</span><span class="sub">${m.skip ? 'Ausgelassen, wieder ' : 'Verschoben auf '}${c.snooze === 1 ? 'morgen' : m.skip ? dueTxt(c) : dt(-c.snooze).toLocaleDateString('de-DE', { weekday: 'long' })}</span></span><button class="pill" data-a="unsnooze">Zurück</button></div>` : ''; }
 // ---------- timer screen ----------
 function coverView() {
   const t = T(), c = chore(t.id), l = t.list && listOf(t.list), v = C('timer');
-  if (t.phase === 'sum') { const R = t.results, tot = sum(R.map(r => r.s)), e = endOf(t), w = C('temp'), keep = `<button class="btn two tempb" data-a="keep">Für nächstes Mal behalten</button>`; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" style="flex:none;padding:32px 0 24px" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${l ? esc(l.name) + ' fertig' : 'Alles fertig'}</h1><span class="sub num">${pl(R.length, 'Aufgabe', 'Aufgaben')} in ${dur(tot)}</span></div><div class="card" style="overflow-y:auto">${R.map(r => { const d = r.goal ? r.s - r.goal : null; return `<div class="srow"><span class="nm">${esc(chore(r.c)?.name)}</span><span class="sub num">${d === null ? 'neu' : (d <= 0 ? '−' : '+') + ms(d)}</span><span class="v num">${ms(r.s)}</span></div>`; }).join('')}</div><div style="flex:1;min-height:16px"></div>${e ? `<p class="tempq ${w === 'ask' ? 'q' : 'sub'}" data-centred>${{ auto: 'Die Liste verschwindet jetzt. Deine Zeiten bleiben in der Statistik.', ask: 'Brauchst du die Liste noch einmal?', date: 'Die Liste bleibt bis ' + dt(-e.end).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '.' }[w]}</p>` : ''}<div class="btns">${e && w === 'ask' ? keep + '<button class="btn two tempb" data-a="leave">Liste löschen</button>' : `<button class="btn" data-a="leave">Fertig</button>${e && w === 'auto' ? keep : ''}`}</div></div></div>`; }
-  if (t.phase === 'done') { const n = t.next && chore(t.next), left = t.auto ? Math.max(1, Math.ceil((t.auto - now()) / 1000)) : 0; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${esc(c.name)}</h1><span class="big num ${ms(t.last.s).length > 5 ? 'long' : ''}" style="margin-top:20px">${ms(t.last.s)}</span><span class="sub num">${against(t.last)}</span></div>${n && !t.quick ? `<div class="upnext"><span><span class="sub">Als Nächstes</span><span class="nm">${esc(n.name)}</span></span><span class="num">${min(est(n.id))}</span></div>` : ''}<div class="btns">${t.quick ? `<p class="q" data-centred>Dann ${esc(n.name)}</p>` : ''}${n && !t.quick ? `<button class="btn num" data-a="next">${t.auto ? `<span data-live="auto">Startet in ${left}</span>` : sf('play.fill') + 'Starten'}</button>` : ''}${t.quick ? '' : `<button class="btn ${n ? 'two' : ''}" data-a="leave">Zur Liste</button>`}</div></div></div>`; }
+  if (t.phase === 'sum') { const R = t.results, tot = sum(R.map(r => r.s)), e = endOf(t), w = C('temp'), keep = `<button class="btn two tempb" data-a="keep">Für nächstes Mal behalten</button>`; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" style="flex:none;padding:32px 0 24px" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${l ? esc(l.name) + ' fertig' : 'Alles fertig'}</h1><span class="sub num">${pl(R.length, 'Aufgabe', 'Aufgaben')} in ${dur(tot)}</span></div><div class="card" style="overflow-y:auto">${R.map(r => { const d = r.goal ? r.s - r.goal : null; return `<div class="srow"><span class="nm">${esc(chore(r.c)?.name)}</span><span class="sub num">${d === null ? 'neu' : (d <= 0 ? '−' : '+') + ms(d)}</span><span class="v num">${ms(r.s)}</span></div>`; }).join('')}</div><div style="flex:1;min-height:16px"></div>${e ? `<p class="tempq ${w === 'ask' ? 'q' : 'sub'}" data-centred>${{ auto: 'Die Liste verschwindet jetzt. Deine Zeiten bleiben in der Statistik.', ask: 'Brauchst du die Liste noch einmal?', date: 'Die Liste bleibt bis ' + dt(-e.end).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' }) + '.' }[w]}</p>` : ''}<div class="btns">${e && w === 'ask' ? keep + '<button class="btn two tempb" data-a="leave">Liste löschen</button>' : `${e && w === 'auto' ? keep : ''}<button class="btn" data-a="leave">Fertig</button>`}</div></div></div>`; }
+  if (t.phase === 'done') { const n = t.next && chore(t.next), left = t.auto ? Math.max(1, Math.ceil((t.auto - now()) / 1000)) : 0; return `<div class="cover${anim('cover')}" data-area="cover"><div class="in"><div class="mid" data-centred><div class="okmark">${sf('checkmark')}</div><h1>${esc(c.name)}</h1><span class="big num ${ms(t.last.s).length > 5 ? 'long' : ''}" style="margin-top:20px">${ms(t.last.s)}</span><span class="sub num">${against(t.last)}</span></div>${n && !t.quick ? `<div class="upnext"><span><span class="sub">Als Nächstes</span><span class="nm">${esc(n.name)}</span></span><span class="num">${min(est(n.id))}</span></div>` : ''}<div class="btns">${t.quick ? `<p class="q" data-centred>Dann ${esc(n.name)}</p>` : ''}${t.quick ? '' : `<button class="btn ${n ? 'two' : ''}" data-a="leave">Zur Liste</button>`}${n && !t.quick ? `<button class="btn num" data-a="next">${t.auto ? `<span data-live="auto">Startet in ${left}</span>` : sf('play.fill') + 'Starten'}</button>` : ''}</div></div></div>`; }
   const N = t.note && now() < t.note.until ? t.note : null, note = N ? `<div class="note" role="status">${sf('checkmark')}<span class="x"><span>${esc(chore(N.c)?.name)}</span><span class="sub num">${ms(N.s)}, ${against(N).replace(/^Z/, 'z').replace(/^G/, 'g').replace(/ als .*/, '')}</span></span><button class="pill" data-a="undoFinish">Zurück</button></div>` : '';
   const r = read(t), big = `<button class="big num ${r.text.length > 5 ? 'long' : ''}" data-a="jump" data-live="time" aria-label="Zeit">${r.text}</button>`, sub = `<span class="sub num">${t.on ? (r.mode === 'new' ? r.sub : ms(t.goal) + ' ' + word[C('target')]) : 'Pausiert'}</span>`, pos = isRound(t) ? `${t.queue.indexOf(t.id) + 1} von ${t.queue.length}` : '';
   const mid = v === 'ring' ? `<div class="ring"><svg width="304" height="304" aria-hidden="true"><circle cx="152" cy="152" r="145" fill="none" stroke="var(--raise)" stroke-width="12"/><circle class="ringp" cx="152" cy="152" r="145" fill="none" stroke-width="12" stroke-linecap="round" pathLength="100"/></svg><div data-centred>${big}${sub}</div></div>` : v === 'disc' ? `<div class="disc" aria-hidden="true"><i class="w"></i><i class="k"></i></div>${big}${sub}` : big + sub;
@@ -700,13 +783,15 @@ function app() {
   let h = '';
   if (A.lock) h = lockView();
   else {
-    const mini = !A.cover ? toastView() || miniBar() : '';
+    const inList = A.tab === 'lists' && A.list, run = T() && T().phase === 'run', msg = A.cover ? '' : msgView(inList ? (run || !todo(A.list).length ? 34 : 98) : 0), mini = msg || A.cover ? '' : toastView() || miniBar();
     h = A.tab === 'lists' && A.list ? listView().replace('class="scr"', (A.cover || A.chore || A.add ? 'data-under ' : '') + `class="scr ${mini ? 'mini-on' : ''}${anim('push')}"`) : `<div class="scr ${mini ? 'mini-on' : ''}" ${A.cover || A.chore || A.add ? 'data-under' : ''} data-area="${A.tab}" data-sc="${A.tab}">${A.tab === 'stats' ? statsView() : homeView()}</div><div class="fade-b"></div>`;
     h += '<div class="fade-t"></div>';
     if (!(A.tab === 'lists' && A.list)) h += `<nav class="tabs" data-centred><button class="${A.tab === 'lists' ? 'on' : ''}" data-a="tab" data-id="lists">${sf('checklist')}${L ? 'Listen' : 'Aufgaben'}</button><button class="${A.tab === 'stats' ? 'on' : ''}" data-a="tab" data-id="stats">${sf('chart.bar.fill')}Statistik</button></nav>`;
     h += A.tab === 'lists' && A.list ? mini.replace('class="mini', 'style="bottom:34px" class="mini').replace('class="toast', 'style="bottom:34px" class="toast') : mini;
+    h += msg;
     if (A.chore && chore(A.chore)) h += choreSheet();
     if (A.add) h += addSheet();
+    h += popView();
     if (A.cover) h += coverView();
   }
   return h + '<div class="os-status" data-os></div><div class="os-home" data-os></div>';
@@ -714,22 +799,30 @@ function app() {
 function appClick(t) {
   const a = t.dataset.a, id = t.dataset.id; if (!a) return false;
   if (A.toast && !['next'].includes(a)) { A.toast = null; if (T() && T().phase === 'wait') A.timer = null; }
+  if (a !== 'unsnooze') A.msg = null;
+  if (a !== 'snooze' && A.swipe) { A.swipe = null; if (a === 'chore') return true; }
+  const p0 = A.pop; A.pop = null;
+  const at = (k, right) => { const b = t.getBoundingClientRect(), d = desk.getBoundingClientRect(), z = d.width / DESK.w; A.pop = { k, id, right, x: Math.max(20, Math.min(160, (b.left - d.left) / z)), y: (b.bottom - d.top) / z + 8, h: b.height / z }; };
   const keepMenu = a === 'menu'; if (!keepMenu) A.menu = false;
   const newAdd = (kind, both, list) => { A.add = blank(kind, both, list); A.enter = 'sheet'; };
   const acts = {
     tab() { A.tab = id; A.list = null; A.bar = null; }, list() { A.list = id; A.enter = 'push'; }, back() { A.list = null; },
     chore() { A.chore = id; A.bar = null; A.enter = 'sheet'; }, close() { A.chore = null; A.add = null; A.bar = null; }, menu() { A.menu = !A.menu; },
-    start() { startOne(id); }, startList() { startMany(todo(id), id); }, startPick() { startMany(pick(), null); },
-    undo() { const c = chore(id); if (isTemp(c)) c.done = false; A.recs = A.recs.filter(r => !(r.c === id && r.d === 0)); }, undoFinish() { undoFinish(); }, keep() { leave(true); },
+    start() { startOne(id); }, startList() { startMany(runOf(id), id); }, startPick() { startMany(pick(), null); },
+    undo() { const c = chore(id); if (once(c)) c.done = false; A.recs = A.recs.filter(r => !(r.c === id && r.d === 0)); }, undoFinish() { undoFinish(); }, keep() { leave(true); },
     toggle() { const x = T(); if (x.on) { x.acc += now() - x.on; x.on = null; } else x.on = now(); }, finish() { finish(); }, skip() { finish(true); }, next() { goNext(); },
     leave() { leave(); if (A.lock) A.timer = null; }, min() { A.cover = false; }, cover() { openCover(); }, jump() { T().acc += 60000; },
     free() { A.free = +id; A.mix = 0; }, mix() { A.mix++; }, period() { A.period = id; A.bar = null; }, bar() { A.bar = A.bar === +id ? null : +id; },
-    less() { A.add.every = Math.max(1, addEvery(A.add) - 1); A.add.own = true; }, more() { A.add.every = addEvery(A.add) + 1; A.add.own = true; }, every() { A.add.every = +id; A.add.own = false; }, own() { A.add.every = addEvery(A.add); A.add.own = true; }, openRhy() { A.add.open = true; },
+    every() { A.add.every = id === 'null' ? null : +id; }, openRhy() { A.add.open = true; },
     temp() { A.add.temp = !A.add.temp; }, end() { A.add.end = +id; },
-    edit() { const c = chore(id); A.chore = null; A.add = { ...blank('chore', false, c.list), name: c.name, every: c.every, edit: id }; A.enter = 'sheet'; }, editList() { const l = listOf(id); A.add = { ...blank('list', false), name: l.name, icon: l.icon, temp: !!l.temp, end: l.end || 3, every: l.every || null, edit: id }; A.enter = 'sheet'; }, delList() { if (T() && chore(T().id)?.list === id) A.timer = null; dropList(id); },
+    edit() { const c = chore(id); A.chore = null; A.add = { ...blank('chore', false, c.list), name: c.name, every: c.every, edit: id }; A.enter = 'sheet'; }, editList() { const l = listOf(id); A.add = { ...blank('list', false), name: l.name, icon: l.icon, temp: !!l.temp, end: l.end || 3, every: l.every || 7, edit: id }; A.enter = 'sheet'; }, delList() { if (T() && chore(T().id)?.list === id) A.timer = null; dropList(id); },
     del() { if (T() && T().id === id) A.timer = null; A.chores = A.chores.filter(c => c.id !== id); A.recs = A.recs.filter(r => r.c !== id); A.chore = null; },
-    add() { newAdd(A.lists.length ? 'chore' : 'list', true); }, addChore() { newAdd('chore', false, id); }, addList() { newAdd('list', false); },
-    kind() { A.add.kind = id; }, icon() { A.add.icon = id; }, inlist() { A.add.list = id; }, save() { saveAdd(); },
+    add() { newAdd(['open', 'tiles'].includes(C('lists')) || !A.lists.length ? 'list' : 'chore', false); },
+    popSnooze() { at('snooze'); }, popRhy() { at('rhy', true); }, popList() { at('list'); }, closepop() {},
+    snooze() { const c = chore(id), n = +t.dataset.n; A.msg = { id, prev: c.snooze || 0, skip: n === c.every && t.textContent.includes('uslassen'), until: now() + 6000 }; c.snooze = n; A.swipe = null; A.chore = null; A.enter = 'toast'; },
+    unsnooze() { const c = chore(A.msg.id); if (A.msg.prev) c.snooze = A.msg.prev; else delete c.snooze; A.msg = null; }, unsort() { listOf(id).own = false; },
+    repeat() { const e = addEvery(A.add); if (e === null) A.add.every = A.add.was || 7; else { A.add.was = e; A.add.every = null; } }, addChore() { newAdd('chore', false, id); }, addList() { newAdd('list', false); },
+    icon() { A.add.icon = id; }, inlist() { A.add.list = id; }, save() { saveAdd(); },
     tpl() { const [lid, n, ic] = DEF.lists.find(l => l[0] === id); A.lists.push({ id: lid, name: n, icon: ic, every: LISTDAYS[lid] }); DEF.chores.filter(c => c[1] === id).forEach(([cid, list, name, , , every]) => A.chores.push({ id: cid, list, name, every })); },
     old() { A.oldN = (A.oldN + 1) % 4; },
   };
@@ -740,10 +833,10 @@ function saveAdd() {
   const id = d.edit || 'n' + now(), e = addEvery(d);
   if (d.kind === 'list') {
     const x = { name, icon: d.icon, temp: d.temp, end: d.end, every: e }, old = listOf(id);
-    if (old) { if (old.temp && !d.temp) A.chores.forEach(c => { if (c.list === id && !c.every) c.every = e; }); Object.assign(old, x); }
+    if (old) Object.assign(old, x);
     else { A.lists.push({ id, ...x }); if (['open', 'tiles'].includes(C('lists'))) A.list = id; }
-  } else if (d.edit) Object.assign(chore(id), { name, list: d.list, every: e });
-  else A.chores.push({ id, list: d.list, name, every: e });
+  } else if (d.edit) { const c = chore(id); if (e !== c.every) delete c.snooze; Object.assign(c, { name, list: d.list, every: e }); }
+  else A.chores.push({ id, list: d.list, name, every: listOf(d.list)?.temp ? null : e });
   A.add = null;
 }
 
@@ -784,6 +877,7 @@ function render(fade) {
   desk.innerHTML = app(); A.enter = null;
   desk.querySelectorAll('[data-sc]').forEach(e => { e.scrollTop = keep[e.dataset.sc] || 0; });
   if (A.add && !shot && !PV) { const i = desk.querySelector('#nm'); i.focus({ preventScroll: true }); i.setSelectionRange(99, 99); }
+  sheetReady();
   markPreview(); audit(); drawGuides();
 }
 function preset(id) { S.scene = id; applyScene(id); desk.innerHTML = ''; save(); renderPicker(); }
@@ -925,6 +1019,57 @@ picker.addEventListener('click', ev => {
   else return;
   save(); renderPicker();
 });
+
+// ================= moving rows: up and down for the order, to the left to put off =================
+let G = null, ATE = 0;
+const zoom = () => desk.getBoundingClientRect().width / DESK.w;
+desk.addEventListener('pointerdown', ev => {
+  const el = ev.target.closest('.row[data-row]'); if (!el || ev.button || ev.target.closest('.acts')) return;
+  const c = chore(el.dataset.row), card = el.closest('[data-ord]'); if (!c || isDone(c.id)) return;
+  G = { el, c, card, x: ev.clientX, y: ev.clientY, touch: ev.pointerType !== 'mouse', mode: null, dx: 0, open: A.swipe === c.id };
+  if (G.touch && card) G.hold = setTimeout(() => { if (G && !G.mode) startMove(); }, 300);
+});
+function startMove() {
+  G.mode = 'move'; G.rows = [...G.card.querySelectorAll('.row[data-row]')]; G.from = G.to = G.rows.indexOf(G.el); G.hs = G.rows.map(r => r.offsetHeight); G.top = G.rows.map(r => r.offsetTop);
+  G.card.classList.add('moving'); G.el.classList.add('lift');
+}
+addEventListener('pointermove', ev => {
+  if (!G) return; const z = zoom(), dx = (ev.clientX - G.x) / z, dy = (ev.clientY - G.y) / z;
+  if (!G.mode) {
+    if (Math.hypot(dx, dy) < 6) return; clearTimeout(G.hold);
+    if (Math.abs(dx) > Math.abs(dy)) { if (C('snooze') === 'swipe' && canSnooze(G.c)) { G.mode = 'swipe'; if (!G.open) G.el.insertAdjacentHTML('beforeend', acts(G.c)); } else { G = null; return; } }
+    else if (!G.touch && G.card) startMove(); else { G = null; return; }
+  }
+  if (G.mode === 'swipe') { G.dx = Math.min(0, dx - (G.open ? (G.c.every == null ? 92 : 192) : 0)); G.el.style.transition = 'none'; G.el.style.transform = `translateX(${G.dx}px)`; G.el.classList.toggle('far', G.dx < -260); return; }
+  G.el.style.transform = `translateY(${Math.max(-G.top[G.from], Math.min(G.top.at(-1) + G.hs.at(-1) - G.top[G.from] - G.hs[G.from], dy))}px)`;
+  const mid = G.top[G.from] + dy + G.hs[G.from] / 2; G.to = G.from;
+  G.rows.forEach((r, i) => { if (i === G.from) return; const m = G.top[i] + G.hs[i] / 2, down = i > G.from && mid > m, up = i < G.from && mid < m; r.style.transform = down ? `translateY(${-G.hs[G.from]}px)` : up ? `translateY(${G.hs[G.from]}px)` : ''; if (down) G.to = Math.max(G.to, i); if (up) G.to = Math.min(G.to, i); });
+});
+function endMove(ok) {
+  if (!G) return; clearTimeout(G.hold); const g = G; G = null; if (!g.mode) return; ATE = now();
+  if (g.mode === 'swipe') { if (ok && g.dx < -260) { A.msg = { id: g.c.id, prev: g.c.snooze || 0, skip: false, until: now() + 6000 }; g.c.snooze = 1; A.swipe = null; A.enter = 'toast'; } else A.swipe = ok && g.dx < -60 ? g.c.id : null; }
+  else if (ok && g.to !== g.from) {
+    const ids = g.rows.map(r => r.dataset.row); ids.splice(g.to, 0, ids.splice(g.from, 1)[0]);
+    const at = ids.map(id => A.chores.findIndex(c => c.id === id)).sort((a, b) => a - b), cs = ids.map(chore); at.forEach((k, i) => { A.chores[k] = cs[i]; });
+    if (C('order') === 'sort') listOf(g.c.list).own = true;
+  }
+  S.scene = sceneOf(); renderPicker();
+}
+addEventListener('pointerup', () => endMove(true)); addEventListener('pointercancel', () => endMove(false));
+desk.addEventListener('touchmove', ev => { if (G && G.mode) ev.preventDefault(); }, { passive: false });
+desk.addEventListener('click', ev => { if (now() - ATE < 80) { ev.stopPropagation(); ev.preventDefault(); } }, true);
+// ================= the name, the scale and the wheels of the sheet =================
+function grow(i) { i.style.height = 'auto'; i.style.height = i.scrollHeight + 'px'; }
+function setEvery(e) { A.add.every = e; const x = desk.querySelector('#rtxt'); if (x) x.textContent = cap(every(e)); }
+function sheetReady() {
+  const i = desk.querySelector('#nm'); if (i) grow(i);
+  desk.querySelectorAll('.wheel').forEach(w => {
+    w.scrollTop = w.dataset.at * 40; const mark = () => { const k = Math.round(w.scrollTop / 40); [...w.children].forEach((s, j) => s.classList.toggle('on', j === k)); return k; }; mark(); let tm;
+    w.addEventListener('scroll', () => { const k = mark(); clearTimeout(tm); tm = setTimeout(() => { if (!A.add || !w.isConnected || k === +w.dataset.at) return; w.dataset.at = k; const W = [...desk.querySelectorAll('.wheel')].map(x => +x.dataset.at), nn = Math.min(W[0] + 1, UNITS[W[1]][2]); setEvery(nn * UNITS[W[1]][0]); [...desk.querySelector('[data-w=u]').children].forEach((x, i) => { x.textContent = UNITS[i][nn === 1 ? 3 : 1]; }); if (w.dataset.w === 'u') { const N = desk.querySelector('[data-w=n]'); N.innerHTML = Array.from({ length: UNITS[W[1]][2] }, (_, i) => `<span class="num">${i + 1}</span>`).join(''); N.dataset.at = nn - 1; N.scrollTop = (nn - 1) * 40; [...N.children][nn - 1].classList.add('on'); } }, 90); });
+    w.addEventListener('click', ev => { const k = [...w.children].indexOf(ev.target); if (k >= 0) w.scrollTo({ top: k * 40, behavior: 'smooth' }); });
+    w.addEventListener('keydown', ev => { const d = { ArrowDown: 1, ArrowUp: -1 }[ev.key]; if (d) { ev.preventDefault(); w.scrollBy({ top: d * 40 }); } });
+  });
+}
 // Hover intent: show an option after 90 ms. The gaps inside one decision keep the preview, so nothing flickers.
 let PT = null;
 picker.addEventListener('mouseover', ev => {
@@ -936,11 +1081,12 @@ picker.addEventListener('mouseover', ev => {
 });
 picker.addEventListener('mouseleave', () => { clearTimeout(PT); previewOff(); });
 desk.addEventListener('click', ev => { const t = ev.target.closest('[data-a]'); if (t && !t.disabled && appClick(t)) { S.scene = sceneOf(); save(); renderPicker(); } });
-desk.addEventListener('input', ev => { if (ev.target.id === 'nm') { A.add.name = ev.target.value; const rh = desk.querySelector('.rhy.line .nm'); if (rh) rh.textContent = cap(every(addEvery(A.add))); desk.querySelector('#save').disabled = !ev.target.value.trim(); } });
+desk.addEventListener('input', ev => { if (ev.target.id === 'rng') { const e = STOPS[+ev.target.value]; setEvery(e); ev.target.setAttribute('aria-valuetext', cap(every(e))); } if (ev.target.id === 'nm') { grow(ev.target); A.add.name = ev.target.value; const rh = desk.querySelector('.rhy.line .nm'); if (rh) rh.textContent = cap(every(addEvery(A.add))); desk.querySelector('#save').disabled = !ev.target.value.trim(); } });
 desk.addEventListener('keydown', ev => { if (ev.key !== 'Enter' && ev.key !== ' ') return; const t = ev.target; if (t.id === 'nm' ? ev.key === 'Enter' : t.matches('g[data-a]')) { ev.preventDefault(); if (t.id === 'nm') saveAdd(); else appClick(t); S.scene = sceneOf(); save(); renderPicker(); } });
 // The live parts tick without a new render, so scrolling and transitions stay smooth.
 let MODE = null;
 function tick() {
+  if (A.msg && now() >= A.msg.until && !G) { A.msg = null; render(); }
   const t = T(); if (!t) { MODE = null; return; }
   if (t.auto) { if (now() >= t.auto) { goNext(); S.scene = sceneOf(); render(); renderScene(); } else desk.querySelectorAll('[data-live=auto]').forEach(e => { e.textContent = 'Startet in ' + Math.max(1, Math.ceil((t.auto - now()) / 1000)); }); return; }
   if (t.note && now() >= t.note.until) { t.note = null; const e = desk.querySelector('.note'); if (e) { e.style.transition = 'opacity .3s'; e.style.opacity = 0; } }
