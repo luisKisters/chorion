@@ -63,11 +63,17 @@ Round 1:
 - Greys are neutral. Mint means running or done. Red-orange means over time.
 - While a timer runs, a small bar above the tabs keeps it in reach.
 
-## What each pick needs in the app
-- History per chore, the usual time and all statistics come from `records`, which already exist.
-- `records` store the chore name, not its ID. New records need the ID, so a renamed chore keeps its history.
-- Named lists, one chore alone, the order and temporary lists need new fields in `Store`.
-- The floating tab bar and the bar above it are the iOS 26 look. On iOS 17 the system draws its own tab bar.
+## The app
+Built in SwiftUI from this mockup (`Chorion/`). Tokens are in `Shared/Palette.swift`. `-demo -scene <name>` opens a mockup scene with the invented data (debug builds only), and `UITests/ScreenTests.swift` takes a picture of each one.
+
+- Old data comes along: a category becomes a list, a task becomes a chore, and measured times keep their date. The old file stays on the phone unchanged. The invented run that the first version came with is left out.
+- New data is in `chorion-2.json`: lists, chores, one entry per measured time (with the ID of the chore, so a renamed chore keeps its history) and the running timer.
+- Differences from the mockup:
+  - The side margin is 16 pt, not 20 pt, so tiles and buttons share the edge of the system title.
+  - Back, "…" and "+" are the system buttons, also the tab bar and the switch.
+  - If you start a chore while another timer runs, the app asks first: save the time and change, or change without a time.
+  - Deleting a list or a chore asks first. Your times stay in the statistics.
+  - The Live Activity shows the result of the last chore for one minute, without buttons.
 
 ## Sources
 - `base/`: the app today, from the iPhone 17 simulator (iOS 26.3) with the app's own demo data.

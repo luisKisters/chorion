@@ -42,3 +42,30 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion.widgets
+  ChorionTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Chorion
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion.tests
+  ChorionUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Chorion
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Chorion
+        PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion.uitests
+schemes:
+  Chorion:
+    build:
+      targets: {Chorion: all}
+    test:
+      targets: [ChorionTests, ChorionUITests]

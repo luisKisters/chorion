@@ -12,7 +12,7 @@ struct ChorionLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: ChorionActivityAttributes.self) { ctx in
             LockScreenView(state: ctx.state)
-                .activityBackgroundTint(Palette.card.opacity(0.72))
+                .activityBackgroundTint(Color.black.opacity(0.72))
                 .activitySystemActionForegroundColor(.white)
         } dynamicIsland: { ctx in
             let s = ctx.state
@@ -21,8 +21,8 @@ struct ChorionLiveActivity: Widget {
                     HStack(spacing: 8) {
                         AppIcon(size: 30)
                         VStack(alignment: .leading, spacing: 0) {
-                            Text(s.taskName).font(.subheadline.weight(.semibold)).lineLimit(1)
-                            Text(s.category).font(.caption).foregroundStyle(Palette.t2)
+                            Text(s.name).font(.subheadline.weight(.semibold)).lineLimit(1)
+                            Text(s.detail).font(.caption).foregroundStyle(Palette.fg2)
                         }
                     }
                     .padding(.leading, 4)
@@ -31,11 +31,13 @@ struct ChorionLiveActivity: Widget {
                     TimerText(state: s).font(.title2.weight(.semibold)).padding(.trailing, 4)
                 }
                 DynamicIslandExpandedRegion(.bottom) {
-                    VStack(spacing: 10) {
-                        Progress(state: s)
-                        Buttons(state: s)
+                    if s.finished == nil {
+                        VStack(spacing: 10) {
+                            Progress(state: s)
+                            Buttons(state: s)
+                        }
+                        .padding(.horizontal, 4)
                     }
-                    .padding(.horizontal, 4)
                 }
             } compactLeading: {
                 Ring(state: s).frame(width: 20, height: 20)
@@ -50,7 +52,7 @@ struct ChorionLiveActivity: Widget {
 }
 
 private func color(_ s: ChorionActivityAttributes.ContentState) -> Color {
-    s.isOver ? Palette.bad : s.target == nil ? Palette.t1 : Palette.good
+    s.isOver ? Palette.hot : s.target == nil && s.finished == nil ? Palette.fg : Palette.mint
 }
 
 private struct LockScreenView: View {
@@ -61,17 +63,20 @@ private struct LockScreenView: View {
             HStack(spacing: 10) {
                 AppIcon(size: 30)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(state.taskName).font(.callout.weight(.semibold)).lineLimit(1)
-                    Text(state.category + (state.isPaused ? " · Pausiert" : "")).font(.footnote).foregroundStyle(Palette.t2)
+                    Text(state.name).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(state.finished != nil ? "Fertig" : state.isPaused ? "Pausiert" : state.detail).font(.footnote).foregroundStyle(Palette.fg2)
                 }
                 Spacer(minLength: 8)
-                TimerText(state: state).font(.system(size: 34, weight: .semibold))
+                // A ticking text takes all the width it can get, so the name needs a limit here.
+                TimerText(state: state).font(.system(size: 34, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6).frame(width: 104, alignment: .trailing)
             }
-            Progress(state: state).padding(.top, 12)
-            Buttons(state: state).padding(.top, 12)
+            if state.finished == nil {
+                Progress(state: state).padding(.top, 12)
+                Buttons(state: state).padding(.top, 12)
+            }
         }
         .padding(.horizontal, 16).padding(.top, 14).padding(.bottom, 12)
-        .foregroundStyle(Palette.t1)
+        .foregroundStyle(Palette.fg)
     }
 }
 
@@ -82,7 +87,7 @@ private struct AppIcon: View {
             .font(.system(size: size * 0.5, weight: .heavy))
             .foregroundStyle(.black)
             .frame(width: size, height: size)
-            .background(Palette.good, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
+            .background(Palette.mint, in: RoundedRectangle(cornerRadius: size * 0.3, style: .continuous))
     }
 }
 
@@ -93,11 +98,13 @@ private struct TimerText: View {
 
     var body: some View {
         SwiftUI.Group {
-            if let paused = state.pausedElapsed {
+            if let f = state.finished {
+                Text(Fmt.ms(f))
+            } else if let paused = state.pausedElapsed {
                 Text(staticLabel(paused))
             } else if let end = state.endsAt {
                 if state.isOver {
-                    Text(Fmt.minus) + Text(end, style: .timer)
+                    Text("+") + Text(end, style: .timer)
                 } else {
                     Text(end, style: .timer)
                 }
@@ -112,8 +119,8 @@ private struct TimerText: View {
     }
 
     private func staticLabel(_ e: Int) -> String {
-        guard let t = state.target else { return Fmt.mmss(e) }
-        return e <= t ? Fmt.mmss(t - e) : Fmt.minus + Fmt.mmss(e - t)
+        guard let t = state.target else { return Fmt.ms(e) }
+        return e <= t ? Fmt.ms(t - e) : "+" + Fmt.ms(e - t)
     }
 }
 
@@ -139,14 +146,14 @@ private struct Progress: View {
                     Spacer()
                     Text(Fmt.hhmm(end))
                 }
-                .font(.caption).foregroundStyle(Palette.t2)
+                .font(.caption).foregroundStyle(Palette.fg2)
             } else {
                 HStack {
-                    Text("seit \(Fmt.hhmm(state.startedAt))")
+                    Text(Fmt.hhmm(state.startedAt))
                     Spacer()
-                    Text("Erster Lauf")
+                    Text("Stoppuhr")
                 }
-                .font(.caption).foregroundStyle(Palette.t2)
+                .font(.caption).foregroundStyle(Palette.fg2)
             }
         }
     }
@@ -162,16 +169,16 @@ private struct Buttons: View {
                     .frame(maxWidth: .infinity, minHeight: 36)
             }
             .tint(.white.opacity(0.14))
-            .foregroundStyle(Palette.t1)
+            .foregroundStyle(Palette.fg)
             Button(intent: FinishTimerIntent()) {
                 Label("Fertig", systemImage: "checkmark")
                     .frame(maxWidth: .infinity, minHeight: 36)
             }
-            .tint(Palette.good)
+            .tint(Palette.fg)
             .foregroundStyle(.black)
         }
         .buttonStyle(.borderedProminent)
-        .buttonBorderShape(.roundedRectangle(radius: 12))
+        .buttonBorderShape(.capsule)
         .font(.subheadline.weight(.semibold))
     }
 }
@@ -194,9 +201,9 @@ private struct Ring: View {
     }
 }
 
-#Preview("Lock screen", as: .content, using: ChorionActivityAttributes(runID: UUID())) {
+#Preview("Lock screen", as: .content, using: ChorionActivityAttributes(sessionID: UUID())) {
     ChorionLiveActivity()
 } contentStates: {
-    ChorionActivityAttributes.ContentState(taskName: "Herd", category: "Putzen", target: 581,
-                                          startedAt: .now.addingTimeInterval(-560), pausedElapsed: nil, isOver: false, progress: "3 / 8")
+    ChorionActivityAttributes.ContentState(name: "Herd putzen", detail: "Küche, 2 von 6", target: 639,
+                                          startedAt: .now.addingTimeInterval(-230), isOver: false)
 }

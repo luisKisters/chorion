@@ -1,55 +1,111 @@
 import SwiftUI
 
-enum Route: Hashable {
-    case run
-    case active
-    case summary(UUID)
-}
-
 @main
 struct ChorionApp: App {
     @State private var store = Store.shared
+    @State private var router = Router()
 
     var body: some Scene {
         WindowGroup {
             RootView()
                 .environment(store)
+                .environment(router)
                 .preferredColorScheme(.dark)
-                .tint(Palette.t1)
+                .tint(Palette.fg)
         }
     }
 }
 
-struct RootView: View {
-    @Environment(Store.self) private var store
-    @State private var path: [Route] = []
-
-    var body: some View {
-        NavigationStack(path: $path) {
-            HomeView(path: $path)
-                .navigationDestination(for: Route.self) { route in
-                    switch route {
-                    case .run: RunListView(path: $path)
-                    case .active: ActiveTaskView(path: $path)
-                    case .summary(let id): SummaryView(path: $path, recordID: id)
-                    }
-                }
-        }
-        .background(Palette.screen)
-        .onAppear(perform: applyLaunchArguments)
+/// Which screen is open.
+@MainActor
+@Observable
+final class Router {
+    enum Tab: Hashable { case lists, stats }
+    enum Sheet: Identifiable, Hashable {
+        case chore(UUID), newList, newChore(UUID), editList(UUID), editChore(UUID)
+        var id: Self { self }
     }
 
-    /// Screenshot helpers: `-demoRun` seeds the mockup's mid-run state, `-route run|active|summary` opens a screen.
-    private func applyLaunchArguments() {
-        let args = ProcessInfo.processInfo.arguments
-        if args.contains("-demoRun") { store.seedDemoRun() }
-        if let i = args.firstIndex(of: "-route"), i + 1 < args.count {
-            switch args[i + 1] {
-            case "run": path = [.run]
-            case "active": path = [.run, .active]
-            case "summary": if let id = store.lastRecord?.id { path = [.summary(id)] }
-            default: break
+    var tab: Tab = .lists
+    var path: [UUID] = []
+    var sheet: Sheet?
+    var timerOpen = false
+    /// A chore or list that waits for an answer, because another timer runs.
+    var waiting: Waiting?
+
+    enum Waiting: Hashable { case chore(UUID), list(UUID) }
+
+    func start(_ w: Waiting, in store: Store) {
+        if case .chore(let id) = w, store.isRunning(id) { return openTimer() }
+        if store.isRunning { sheet = nil; waiting = w; return }
+        begin(w, in: store)
+    }
+
+    func begin(_ w: Waiting, in store: Store) {
+        waiting = nil
+        switch w {
+        case .chore(let id): store.start(id)
+        case .list(let id): store.startList(id)
+        }
+        openTimer()
+    }
+
+    func openTimer() {
+        sheet = nil
+        withAnimation(.smooth(duration: 0.4)) { timerOpen = true }
+    }
+
+    func closeTimer() { withAnimation(.smooth(duration: 0.4)) { timerOpen = false } }
+}
+
+struct RootView: View {
+    @Environment(Store.self) private var store
+    @Environment(Router.self) private var router
+    @Environment(\.scenePhase) private var phase
+
+    var body: some View {
+        @Bindable var router = router
+        ZStack {
+            TabView(selection: $router.tab) {
+                ListsView()
+                    .tabItem { Label("Listen", systemImage: "checklist") }
+                    .tag(Router.Tab.lists)
+                StatsView()
+                    .tabItem { Label("Statistik", systemImage: "chart.bar.fill") }
+                    .tag(Router.Tab.stats)
             }
+            .accessibilityHidden(router.timerOpen)
+
+            if router.timerOpen, store.session != nil {
+                TimerView()
+                    .transition(.move(edge: .bottom))
+                    .zIndex(1)
+            }
+        }
+        .sheet(item: $router.sheet) { sheet in
+            switch sheet {
+            case .chore(let id): ChoreSheet(id: id)
+            case .newList: ListForm(list: nil)
+            case .editList(let id): ListForm(list: store.list(id))
+            case .newChore(let list): ChoreForm(chore: nil, listID: list)
+            case .editChore(let id): ChoreForm(chore: store.chore(id), listID: store.chore(id)?.listID)
+            }
+        }
+        .confirmationDialog("„\(store.chore(store.session?.choreID)?.name ?? "")“ läuft noch.", isPresented: Binding { router.waiting != nil } set: { if !$0 { router.waiting = nil } },
+                            titleVisibility: .visible, presenting: router.waiting) { w in
+            Button("Als fertig speichern und wechseln") { store.finish(); store.leave(); router.begin(w, in: store) }
+            Button("Ohne Zeit wechseln", role: .destructive) { router.begin(w, in: store) }
+            Button("Abbrechen", role: .cancel) {}
+        }
+        .onOpenURL { _ in if store.session != nil { router.openTimer() } }
+        .onChange(of: phase) { if phase == .active { store.refreshDay() } }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in store.refreshDay() }
+        .onAppear {
+            store.connect()
+            #if DEBUG
+            if Demo.isOn { return Demo.open(store, router) }
+            #endif
+            if let s = store.session, s.phase != .running { router.timerOpen = true }
         }
     }
 }
