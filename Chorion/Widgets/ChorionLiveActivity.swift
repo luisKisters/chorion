@@ -63,12 +63,12 @@ private struct LockScreenView: View {
             HStack(spacing: 10) {
                 AppIcon(size: 30)
                 VStack(alignment: .leading, spacing: 0) {
-                    Text(state.name).font(.callout.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(state.name).font(.callout.weight(.semibold)).lineLimit(1)
                     Text(state.finished != nil ? "Fertig" : state.isPaused ? "Pausiert" : state.detail).font(.footnote).foregroundStyle(Palette.fg2)
                 }
-                Spacer(minLength: 8)
+                .frame(maxWidth: .infinity, alignment: .leading)
                 // A ticking text takes all the width it can get, so the name needs a limit here.
-                TimerText(state: state).font(.system(size: 34, weight: .semibold)).lineLimit(1).minimumScaleFactor(0.6).frame(width: 104, alignment: .trailing)
+                TimerText(state: state).font(.system(size: 34, weight: .semibold)).lineLimit(1).frame(width: 116, alignment: .trailing)
             }
             if state.finished == nil {
                 Progress(state: state).padding(.top, 12)

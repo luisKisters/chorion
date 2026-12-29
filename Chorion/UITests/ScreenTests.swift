@@ -82,6 +82,7 @@ final class ScreenTests: XCTestCase {
         board.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.002)).press(forDuration: 0.05, thenDragTo: board.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.8)))
         Thread.sleep(forTimeInterval: 1.5)
         shot("live-lock")
+        XCTAssertTrue(board.staticTexts["Küche, 3 von 6"].exists, "The lock screen shows an old state")
         let done = board.buttons["Fertig"].firstMatch
         XCTAssertTrue(done.waitForExistence(timeout: 3))
         done.tap()

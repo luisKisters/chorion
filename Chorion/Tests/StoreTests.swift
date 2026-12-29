@@ -118,6 +118,17 @@ final class StoreTests: XCTestCase {
         XCTAssertEqual(Store(folder: folder, snapshot: nil).chores.map(\.id), [b])
     }
 
+    func testTimesAndDaysAreWritten() {
+        let d = Calendar.current.date(from: DateComponents(year: 2026, month: 12, day: 3, hour: 8, minute: 1))!
+        XCTAssertEqual(Fmt.hhmm(d), "08:01")
+        XCTAssertEqual(Fmt.short(d), "3.12.")
+        XCTAssertEqual(Fmt.weekday(d), "Do")
+        XCTAssertEqual(Fmt.dur(3600), "1 Std")
+        XCTAssertEqual(Fmt.dur(4320), "1 Std 12 Min")
+        XCTAssertEqual(Fmt.min(20), "1 Min")
+        XCTAssertEqual(Fmt.delta(-42), "\u{2212}0:42")
+    }
+
     func testABrokenFileIsKept() throws {
         try Data("kaputt".utf8).write(to: folder.appendingPathComponent("chorion-2.json"))
         XCTAssertTrue(Store(folder: folder, snapshot: nil).lists.isEmpty)

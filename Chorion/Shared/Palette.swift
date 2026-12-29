@@ -70,7 +70,7 @@ enum Fmt {
         return d <= 0 ? "heute" : d == 1 ? "gestern" : "vor \(d) Tagen"
     }
 
-    static func hhmm(_ date: Date) -> String { date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute().locale(de)) }
+    static func hhmm(_ date: Date) -> String { date.formatted(.dateTime.hour(.twoDigits(amPM: .omitted)).minute(.twoDigits).locale(de)) }
     /// Do., 17. Dez.
     static func day(_ date: Date) -> String { date.formatted(.dateTime.weekday(.abbreviated).day().month(.abbreviated).locale(de)) }
     /// 17. Dez.
