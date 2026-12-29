@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1E1E1E"/><stop offset="1" stop-color="#0A0A0A"/></linearGradient></defs>
+  <rect width="1024" height="1024" fill="url(#g)"/>
+  <!-- C for Chorion, and a timer that is almost done -->
+  <circle cx="512" cy="512" r="262" fill="none" stroke="#1B5646" stroke-width="112"/>
+  <path d="M697.3 326.7 A262 262 0 1 0 697.3 697.3" fill="none" stroke="#5FE3B9" stroke-width="112" stroke-linecap="round"/>
+</svg>

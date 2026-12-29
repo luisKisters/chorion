@@ -25,6 +25,7 @@
 		C8A55CAB08B919567BC58380 /* StoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8940C61800CCB3E2DC712423 /* StoreTests.swift */; };
 		D538C405A5D0ABFB2962FC0C /* Components.swift in Sources */ = {isa = PBXBuildFile; fileRef = 775B02FD7D0FF93035CB51A1 /* Components.swift */; };
 		E19CF322F3CB027932A117F2 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = F480E4CD71B4CAC2886EB5C7 /* Models.swift */; };
+		E614FDAEC51629B14CB00647 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B40A12582917D3B629A60CA5 /* Assets.xcassets */; };
 		E8F5D663196507D8CAB9B6C5 /* ListsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61EE3D424236ACA41440FC9A /* ListsView.swift */; };
 		EE24549BD569F23A953DD3BE /* ChorionLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9673D2A9ED0ABCC56BA56387 /* ChorionLiveActivity.swift */; };
 /* End PBXBuildFile section */
@@ -86,6 +87,7 @@
 		9673D2A9ED0ABCC56BA56387 /* ChorionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChorionLiveActivity.swift; sourceTree = "<group>"; };
 		AA039AD8CC6AE5E002E60B6E /* Store.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>"; };
 		AC90C45381FB589C12409E9C /* ScreenTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScreenTests.swift; sourceTree = "<group>"; };
+		B40A12582917D3B629A60CA5 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		B5D18B1F2CA24DDAEA392710 /* ChorionUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ChorionUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C90B17149D2857C93C474BA0 /* ChoreSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoreSheet.swift; sourceTree = "<group>"; };
 		E4055C1CEA43365E06C52782 /* Chorion.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Chorion.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -160,6 +162,7 @@
 		BBDB6E485AEF1F37F8689DF2 /* App */ = {
 			isa = PBXGroup;
 			children = (
+				B40A12582917D3B629A60CA5 /* Assets.xcassets */,
 				2FA0839AEC07250FF89335CB /* ChorionApp.swift */,
 				5DAC2129FDCEAA64CFC8F8E4 /* Demo.swift */,
 				475DACEFA3262E5B43025CC5 /* Info.plist */,
@@ -205,6 +208,7 @@
 			buildConfigurationList = EED09241AB8CB74F0E305AB5 /* Build configuration list for PBXNativeTarget "Chorion" */;
 			buildPhases = (
 				74587BA2C50E1C18A1D3A001 /* Sources */,
+				4851B85796993D59FF711E03 /* Resources */,
 				CDFC9C733D08A66B116FA122 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
@@ -303,6 +307,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		4851B85796993D59FF711E03 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E614FDAEC51629B14CB00647 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		74587BA2C50E1C18A1D3A001 /* Sources */ = {
@@ -486,7 +501,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -619,7 +634,7 @@
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
-				MARKETING_VERSION = 0.1;
+				MARKETING_VERSION = 1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
