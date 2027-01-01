@@ -29,7 +29,7 @@ final class Store {
     private var history: [UUID: [Entry]] = [:]
     @ObservationIgnored private let live = LiveActivityController()
     /// Nil keeps everything in memory (tests and the demo data).
-    @ObservationIgnored private let url: URL?
+    @ObservationIgnored private var url: URL?
 
     private convenience init() {
         let dir = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
@@ -51,8 +51,8 @@ final class Store {
                 if let data = try? Data(contentsOf: url), let saved = try? JSONDecoder().decode(Snapshot.self, from: data) {
                     s = saved
                 } else {
-                    // Never write over a file that could not be read.
-                    try? FileManager.default.moveItem(at: url, to: folder.appendingPathComponent("chorion-2-unreadable-\(Int(Date.now.timeIntervalSince1970)).json"))
+                    // Never write over a file that could not be read. If it cannot be moved, this start of the app saves nothing.
+                    do { try FileManager.default.moveItem(at: url, to: folder.appendingPathComponent("chorion-2-unreadable-\(UUID()).json")) } catch { self.url = nil }
                 }
             } else if let data = try? Data(contentsOf: folder.appendingPathComponent("chorion.json")),
                       let old = try? JSONDecoder().decode(LegacySnapshot.self, from: data) {

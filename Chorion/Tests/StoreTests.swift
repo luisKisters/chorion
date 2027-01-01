@@ -176,8 +176,23 @@ final class StoreTests: XCTestCase {
     }
 
     func testABrokenFileIsKept() throws {
-        try Data("kaputt".utf8).write(to: folder.appendingPathComponent("chorion-2.json"))
-        XCTAssertTrue(Store(folder: folder, snapshot: nil).lists.isEmpty)
-        XCTAssertTrue(try FileManager.default.contentsOfDirectory(atPath: folder.path).contains { $0.hasPrefix("chorion-2-unreadable") })
+        let file = folder.appendingPathComponent("chorion-2.json"), fm = FileManager.default
+        // Twice in the same second: the second file must not get lost.
+        for text in ["kaputt", "auch kaputt"] {
+            try Data(text.utf8).write(to: file)
+            XCTAssertTrue(Store(folder: folder, snapshot: nil).lists.isEmpty)
+        }
+        let kept = try fm.contentsOfDirectory(atPath: folder.path).filter { $0.hasPrefix("chorion-2-unreadable") }
+        XCTAssertEqual(Set(try kept.map { try String(contentsOf: folder.appendingPathComponent($0), encoding: .utf8) }), ["kaputt", "auch kaputt"])
+    }
+
+    func testABrokenFileThatCannotBeMovedIsNotOverwritten() throws {
+        let file = folder.appendingPathComponent("chorion-2.json"), fm = FileManager.default
+        try Data("kaputt".utf8).write(to: file)
+        try fm.setAttributes([.immutable: true], ofItemAtPath: file.path)
+        let s = Store(folder: folder, snapshot: nil)
+        try fm.setAttributes([.immutable: false], ofItemAtPath: file.path)
+        _ = s.save(list: ChoreList(name: "Küche", icon: ChoreList.icons[0]))
+        XCTAssertEqual(try String(contentsOf: file, encoding: .utf8), "kaputt")
     }
 }
