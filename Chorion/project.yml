@@ -6,8 +6,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.1"
-    CURRENT_PROJECT_VERSION: "1"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
     CODE_SIGN_STYLE: Automatic
     DEVELOPMENT_TEAM: 4C8444267Z
     TARGETED_DEVICE_FAMILY: "1"
@@ -20,6 +20,9 @@ targets:
       path: App/Info.plist
       properties:
         CFBundleDisplayName: Chorion
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         NSSupportsLiveActivities: true
         UIUserInterfaceStyle: Dark
@@ -27,6 +30,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
     dependencies:
       - target: ChorionWidgets
   ChorionWidgets:
@@ -37,8 +41,37 @@ targets:
       path: Widgets/Info.plist
       properties:
         CFBundleDisplayName: Chorion
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion.widgets
+  ChorionTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [Tests]
+    dependencies:
+      - target: Chorion
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion.tests
+  ChorionUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Chorion
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Chorion
+        PRODUCT_BUNDLE_IDENTIFIER: com.luisKisters.Chorion.uitests
+schemes:
+  Chorion:
+    build:
+      targets: {Chorion: all}
+    test:
+      targets: [ChorionTests, ChorionUITests]

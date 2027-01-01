@@ -1,180 +1,210 @@
 import SwiftUI
 
-struct ChorionButtonStyle: ButtonStyle {
-    enum Kind { case primary, secondary, tertiary }
-    var kind: Kind = .primary
+/// The large button. There is one white button per screen, and it is always the lowest one.
+struct WideButton: ButtonStyle {
+    var primary = true
+    @Environment(\.isEnabled) private var enabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.body.weight(kind == .tertiary ? .medium : .semibold))
-            .frame(maxWidth: .infinity)
-            .frame(height: kind == .tertiary ? 44 : 56)
-            .foregroundStyle(kind == .primary ? Color.black : kind == .secondary ? Palette.t1 : Palette.t2)
-            .background(
-                RoundedRectangle(cornerRadius: Palette.buttonRadius, style: .continuous)
-                    .fill(kind == .primary ? Palette.t1 : kind == .secondary ? Palette.card2 : .clear)
-            )
-            .contentShape(Rectangle())
-            .scaleEffect(configuration.isPressed ? 0.98 : 1)
-            .animation(.easeOut(duration: 0.1), value: configuration.isPressed)
+            .labelStyle(TightLabel())
+            .font(.body.weight(.semibold))
+            .monospacedDigit()
+            .lineLimit(1)
+            .frame(maxWidth: .infinity, minHeight: Layout.button)
+            .foregroundStyle(!enabled ? Palette.fg2 : primary ? .black : Palette.fg)
+            .background(enabled && primary ? Palette.fg : Palette.raise, in: Capsule())
+            .contentShape(Capsule())
+            .opacity(configuration.isPressed ? 0.7 : 1)
     }
 }
 
-extension ButtonStyle where Self == ChorionButtonStyle {
-    static var primary: ChorionButtonStyle { .init(kind: .primary) }
-    static var secondary: ChorionButtonStyle { .init(kind: .secondary) }
-    static var tertiary: ChorionButtonStyle { .init(kind: .tertiary) }
+extension ButtonStyle where Self == WideButton {
+    static var wide: WideButton { .init() }
+    static var wideSecond: WideButton { .init(primary: false) }
 }
 
-struct Card<Content: View>: View {
-    @ViewBuilder var content: Content
+struct TightLabel: LabelStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        HStack(spacing: 8) { configuration.icon.font(.subheadline.weight(.semibold)); configuration.title }
+    }
+}
+
+/// A round icon button.
+struct CircleButton: View {
+    var title: String
+    var icon: String
+    var size = Layout.circle
+    var fill = Palette.raise
+    var ink = Palette.fg
+    var action: () -> Void
+
+    init(_ title: String, _ icon: String, size: CGFloat = Layout.circle, fill: Color = Palette.raise, ink: Color = Palette.fg, action: @escaping () -> Void) {
+        self.title = title; self.icon = icon; self.size = size; self.fill = fill; self.ink = ink; self.action = action
+    }
+
     var body: some View {
-        content
-            .padding(16)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: Palette.cardRadius, style: .continuous))
+        Button(action: action) { CircleIcon(icon: icon, size: size, fill: fill, ink: ink) }
+            .buttonStyle(.plain)
+            .accessibilityLabel(title)
     }
 }
 
-/// Inset grouped list: one card, hairlines between rows.
-struct InsetGroup<Content: View>: View {
-    @ViewBuilder var content: Content
+struct CircleIcon: View {
+    var icon: String
+    var size = Layout.circle
+    var fill = Palette.raise
+    var ink = Palette.fg
+    var body: some View {
+        Image(systemName: icon)
+            .font(.system(size: size * 0.39, weight: .semibold))
+            .foregroundStyle(ink)
+            .frame(width: size, height: size)
+            .background(fill, in: Circle())
+            .contentShape(Circle().inset(by: min(0, (size - Layout.circle) / 2)))
+    }
+}
+
+/// One line under another, with a thin line between them.
+struct Hairline: View {
+    var body: some View { Rectangle().fill(Palette.hair).frame(height: 1) }
+}
+
+struct CardStack<Data: RandomAccessCollection, Row: View>: View where Data.Element: Identifiable {
+    var data: Data
+    var inset = Layout.pad
+    @ViewBuilder var row: (Data.Element) -> Row
+
     var body: some View {
         VStack(spacing: 0) {
-            _VariadicView.Tree(Divided()) { content }
+            ForEach(data) { x in
+                row(x).overlay(alignment: .top) { if x.id != data.first?.id { Hairline().padding(.leading, inset) } }
+            }
         }
-        .background(Palette.card, in: RoundedRectangle(cornerRadius: Palette.cardRadius, style: .continuous))
-        .clipShape(RoundedRectangle(cornerRadius: Palette.cardRadius, style: .continuous))
+        .background(Palette.card)
+        .clipShape(RoundedRectangle(cornerRadius: Layout.radius, style: .continuous))
     }
+}
 
-    private struct Divided: _VariadicView_MultiViewRoot {
-        func body(children: _VariadicView.Children) -> some View {
-            let last = children.last?.id
-            ForEach(children) { child in
-                child
-                if child.id != last {
-                    Rectangle().fill(Palette.separator).frame(height: 1).padding(.leading, 16)
+/// Name, usual time and play. Finished: today's time and a check mark that takes it back.
+struct ChoreRow: View {
+    var chore: Chore
+    var showsList = false
+    @Environment(Store.self) private var store
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        let running = store.isRunning(chore.id), done = store.isDone(chore) && !running
+        HStack(spacing: 10) {
+            if showsList {
+                Image(systemName: store.list(chore.listID)?.icon ?? "checklist").font(.subheadline).foregroundStyle(Palette.fg2).frame(width: 24)
+                    .accessibilityHidden(true)
+            }
+            Button { router.sheet = .chore(chore.id) } label: {
+                Text(chore.name)
+                    .foregroundStyle(done ? Palette.fg2 : Palette.fg)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, minHeight: Layout.row, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            Group {
+                if running, let s = store.session {
+                    Ticking(session: s) { Text($0.text) }
+                } else if done, let last = store.times(chore.id).first {
+                    Text(Fmt.ms(last.seconds))
+                } else {
+                    Text(Fmt.min(store.usual(chore.id))).foregroundStyle(store.usual(chore.id) == nil ? Palette.fg2 : Palette.fg)
                 }
             }
-        }
-    }
-}
-
-struct Pill: View {
-    var text: String
-    var body: some View {
-        Text(text)
-            .font(.caption.weight(.medium))
-            .foregroundStyle(Palette.t2)
-            .padding(.horizontal, 8).padding(.vertical, 2)
-            .background(Palette.card2, in: Capsule())
-    }
-}
-
-struct SectionHeader<Trailing: View>: View {
-    var title: String
-    @ViewBuilder var trailing: Trailing
-    var body: some View {
-        HStack(alignment: .firstTextBaseline) {
-            Text(title).font(.footnote).foregroundStyle(Palette.t2)
-            Spacer()
-            trailing
-        }
-        .padding(.horizontal, 4)
-        .padding(.top, 26).padding(.bottom, 8)
-    }
-}
-
-extension SectionHeader where Trailing == EmptyView {
-    init(_ title: String) { self.init(title: title) { EmptyView() } }
-}
-
-struct LiveDot: View {
-    var color: Color = Palette.good
-    var pulsing = true
-    @State private var on = false
-    var body: some View {
-        Circle().fill(color).frame(width: 8, height: 8)
-            .background(
-                Circle().fill(color.opacity(on || !pulsing ? 0 : 0.5))
-                    .scaleEffect(on ? 2.6 : 1)
-            )
-            .onAppear {
-                guard pulsing else { return }
-                withAnimation(.easeOut(duration: 1.6).repeatForever(autoreverses: false)) { on = true }
+            .monospacedDigit()
+            if done {
+                CircleButton("Doch nicht erledigt", "checkmark", size: Layout.play, fill: .clear, ink: Palette.mint) { withAnimation { store.reopen(chore.id) } }
+            } else {
+                CircleButton(running ? "Timer öffnen" : "\(chore.name) starten", running ? "timer" : "play.fill", size: Layout.play,
+                             fill: running ? Palette.mint : Palette.raise, ink: running ? .black : Palette.fg) { router.start(.chore(chore.id), in: store) }
             }
+        }
+        .buttonStyle(.plain)
+        .padding(.leading, Layout.pad).padding(.trailing, 12)
+        .frame(minHeight: Layout.row)
     }
 }
 
-/// Custom back button so the label says where you go ("Home", "Liste").
-struct BackButton: ViewModifier {
-    var title: String
-    var action: () -> Void
-    func body(content: Content) -> some View {
-        content
-            .navigationBarBackButtonHidden()
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button(action: action) {
-                        HStack(spacing: 2) {
-                            Image(systemName: "chevron.left").fontWeight(.semibold)
-                            Text(title)
-                        }
-                        .foregroundStyle(Palette.t2)
+/// Reads the timer once per second, on the second.
+struct Ticking<Content: View>: View {
+    var session: Session
+    @ViewBuilder var content: (Readout) -> Content
+
+    var body: some View {
+        if let since = session.runningSince {
+            TimelineView(.periodic(from: since.addingTimeInterval(-session.collected), by: 1)) { ctx in
+                content(Readout(goal: session.goal, elapsed: session.elapsed(at: max(ctx.date.addingTimeInterval(0.05), .now))))
+            }
+        } else {
+            content(Readout(goal: session.goal, elapsed: session.elapsed()))
+        }
+    }
+}
+
+/// The running timer above the tab bar.
+struct MiniTimer: View {
+    @Environment(Store.self) private var store
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        if let s = store.session, s.phase == .running, !router.timerOpen {
+            HStack(spacing: 8) {
+                Button { router.openTimer() } label: {
+                    HStack(spacing: 12) {
+                        Text(store.chore(s.choreID)?.name ?? "").lineLimit(1).frame(maxWidth: .infinity, alignment: .leading)
+                        Ticking(session: s) { Text($0.text).monospacedDigit().foregroundStyle($0.mode == .over ? Palette.hot : Palette.mint) }
                     }
+                    .font(.body.weight(.semibold))
+                    .frame(height: Layout.row)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                CircleButton(s.isPaused ? "Weiter" : "Pause", s.isPaused ? "play.fill" : "pause.fill", fill: Palette.press) { store.toggle() }
+                CircleButton("Fertig", "checkmark", fill: Palette.press) {
+                    store.finish()
+                    if store.session?.phase != .running { router.openTimer() }
                 }
             }
-            .toolbarBackground(Palette.screen, for: .navigationBar)
+            .padding(.leading, 20).padding(.trailing, 8)
+            .background(Palette.raise, in: Capsule())
+            .padding(.horizontal, Layout.gutter).padding(.bottom, 8)
+        }
+    }
+}
+
+struct SectionTitle: View {
+    var text: String
+    init(_ text: String) { self.text = text }
+    var body: some View {
+        Text(text).font(.title2.weight(.semibold)).foregroundStyle(Palette.fg)
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// A sheet that is as high as its content.
+struct FittedSheet: ViewModifier {
+    @State private var height: CGFloat = 300
+    func body(content: Content) -> some View {
+        ScrollView {
+            content
+                .padding(.horizontal, Layout.gutter).padding(.top, 24).padding(.bottom, 12)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .scrollIndicators(.hidden)
+        .presentationDetents([.height(height)])
+        .presentationDragIndicator(.visible)
+        .presentationBackground(Palette.card)
     }
 }
 
 extension View {
-    func backButton(_ title: String, action: @escaping () -> Void) -> some View {
-        modifier(BackButton(title: title, action: action))
-    }
-}
-
-/// Sheet to add a task (name + category).
-struct AddHandgriffSheet: View {
-    var onAdd: (String, Kategorie) -> Void
-    @Environment(\.dismiss) private var dismiss
-    @State private var name = ""
-    @State private var kategorie: Kategorie = .putzen
-    @FocusState private var focused: Bool
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("Neuer Handgriff").font(.headline)
-            TextField("Name des Handgriffs", text: $name)
-                .focused($focused)
-                .submitLabel(.done)
-                .onSubmit(save)
-                .padding(.vertical, 12)
-                .overlay(alignment: .bottom) { Rectangle().fill(Palette.separator).frame(height: 1) }
-            HStack(spacing: 6) {
-                ForEach(Kategorie.allCases) { k in
-                    Button(k.rawValue) { kategorie = k }
-                        .font(.subheadline)
-                        .padding(.horizontal, 12).padding(.vertical, 6)
-                        .foregroundStyle(kategorie == k ? Color.black : Palette.t2)
-                        .background(kategorie == k ? Palette.t1 : Palette.card2, in: Capsule())
-                }
-            }
-            HStack(spacing: 10) {
-                Button("Abbrechen") { dismiss() }.buttonStyle(.secondary)
-                Button("Hinzufügen", action: save).buttonStyle(.primary)
-                    .disabled(name.trimmingCharacters(in: .whitespaces).isEmpty)
-            }
-        }
-        .padding(20)
-        .presentationDetents([.height(280)])
-        .presentationBackground(Palette.card)
-        .onAppear { focused = true }
-    }
-
-    private func save() {
-        guard !name.trimmingCharacters(in: .whitespaces).isEmpty else { return }
-        onAdd(name, kategorie)
-        dismiss()
-    }
+    func fittedSheet() -> some View { modifier(FittedSheet()) }
 }
