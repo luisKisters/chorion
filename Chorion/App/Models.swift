@@ -9,6 +9,9 @@ struct ChoreList: Codable, Identifiable, Hashable {
     var temporary = false
 
     static let icons = ["refrigerator.fill", "shower.fill", "washer.fill", "sofa.fill", "bed.double.fill", "leaf.fill", "person.2.fill"]
+    /// For VoiceOver.
+    static let iconNames = ["refrigerator.fill": "Kühlschrank", "shower.fill": "Dusche", "washer.fill": "Waschmaschine", "sofa.fill": "Sofa",
+                            "bed.double.fill": "Bett", "leaf.fill": "Blatt", "person.2.fill": "Personen"]
 }
 
 struct Chore: Codable, Identifiable, Hashable {
@@ -54,6 +57,8 @@ struct Session: Codable {
 
     var isRound: Bool { queue.count > 1 }
     var isPaused: Bool { phase == .running && runningSince == nil }
+    /// The time of the current chore at the end. Nil when the last chore was skipped, because the last result is then from another chore.
+    var finishedSeconds: Int? { results.last.flatMap { $0.choreID == choreID ? $0.seconds : nil } }
     var position: String? { queue.firstIndex(of: choreID).flatMap { isRound ? "\($0 + 1) von \(queue.count)" : nil } }
 
     func elapsed(at now: Date = .now) -> Int {
@@ -101,7 +106,7 @@ struct LegacySnapshot: Decodable {
     struct RunItem: Decodable { var handgriffID: UUID; var status: String; var angesammelt: TimeInterval }
     struct Run: Decodable { var gestartet: Date; var items: [RunItem] }
     struct Record: Decodable {
-        struct Item: Decodable { var name: String; var ist: Int }
+        struct Item: Decodable { var name: String; var kategorie: String; var ist: Int }
         var datum: Date; var gesamt: Int; var delta: Int; var items: [Item]
     }
 
@@ -121,14 +126,14 @@ struct LegacySnapshot: Decodable {
             s.chores += tasks.map { Chore(id: $0.id, name: $0.name, listID: list.id) }
         }
         // The first version came with one invented run. It is not a real time.
-        for r in records where !(r.gesamt == 2472 && r.delta == -134 && r.items.count == 8) {
+        for r in records where !(r.gesamt == 2472 && r.delta == -134 && r.items.map(\.ist) == [320, 408, 295, 125, 581, 270, 192, 180]) {
             for item in r.items {
-                // Records had only the name. A deleted task keeps its time, but under an ID that no chore has.
-                s.entries.append(Entry(choreID: handgriffe.first { $0.name == item.name }?.id ?? UUID(), date: r.datum, seconds: item.ist))
+                // Records had no ID. A deleted task keeps its time, but under an ID that no chore has.
+                s.entries.append(Entry(choreID: handgriffe.first { $0.name == item.name && $0.kategorie == item.kategorie }?.id ?? UUID(), date: r.datum, seconds: item.ist))
             }
         }
-        for item in run?.items ?? [] where item.status == "erledigt" && item.angesammelt >= 1 {
-            s.entries.append(Entry(choreID: item.handgriffID, date: run?.gestartet ?? .now, seconds: Int(item.angesammelt)))
+        for item in run?.items ?? [] where item.status == "erledigt" {
+            s.entries.append(Entry(choreID: item.handgriffID, date: run?.gestartet ?? .now, seconds: max(1, Int(item.angesammelt))))
         }
         return s
     }

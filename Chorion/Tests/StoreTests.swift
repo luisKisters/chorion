@@ -102,7 +102,7 @@ final class StoreTests: XCTestCase {
         {"handgriffe":[{"id":"\(a)","name":"Herd","kategorie":"Putzen","letzteDauer":600},{"id":"\(b)","name":"Tisch","kategorie":"Aufräumen"}],
          "run":{"id":"\(UUID())","gestartet":788000000,"items":[{"handgriffID":"\(b)","status":"erledigt","angesammelt":61.4},{"handgriffID":"\(a)","status":"offen","angesammelt":0}]},
          "records":[{"id":"\(UUID())","datum":780000000,"gesamt":700,"delta":5,"items":[{"id":"\(UUID())","name":"Herd","kategorie":"Putzen","ist":600},{"id":"\(UUID())","name":"Weg","kategorie":"Putzen","ist":50}]},
-                    {"id":"\(UUID())","datum":770000000,"gesamt":2472,"delta":-134,"items":[\((0..<8).map { _ in "{\"name\":\"Herd\",\"ist\":1}" }.joined(separator: ","))]}]}
+                    {"id":"\(UUID())","datum":770000000,"gesamt":2472,"delta":-134,"items":[\([320, 408, 295, 125, 581, 270, 192, 180].map { "{\"name\":\"Herd\",\"kategorie\":\"Putzen\",\"ist\":\($0)}" }.joined(separator: ","))]}]}
         """
         let file = folder.appendingPathComponent("chorion.json")
         try Data(old.utf8).write(to: file)
@@ -116,6 +116,52 @@ final class StoreTests: XCTestCase {
         // The second start reads the new file, not the old one again.
         s.delete(chore: a)
         XCTAssertEqual(Store(folder: folder, snapshot: nil).chores.map(\.id), [b])
+    }
+
+    func testOldTimesGoToTheRightTask() throws {
+        let a = UUID(), b = UUID()
+        let old = """
+        {"handgriffe":[{"id":"\(a)","name":"Boden","kategorie":"Aufräumen"},{"id":"\(b)","name":"Boden","kategorie":"Putzen"}],
+         "run":{"id":"\(UUID())","gestartet":788000000,"items":[{"handgriffID":"\(a)","status":"erledigt","angesammelt":0.5}]},
+         "records":[{"id":"\(UUID())","datum":780000000,"gesamt":2472,"delta":-134,"items":[\((0..<8).map { "{\"name\":\"Boden\",\"kategorie\":\"Putzen\",\"ist\":\(300 + $0)}" }.joined(separator: ","))]}]}
+        """
+        try Data(old.utf8).write(to: folder.appendingPathComponent("chorion.json"))
+        let s = Store(folder: folder, snapshot: nil)
+        XCTAssertEqual(s.times(a).map(\.seconds), [1])
+        XCTAssertEqual(s.times(b).count, 8)
+    }
+
+    func testTemporaryListStaysWhenTheNextChoreIsInIt() {
+        let (s, list, ids) = make(temporary: true)
+        for id in ids.dropLast() { s.start(id); s.finish(); s.leave() }
+        s.start(ids[2])
+        // "Als fertig speichern und wechseln" to a chore that is already done.
+        s.finish(); s.leave(for: ids[0]); s.start(ids[0])
+        XCTAssertEqual(s.chore(s.session?.choreID)?.id, ids[0])
+        XCTAssertNotNil(s.list(list))
+        s.finish(); s.leave()
+        XCTAssertNil(s.list(list))
+        s.start(ids[0])
+        XCTAssertNil(s.session)
+    }
+
+    func testDeletedChoreCannotComeBack() {
+        let (s, list, ids) = make()
+        s.startList(list)
+        s.finish()
+        s.delete(chore: ids[0])
+        XCTAssertNil(s.note)
+        s.undoFinish()
+        XCTAssertEqual(s.session?.choreID, ids[1])
+    }
+
+    func testSkippedLastChoreHasNoTime() {
+        let (s, list, _) = make()
+        s.startList(list)
+        s.finish(); s.finish()
+        s.skip()
+        XCTAssertEqual(s.session?.phase, .summary)
+        XCTAssertNil(s.session?.finishedSeconds)
     }
 
     func testTimesAndDaysAreWritten() {

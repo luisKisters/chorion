@@ -47,8 +47,8 @@ final class Store {
         var s = snapshot ?? Snapshot()
         if let folder, let url {
             try? FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
-            if let data = try? Data(contentsOf: url) {
-                if let saved = try? JSONDecoder().decode(Snapshot.self, from: data) {
+            if FileManager.default.fileExists(atPath: url.path) {
+                if let data = try? Data(contentsOf: url), let saved = try? JSONDecoder().decode(Snapshot.self, from: data) {
                     s = saved
                 } else {
                     // Never write over a file that could not be read.
@@ -127,6 +127,7 @@ final class Store {
     }
 
     private func begin(_ id: UUID, queue: [UUID], list: UUID?) {
+        guard chore(id) != nil else { return }
         note = nil
         session = Session(choreID: id, queue: queue, listID: list, goal: goal(id), runningSince: .now)
         commit()
@@ -204,9 +205,10 @@ final class Store {
     }
 
     /// Closes the result or the summary. A finished temporary list goes away, or is open again for next time.
-    func leave(keepList: Bool = false) {
+    /// It stays as it is when `next`, the chore that starts now, is in it.
+    func leave(keepList: Bool = false, for next: UUID? = nil) {
         guard let s = session, s.phase != .running else { return }
-        if s.phase == .summary, let l = endedList {
+        if s.phase == .summary, let l = endedList, l.id != chore(next)?.listID {
             if keepList { for c in chores(in: l.id) { setDone(c.id, false) } } else { remove(list: l.id) }
         }
         session = nil
@@ -270,6 +272,8 @@ final class Store {
     private func index() { history = Dictionary(grouping: entries, by: \.choreID).mapValues { $0.sorted { $0.date > $1.date } } }
 
     private func commit() {
+        // Without its chore, "Zurück" has nothing to go back to.
+        if let n = note, chore(n.result.choreID) == nil { note = nil }
         refreshDay()
         save()
         syncLive()

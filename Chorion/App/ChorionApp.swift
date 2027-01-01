@@ -5,6 +5,9 @@ struct ChorionApp: App {
     @State private var store = Store.shared
     @State private var router = Router()
 
+    /// Here and not in a view: a button on the lock screen can start the app without any screen.
+    init() { Store.shared.connect() }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -33,7 +36,10 @@ final class Router {
     /// A chore or list that waits for an answer, because another timer runs.
     var waiting: Waiting?
 
-    enum Waiting: Hashable { case chore(UUID), list(UUID) }
+    enum Waiting: Hashable {
+        case chore(UUID), list(UUID)
+        var chore: UUID? { if case .chore(let id) = self { id } else { nil } }
+    }
 
     func start(_ w: Waiting, in store: Store) {
         if case .chore(let id) = w, store.isRunning(id) { return openTimer() }
@@ -47,7 +53,7 @@ final class Router {
         case .chore(let id): store.start(id)
         case .list(let id): store.startList(id)
         }
-        openTimer()
+        if store.session != nil { openTimer() }
     }
 
     func openTimer() {
@@ -93,15 +99,19 @@ struct RootView: View {
         }
         .confirmationDialog("„\(store.chore(store.session?.choreID)?.name ?? "")“ läuft noch.", isPresented: Binding { router.waiting != nil } set: { if !$0 { router.waiting = nil } },
                             titleVisibility: .visible, presenting: router.waiting) { w in
-            Button("Als fertig speichern und wechseln") { store.finish(); store.leave(); router.begin(w, in: store) }
+            Button("Als fertig speichern und wechseln") { store.finish(); store.leave(for: w.chore); router.begin(w, in: store) }
             Button("Ohne Zeit wechseln", role: .destructive) { router.begin(w, in: store) }
             Button("Abbrechen", role: .cancel) {}
         }
         .onOpenURL { _ in if store.session != nil { router.openTimer() } }
-        .onChange(of: phase) { if phase == .active { store.refreshDay() } }
+        .onChange(of: phase) {
+            guard phase == .active else { return }
+            store.refreshDay()
+            // The last chore can end on the lock screen. Its result is still to be seen.
+            if let s = store.session, s.phase != .running, !router.timerOpen { router.openTimer() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in store.refreshDay() }
         .onAppear {
-            store.connect()
             #if DEBUG
             if Demo.isOn { return Demo.open(store, router) }
             #endif

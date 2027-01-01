@@ -83,7 +83,9 @@ struct StatsView: View {
         let cal = Calendar.current
         var b = (0..<period.count).map { Bucket(index: $0) }, before = 0
         for e in store.entries {
-            let d = cal.dateComponents([.day], from: cal.startOfDay(for: e.date), to: store.today).day ?? 0, i = max(0, d) / period.size
+            let d = cal.dateComponents([.day], from: cal.startOfDay(for: e.date), to: store.today).day ?? 0, i = d / period.size
+            // From a time when the clock of the phone was ahead.
+            if d < 0 { continue }
             if i < period.count { b[i].seconds += e.seconds; b[i].times += 1 } else if i < 2 * period.count { before += e.seconds }
         }
         return (b.reversed(), before)

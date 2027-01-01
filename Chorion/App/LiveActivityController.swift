@@ -23,7 +23,7 @@ final class LiveActivityController {
         guard s.phase == .running else {
             // The result stays on the lock screen for a short time.
             state.pausedElapsed = nil
-            state.finished = s.results.last?.seconds
+            state.finished = s.finishedSeconds
             return end(state.finished == nil ? nil : state)
         }
 

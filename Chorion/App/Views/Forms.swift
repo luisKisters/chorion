@@ -96,7 +96,7 @@ struct ListForm: View {
             HStack(spacing: 0) {
                 ForEach(ChoreList.icons, id: \.self) { i in
                     if i != ChoreList.icons.first { Spacer(minLength: 4) }
-                    CircleButton("Symbol", i, fill: draft.icon == i ? Palette.fg : Palette.raise, ink: draft.icon == i ? .black : Palette.fg) { draft.icon = i }
+                    CircleButton(ChoreList.iconNames[i] ?? "Symbol", i, fill: draft.icon == i ? Palette.fg : Palette.raise, ink: draft.icon == i ? .black : Palette.fg) { draft.icon = i }
                         .accessibilityAddTraits(draft.icon == i ? .isSelected : [])
                 }
             }

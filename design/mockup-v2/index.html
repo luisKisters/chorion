@@ -463,7 +463,7 @@ function seedTemp(a) {
 const by = f => (a, b) => f(a) - f(b);
 const chore = id => A.chores.find(c => c.id === id);
 const listOf = id => A.lists.find(l => l.id === id);
-const hist = id => A.recs.filter(r => r.c === id).sort(by(r => r.d));       // newest first
+const hist = id => A.recs.filter(r => r.c === id).reverse().sort(by(r => r.d));       // newest first
 const median = a => { const s = [...a].sort((x, y) => x - y), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : Math.round((s[m - 1] + s[m]) / 2)) : null; };
 const usual = id => median(hist(id).slice(0, 5).map(r => r.s));
 const est = id => { const h = hist(id); if (!h.length) return null; const t = C('target'); return t === 'last' ? h[0].s : t === 'best' ? Math.min(...h.map(r => r.s)) : usual(id); };
@@ -527,7 +527,7 @@ function finish(skip) {
 }
 function goNext() { const t = T(); if (!t || !t.next) return; begin(t.next, isRound(t) ? t.queue : null, t.list); A.toast = null; if (!A.lock && !(isRound(t) && C('after') === 'flow' && !A.cover)) { A.enter = A.cover ? 'next' : 'cover'; A.cover = true; } }
 // "Zurück" in the note: the last chore runs again from the same second.
-function undoFinish() { const b = T().note.back, i = A.recs.map(r => r.c === b.id && r.d === 0).lastIndexOf(true); if (i >= 0) A.recs.splice(i, 1); if (chore(b.id)) chore(b.id).done = false; A.timer = { ...b, on: now(), next: null, last: null }; A.enter = 'next'; }
+function undoFinish() { if (!T()?.note) return; const b = T().note.back, i = A.recs.map(r => r.c === b.id && r.d === 0).lastIndexOf(true); if (i >= 0) A.recs.splice(i, 1); if (chore(b.id)) chore(b.id).done = false; A.timer = { ...b, on: now(), next: null, last: null }; A.enter = 'next'; }
 // A temporary list is finished when none of its chores is open.
 const endOf = t => { const l = listOf(t.list || chore(t.id)?.list); return l && l.temp && !A.chores.some(c => c.list === l.id && !c.done) ? l : null; };
 function dropList(id) { A.lists = A.lists.filter(l => l.id !== id); A.chores = A.chores.filter(c => c.list !== id); if (A.list === id) A.list = null; }
@@ -537,6 +537,8 @@ const against = r => { if (!r.goal) { const n = hist(r.c || T().id).length; retu
 // ---------- scenes ----------
 function applyScene(id) {
   if (id !== 'empty' && !A.lists.length) A = fresh();
+  // These scenes need demo data that you can delete in the app.
+  if (!['home', 'empty'].includes(id) && !['kueche', 'wohnen', 'herd', 'fenster'].every(x => listOf(x) || chore(x))) A = fresh();
   if (id === 'empty') A = fresh(true);
   const go = x => Object.assign(A, NAV(), x);
   const demo = left => { seedTemp(A); A.chores.forEach(c => { if (c.list === 'kueche') A.recs = A.recs.filter(r => !(r.c === c.id && r.d === 0)); }); const q = todo('kueche').map(c => c.id); const qq = [...q.filter(x => x !== 'herd')]; qq.splice(1, 0, 'herd'); begin('herd', qq, 'kueche'); T().acc = (T().goal - left) * 1000; T().results = [{ c: qq[0], s: (target(qq[0]) || 60) - 22, goal: target(qq[0]) }]; };
@@ -615,11 +617,12 @@ function statsTop() {
   const seg = `<div class="segc" style="margin-bottom:20px" role="group" aria-label="Zeitraum">${Object.entries(PER).map(([k, a]) => `<button class="${p === k ? 'on' : ''}" data-a="period" data-id="${k}">${a[2]}</button>`).join('')}</div>`;
   const head = `<div class="hero num">${dur(x ? x.s : tot)}</div><div class="sub num">${x ? x.long + ', ' + pl(x.n, 'Aufgabe', 'Aufgaben') : !prev ? 'in den letzten ' + n + (size === 1 ? ' Tagen' : ' Wochen') : dur(Math.abs(diff)) + (diff < 0 ? ' weniger' : ' mehr') + ' als in den ' + n + (size === 1 ? ' Tagen' : ' Wochen') + ' davor'}</div>`;
   if (v === 'bars') return `<div class="statsTop">${seg}${head}<div class="chart">${barsSvg(b)}</div></div>`;
-  const L = A.lists.map(l => ({ l, s: sum(A.recs.filter(r => r.d < n * size && chore(r.c)?.list === l.id).map(r => r.s)) })).sort(by(q => -q.s)), mx = L[0].s || 1;
+  const L = A.lists.map(l => ({ l, s: sum(A.recs.filter(r => r.d < n * size && chore(r.c)?.list === l.id).map(r => r.s)) })).sort(by(q => -q.s)), mx = L[0]?.s || 1;
   return `<div class="statsTop">${seg}${head}<div class="chart">${L.map(q => `<div class="hb"><span>${esc(q.l.name)}</span><span class="num">${dur(q.s)}</span><i class="tr" style="width:${Math.max(1, q.s / mx * 100)}%"></i></div>`).join('')}</div></div>`;
 }
 function statRows() {
   const cs = A.chores.filter(c => hist(c.id).length && !isTemp(c)).sort(by(c => -usual(c.id))), v = C('rows');
+  if (!cs.length) return '';
   const open = c => `data-a="chore" data-id="${c.id}"`;
   if (v === 'spark') return `<div class="card">${cs.map(c => { const h = hist(c.id).slice(0, 10).reverse().map(r => r.s), lo = Math.min(...h), hi = Math.max(...h), X = i => (h.length < 2 ? 46 : 2 + i * 44 / (h.length - 1)), Y = s => 24 - (hi === lo ? 10 : (s - lo) / (hi - lo) * 20); return `<button class="srow" ${open(c)}><span class="nm">${esc(c.name)}</span><svg width="52" height="28" aria-hidden="true"><polyline points="${h.map((s, i) => X(i).toFixed(1) + ',' + Y(s).toFixed(1)).join(' ')}" fill="none" stroke="#8c8c8c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(h.length - 1)}" cy="${Y(h[h.length - 1])}" r="5" fill="var(--mint)" stroke="var(--card)" stroke-width="2"/></svg><span class="v num">${min(usual(c.id))}</span></button>`; }).join('')}</div>`;
   if (v === 'range') { const R = cs.map(c => { const h = hist(c.id).slice(0, 10).map(r => r.s); return { c, lo: Math.min(...h), hi: Math.max(...h), u: usual(c.id) }; }), mx = Math.max(...R.map(r => r.hi)); return `<div class="rkey"><span><b></b>üblich</span><span><i></i>schnellstes bis langsamstes Mal</span></div><div class="card">${R.map(r => `<button class="srow tall" ${open(r.c)}><span class="nm">${esc(r.c.name)}</span><span class="v num">${min(r.u)}</span><span class="trk"><i style="left:${r.lo / mx * 100}%;width:${(r.hi - r.lo) / mx * 100}%"></i><b style="left:${r.u / mx * 100}%"></b></span></button>`).join('')}</div>`; }
@@ -627,7 +630,8 @@ function statRows() {
 }
 function statsView() {
   if (!A.recs.length) return `<div class="h1row"><h1>Statistik</h1></div><div class="next"><h2>Noch keine Zeiten</h2><p class="sub" style="margin:6px 0 0">Nach der ersten Aufgabe siehst du hier, wie lange du wirklich brauchst.</p><button class="btn" data-a="tab" data-id="lists">Zu den Listen</button></div>`;
-  return `<div class="h1row"><h1>Statistik</h1></div>${statsTop()}<section class="sec"><div class="sech"><h2>So lange dauert es wirklich</h2></div>${statRows()}</section>`;
+  const rows = statRows();
+  return `<div class="h1row"><h1>Statistik</h1></div>${statsTop()}${rows && `<section class="sec"><div class="sech"><h2>So lange dauert es wirklich</h2></div>${rows}</section>`}`;
 }
 // ---------- one chore ----------
 function choreSheet() {
@@ -644,9 +648,10 @@ function choreSheet() {
 }
 // ---------- add and edit ----------
 const TEMPTXT = { auto: 'Verschwindet, wenn alles erledigt ist', ask: 'Fragt am Ende, ob du sie behalten willst', date: 'Verschwindet nach dem letzten Tag' };
+const ICONN = { 'refrigerator.fill': 'Kühlschrank', 'shower.fill': 'Dusche', 'washer.fill': 'Waschmaschine', 'sofa.fill': 'Sofa', 'bed.double.fill': 'Bett', 'leaf.fill': 'Blatt', 'person.2.fill': 'Personen' };
 function addSheet() {
   const d = A.add, L = d.kind === 'list', l = listOf(d.list);
-  const list = `<div class="icons" role="group" aria-label="Symbol">${ICONS.map(i => `<button class="circ ${d.icon === i ? 'on' : ''}" data-a="icon" data-id="${i}" aria-label="Symbol">${sf(i)}</button>`).join('')}</div><button class="rcard line" data-a="temp" role="switch" aria-checked="${d.temp}"><span><span class="nm">Temporär</span><span class="sub">${TEMPTXT[C('temp')]}</span></span><span class="sw ${d.temp ? 'on' : ''}"></span></button>${d.temp && C('temp') === 'date' ? `<span class="lbl">Letzter Tag</span><div class="chips">${ENDS.map(([n, t]) => `<button class="chip ${d.end === n ? 'on' : ''}" data-a="end" data-id="${n}">${t}</button>`).join('')}</div>` : ''}`;
+  const list = `<div class="icons" role="group" aria-label="Symbol">${ICONS.map(i => `<button class="circ ${d.icon === i ? 'on' : ''}" data-a="icon" data-id="${i}" aria-label="${ICONN[i] || 'Symbol'}" aria-pressed="${d.icon === i}">${sf(i)}</button>`).join('')}</div><button class="rcard line" data-a="temp" role="switch" aria-checked="${d.temp}"><span><span class="nm">Temporär</span><span class="sub">${TEMPTXT[C('temp')]}</span></span><span class="sw ${d.temp ? 'on' : ''}"></span></button>${d.temp && C('temp') === 'date' ? `<span class="lbl">Letzter Tag</span><div class="chips">${ENDS.map(([n, t]) => `<button class="chip ${d.end === n ? 'on' : ''}" data-a="end" data-id="${n}">${t}</button>`).join('')}</div>` : ''}`;
   const one = `<button class="inl" data-a="popList" aria-haspopup="menu" aria-label="Liste: ${esc(l?.name)}">${l ? sf(l.icon) : ''}<span>${esc(l?.name)}</span>${sf('chevron.down')}</button>`;
   return `<button class="dim" data-a="close" aria-label="Schließen"></button><div class="sheet add${anim('sheet')}" data-area="sheet"><div class="top"><textarea class="ttlin" id="nm" rows="1" maxlength="60" autocomplete="off" spellcheck="false" aria-label="Name" placeholder="${L ? 'Neue Liste' : 'Neue Aufgabe'}">${esc(d.name)}</textarea><button class="circ" data-a="close" aria-label="Schließen">${sf('xmark')}</button></div>${L ? list : one}<button class="btn" id="save" data-a="save" ${d.name.trim() ? '' : 'disabled'}>${d.edit ? 'Sichern' : L ? 'Liste anlegen' : 'Hinzufügen'}</button></div>`;
 }
@@ -682,10 +687,10 @@ function app() {
   let h = '';
   if (A.lock) h = lockView();
   else {
-    const mini = A.cover ? '' : toastView() || miniBar();
-    h = A.tab === 'lists' && A.list ? listView().replace('class="scr"', (A.cover || A.chore || A.add ? 'data-under ' : '') + `class="scr ${mini ? 'mini-on' : ''}${anim('push')}"`) : `<div class="scr ${mini ? 'mini-on' : ''}" ${A.cover || A.chore || A.add ? 'data-under' : ''} data-area="${A.tab}" data-sc="${A.tab}">${A.tab === 'stats' ? statsView() : homeView()}</div><div class="fade-b"></div>`;
+    const mini = A.cover ? '' : toastView() || miniBar(), under = A.cover || A.chore || A.add;
+    h = A.tab === 'lists' && A.list ? listView().replace('class="scr"', (under ? 'data-under inert ' : '') + `class="scr ${mini ? 'mini-on' : ''}${anim('push')}"`) : `<div class="scr ${mini ? 'mini-on' : ''}" ${under ? 'data-under inert' : ''} data-area="${A.tab}" data-sc="${A.tab}">${A.tab === 'stats' ? statsView() : homeView()}</div><div class="fade-b"></div>`;
     h += '<div class="fade-t"></div>';
-    if (!(A.tab === 'lists' && A.list)) h += `<nav class="tabs" data-centred><button class="${A.tab === 'lists' ? 'on' : ''}" data-a="tab" data-id="lists">${sf('checklist')}${L ? 'Listen' : 'Aufgaben'}</button><button class="${A.tab === 'stats' ? 'on' : ''}" data-a="tab" data-id="stats">${sf('chart.bar.fill')}Statistik</button></nav>`;
+    if (!(A.tab === 'lists' && A.list)) h += `<nav class="tabs" data-centred ${under ? 'inert' : ''}><button class="${A.tab === 'lists' ? 'on' : ''}" data-a="tab" data-id="lists">${sf('checklist')}${L ? 'Listen' : 'Aufgaben'}</button><button class="${A.tab === 'stats' ? 'on' : ''}" data-a="tab" data-id="stats">${sf('chart.bar.fill')}Statistik</button></nav>`;
     h += A.tab === 'lists' && A.list ? mini.replace('class="mini', 'style="bottom:34px" class="mini').replace('class="toast', 'style="bottom:34px" class="toast') : mini;
     if (A.chore && chore(A.chore)) h += choreSheet();
     if (A.add) h += addSheet();
@@ -907,7 +912,7 @@ picker.addEventListener('click', ev => {
   else if (a === 'agt') { S.agt = S.agt === false; save(); window.AGT?.set(S.agt, true); }
   else if (a === 'unlock') S.unlock = !S.unlock;
   else if (a === 'copy') { navigator.clipboard?.writeText(picksText()); t.textContent = 'Copied'; return; }
-  else if (a === 'reset') { DECISIONS.forEach(d => { S.c[d.id] = d.lock ? LOCKED[d.id] : d.opts[0][0]; }); S.before = false; }
+  else if (a === 'reset') { clearTimeout(PT); PV = null; DECISIONS.forEach(d => { S.c[d.id] = d.lock ? LOCKED[d.id] : d.opts[0][0]; }); S.before = false; }
   else if (a === 'demo') { A = fresh(); applyScene(S.scene); }
   else return;
   save(); renderPicker();
@@ -967,7 +972,7 @@ let MODE = null;
 function tick() {
   const t = T(); if (!t) { MODE = null; return; }
   if (t.auto) { if (now() >= t.auto) { goNext(); S.scene = sceneOf(); render(); renderScene(); } else desk.querySelectorAll('[data-live=auto]').forEach(e => { e.textContent = 'Startet in ' + Math.max(1, Math.ceil((t.auto - now()) / 1000)); }); return; }
-  if (t.note && now() >= t.note.until) { t.note = null; const e = desk.querySelector('.note'); if (e) { e.style.transition = 'opacity .3s'; e.style.opacity = 0; } }
+  if (t.note && now() >= t.note.until) { t.note = null; const e = desk.querySelector('.note'); if (e) { e.style.transition = 'opacity .3s'; e.style.opacity = 0; setTimeout(() => e.remove(), 300); } }
   if (t.phase !== 'run' || !t.on) return;
   const r = read(t), key = t.id + r.mode + r.text.length;
   if (MODE && MODE !== key && MODE.startsWith(t.id)) { MODE = key; S.scene = PV ? S.scene : sceneOf(); render(); renderScene(); return; }
@@ -994,13 +999,15 @@ document.fonts?.ready.then(() => { fit(); drawGuides(); });
 // Agentation (agentation.com): click any element, write a note. The picker toggle turns it on and off.
 // It loads from esm.sh, so it needs the network. The mockup works without it. Its notes go into "Copy my picks".
 const deps = '?deps=react@18.3.1,react-dom@18.3.1';
-let lib = null, root = null;
+let lib = null, root = null, want = false;
 async function set(on, open) {
+  want = on;
   if (!on) { root?.unmount(); root = null; agtMsg('Off.'); return; }
   if (root) return;
   agtMsg('Loading from esm.sh …');
   try {
     lib = lib || await Promise.all([import('https://esm.sh/react@18.3.1'), import('https://esm.sh/react-dom@18.3.1/client' + deps), import('https://esm.sh/agentation@3.1.2' + deps)]);
+    if (!want || root) return;   // turned off, or started by another click, while it loaded
     const [React, { createRoot }, { Agentation }] = lib;
     root = createRoot(document.getElementById('agentation'));
     root.render(React.createElement(Agentation, {
